@@ -1,0 +1,41 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GoldbergRevisited.cubePyramid_fillsSpace",
+    "GoldbergRevisited.cubePyramid_tiles_Z3",
+    "GoldbergRevisited.goldberg5II0_fillsSpace",
+    "GoldbergRevisited.goldberg5II0_tiles_lattice",
+    "GoldbergRevisited.goldberg5II0_rhombus120_fillsSpace",
+    "GoldbergRevisited.trdTrapezoidPyramid_congruent",
+    "GoldbergRevisited.trdTrapezoidPyramid_fillsSpace",
+    "GoldbergRevisited.goldberg5III_fillsSpace",
+    "GoldbergRevisited.goldberg5III_tiles_lattice",
+    "GoldbergRevisited.goldberg5III_one_zero",
+    "GoldbergRevisited.goldberg5IV_fillsSpace",
+    "GoldbergRevisited.goldberg5IV_tiles_lattice",
+    "GoldbergRevisited.goldberg5V_fillsSpace",
+    "GoldbergRevisited.goldberg5VI0_fillsSpace",
+    "GoldbergRevisited.goldberg5VII_fillsSpace",
+    "GoldbergRevisited.goldberg5I_fillsSpace",
+    "GoldbergRevisited.goldberg5II1_fillsSpace",
+    "GoldbergRevisited.goldberg5VI1_fillsSpace",
+    "GoldbergRevisited.goldberg5VIII1_fillsSpace",
+    "GoldbergRevisited.goldberg5VIII0_fillsSpace",
+    "GoldbergRevisited.goldberg5IX_fillsSpace",
+    "GoldbergRevisited.goldberg5X_fillsSpace",
+    "GoldbergRevisited.goldberg5XI_fillsSpace",
+    "GoldbergRevisited.goldberg5XII_fillsSpace",
+    "GoldbergRevisited.goldberg5XIII1_fillsSpace",
+    "GoldbergRevisited.goldberg5XIII0_fillsSpace",
+    "GoldbergRevisited.goldberg5XIV1_fillsSpace",
+    "GoldbergRevisited.goldberg5XIV0_fillsSpace"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

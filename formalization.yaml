@@ -1,0 +1,249 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Goldberg's space-filling pentahedra: all nineteen entries of his Table II fill space, every member of each family"
+  description: >-
+    Michael Goldberg's Table II (1972, 1974) lists the nineteen known convex
+    space-filling pentahedra, most of them families with free parameters.
+    For each entry, and for every value of its parameters in Goldberg's open
+    ranges (each family up to similarity), the pentahedron, defined as the
+    convex hull of its corners, fills Euclidean 3-space in a strict sense:
+    it is a compact convex body with non-empty interior, and countably many
+    isometric copies cover space, have pairwise disjoint interiors and are
+    locally finite. One rational member of a family is checked exactly by a
+    tiling certificate evaluated in the kernel (rigid motions, a lattice,
+    separating planes, volumes); conjugation by a linear map that commutes
+    with the linear parts of the motions carries it to every member of
+    5-II-0, 5-III and 5-IV (the conjugated motions keep their orthogonal
+    linear parts, and their translation vectors, lattice shifts included,
+    are carried through the linear map); the
+    other families follow from lemmas on truncated triangular prisms
+    (slicing, disjointness, prisms with parallel ends), the split lemma (a
+    space-filler cut into congruent parts) and a clipping lemma. Also: the
+    cube's centre pyramid is the member r, s = 1, 0 of 5-III, and the
+    trapezoid pyramid of the trapezo-rhombic dodecahedron is congruent to
+    Goldberg's 5-II-0 with rhombus angle 120 degrees. This formalises
+    Theorem 1 and Corollary 3 of DICTO's paper #129.
+  authors:
+    - "DICTO"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "DICTO"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52C22", "52B10"]
+
+sources:
+  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part I: The Pentahedra (paper #129, Version 1, 6 December 2026; Theorem 1, Corollary 3)"
+    authors:
+      - "DICTO"
+    id: "doi:10.5281/zenodo.24885696"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24885696"
+    relationship: "formalizes"
+    note: >-
+      Theorem 1 (all nineteen entries, every member) and Corollary 3 (the TRD
+      trapezoid pyramid is Goldberg's 5-II-0 with rhombus angle 120 degrees)
+      are formalised. Not formalised: that directly congruent copies suffice
+      (Proposition 4, exact certificates for one member of each family),
+      Goldberg's counts n and p, the Dehn invariants, and the corrections of
+      Goldberg's table (Theorem 2), which rest on exact computation.
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "The space-filling pentahedra"
+    authors:
+      - "M. Goldberg"
+    id: "doi:10.1016/0097-3165(72)90077-5"
+    type: "paper"
+    location: "J. Combin. Theory Ser. A 13 (1972) 437-443"
+    relationship: "formalizes"
+    note: >-
+      Goldberg's Table II parts 1 and 2 (5-I to 5-X, 13 entries) with a
+      construction for each entry, from which he concludes that each piece
+      fills space. These constructions supply the pieces of the Lean entry
+      (each defined as the convex hull of the corners of his construction)
+      and the route of each proof (prisms, halves exchanged by an isometry,
+      the cube and the rhombohedron divided into pyramids). Theorem 1 of
+      #129 is his claim for these entries, stated for every member of each
+      family and proved; Corollary 3 of #129 (the TRD trapezoid pyramid is
+      congruent to his 5-II-0 with rhombus angle 120 degrees) rests on his
+      5-II-0 but is not in his paper. His counts n and p, the angle sums and
+      the printed edge values are not formalised.
+    author_endorsement: "n/a"
+  - title: "The space-filling pentahedra II"
+    authors:
+      - "M. Goldberg"
+    id: "doi:10.1016/0097-3165(74)90101-0"
+    type: "paper"
+    location: "J. Combin. Theory Ser. A 17 (1974) 375-378"
+    relationship: "formalizes"
+    note: >-
+      Goldberg's Table II part 3 (5-XI to 5-XIV-0, 6 entries) with a
+      construction for each entry in the column over an equilateral
+      triangle (his family-1 tetrahedron halved and augmented, and three
+      pieces per 120-degree screw period). These constructions supply the
+      pieces and the proofs of the Lean entry for 5-XI to 5-XIV-0; Theorem 1
+      of #129 is his claim for these entries, stated for every member of
+      each family and proved. His counts n and p and the printed edge values
+      are not formalised.
+    author_endorsement: "n/a"
+  - title: "Three infinite families of tetrahedral space-fillers"
+    authors:
+      - "M. Goldberg"
+    id: "doi:10.1016/0097-3165(74)90058-2"
+    type: "paper"
+    location: "J. Combin. Theory Ser. A 16 (1974) 348-354"
+    relationship: "background"
+    note: "The family-1 tetrahedron from which 5-XI and 5-XII are built."
+  - title: "Space-filling tetrahedra in Euclidean space"
+    authors:
+      - "D. M. Y. Sommerville"
+    id: "doi:10.1017/S001309150007783X"
+    type: "paper"
+    location: "Proc. Edinburgh Math. Soc. 41 (1922/23) 49-57"
+    relationship: "background"
+    note: "Tetrahedron No. 1, whose halves and quarters are 5-V, 5-VI and 5-VII (cited through Goldberg)."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalised: FillsSpace for each of the nineteen entries of Goldberg's
+    Table II for every value of its parameters in the stated ranges
+    (goldberg5I_fillsSpace, goldberg5II1_fillsSpace, goldberg5II0_fillsSpace,
+    goldberg5III_fillsSpace, goldberg5IV_fillsSpace, goldberg5V_fillsSpace,
+    goldberg5VI1_fillsSpace, goldberg5VI0_fillsSpace, goldberg5VII_fillsSpace,
+    goldberg5VIII1_fillsSpace, goldberg5VIII0_fillsSpace, goldberg5IX_fillsSpace,
+    goldberg5X_fillsSpace, goldberg5XI_fillsSpace, goldberg5XII_fillsSpace,
+    goldberg5XIII1_fillsSpace, goldberg5XIII0_fillsSpace,
+    goldberg5XIV1_fillsSpace, goldberg5XIV0_fillsSpace); the explicit lattice
+    tilings of 5-II-0, 5-III and 5-IV (goldberg5II0_tiles_lattice,
+    goldberg5III_tiles_lattice, goldberg5IV_tiles_lattice); the cube's
+    centre pyramid (cubePyramid_fillsSpace, cubePyramid_tiles_Z3,
+    goldberg5III_one_zero); the 5-II-0 member with rhombus angle 120 degrees
+    and the TRD trapezoid pyramid (goldberg5II0_rhombus120_fillsSpace,
+    trdTrapezoidPyramid_congruent, trdTrapezoidPyramid_fillsSpace). Not
+    formalised: tilings by directly congruent copies only; Goldberg's
+    counts n and p; Dehn invariants; the corrections of his table; whether
+    the list of space-filling pentahedra is complete (open).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus (Anthropic)"]
+      framework: "Claude Code (Opus)"
+      tool_setup: >-
+        A Claude Code agent wrote the Lean statements and proofs in a terminal
+        session, compiling with Lake against Mathlib v4.35.0-rc2 on a Linux
+        workstation; tiling certificates generated by a Python script and
+        checked in Lean by decide +kernel; plain Mathlib tactics otherwise.
+      cost:
+        wall_time: "about two days (5-6 December 2026)"
+        spend_usd: "subscription-based"
+        hardware: "local Linux workstation"
+      prompting_notes: >-
+        DICTO set the project, the strict definition of filling space and the
+        aim of proving every family for every member; the agent followed
+        Goldberg's constructions entry by entry, with milestone builds and
+        negative controls.
+  spend_usd: "subscription-based"
+  notes: >-
+    DICTO directed the work; the Lean statements and proofs were written by
+    the agent. Every milestone was checked by a clean Lake build and by
+    #print axioms (only propext, Classical.choice and Quot.sound). No
+    independent human line-by-line audit of the Lean code has been made.
+
+fidelity:
+  divergences: >-
+    (1) Each piece is given by explicit corners in Goldberg's free
+    parameters, one representative of each similarity class; every theorem
+    is stated on his open ranges, and nothing is stated at their ends. At a
+    single closed end (the other parameters inside their ranges) the convex
+    hull of the corners is, by exact computation: of lower dimension, so with
+    empty interior and not a convex body, for 5-I at b1 = 0, c2 = 0 or
+    d3 = 0 (dimension 2), 5-II-1 at p = 0 or q = 0 (2), 5-II-0 at p = 0 (1)
+    and at q = 0 or s = 0 (2; at s = 0 all corners lie in z = 0), 5-III and
+    5-IV at r = s (1) and at r + 2s = 0 (2), 5-VIII-1 at h = 0 (1), 5-VIII-0
+    at h = 0 (0) and at c = 0 (2), and 5-XI at a = 0 (2); another entry, with
+    the same corners, for 5-II-1 at h0 = s p (5-II-0), 5-VI-1 at k = 1
+    (5-VI-0), 5-VIII-1 at W = 3hc (5-VIII-0), 5-XIII-1 at k = 0 (5-XIII-0)
+    and 5-XIV-1 at f = 0 (5-XIV-0); a triangular prism (5-I) for 5-II-1 at
+    s = 0, 5-VIII-1 at c = 0 and 5-XII at a = 0; a tetrahedron for 5-IX at
+    a = 0 and a = 2, 5-X at t = 0 and t = 1, 5-XI at l = 0 and l = 1, 5-XII
+    at h = 0, 5-XIII-1 at h = 0 (where k = 0) and 5-XIII-0 at h = 0; and a
+    three-dimensional pentahedron not identified with another entry for
+    5-VI-1 at k = 0, 5-XIII-1 at a = 0 and at k = h, 5-XIII-0 at a = 0,
+    5-XIV-1 at p = 0 and at q = 0, and 5-XIV-0 at p = 0 and at q = 0. (2) The 1974 pieces (5-XI to 5-XIV) are placed in
+    the equilateral prism column over (0, 0), (1, 0), (1/2, sqrt 3/2); for
+    5-XI the prism edge is 1. (3) FillsSpace allows any isometries,
+    reflections included; the paper's direct-copy statement (Proposition 4)
+    is not formalised. (4) For 5-VI-1 the parameter is k with Goldberg's
+    a = k/2; for 5-VIII the parameter c is cot theta.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement file was compared with #129 (correspondence table in
+    README.md). Negative controls: a certificate with one corner moved fails
+    the separation check, a lattice twice too wide fails the volume check,
+    the split lemma with two equal halves, the clipping lemma without the
+    crossing points and the slicing lemma with heights out of order fail,
+    and the 5-IX proof does not extend to a = 3; a copy of the entry with
+    the 5-IX hypothesis a < 2 changed to a < 3 is rejected by the
+    comparator. The paper has not had human peer review.
+
+alignment:
+  namespace: "GoldbergRevisited"
+  statements:
+    - source: "#129 Theorem 1, 5-I"
+      lean: "GoldbergRevisited.goldberg5I_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "Every triangular prism."
+    - source: "#129 Theorem 1, 5-II-1 and 5-II-0"
+      lean: "GoldbergRevisited.goldberg5II0_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "With goldberg5II1_fillsSpace and goldberg5II0_tiles_lattice."
+    - source: "#129 Theorem 1, 5-III and 5-IV"
+      lean: "GoldbergRevisited.goldberg5III_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "With goldberg5III_tiles_lattice, goldberg5IV_fillsSpace, goldberg5IV_tiles_lattice, goldberg5III_one_zero."
+    - source: "#129 Theorem 1, 5-V, 5-VI-1, 5-VI-0, 5-VII"
+      lean: "GoldbergRevisited.goldberg5V_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "With goldberg5VI1_fillsSpace, goldberg5VI0_fillsSpace, goldberg5VII_fillsSpace."
+    - source: "#129 Theorem 1, 5-VIII-1, 5-VIII-0, 5-IX, 5-X"
+      lean: "GoldbergRevisited.goldberg5IX_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "With goldberg5VIII1_fillsSpace, goldberg5VIII0_fillsSpace, goldberg5X_fillsSpace."
+    - source: "#129 Theorem 1, 5-XI to 5-XIV-0"
+      lean: "GoldbergRevisited.goldberg5XI_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "With goldberg5XII_fillsSpace, goldberg5XIII1_fillsSpace, goldberg5XIII0_fillsSpace, goldberg5XIV1_fillsSpace, goldberg5XIV0_fillsSpace."
+    - source: "#129 Section 3, the cube's centre pyramid"
+      lean: "GoldbergRevisited.cubePyramid_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "With cubePyramid_tiles_Z3."
+    - source: "#129 Corollary 3, the TRD trapezoid pyramid"
+      lean: "GoldbergRevisited.trdTrapezoidPyramid_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+      note: "With trdTrapezoidPyramid_congruent and goldberg5II0_rhombus120_fillsSpace."
+
+acknowledgements: >-
+  Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical
+  credits as listed under sources: Goldberg (1972, 1974); Sommerville.
