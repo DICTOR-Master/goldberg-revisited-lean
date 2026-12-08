@@ -164,5 +164,12 @@ jobs:
           sudo mkswap /comparator.swap
           sudo swapon /comparator.swap
           free -g
+      - name: Build the two heaviest modules one at a time
+        # Penta5VII and Penta5VI0 need about 13 GB each; built side by side inside the comparator they starve the runner.
+        # Built here one after the other (then the rest), the comparator finds them already built.
+        run: |
+          lake build GoldbergRevisited.Penta5VII
+          lake build GoldbergRevisited.Penta5VI0
+          lake build
       - name: Run the toolchain's lake comparator
         run: ./scripts/verify-comparator.sh
