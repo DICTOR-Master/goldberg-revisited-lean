@@ -168,6 +168,13 @@ the 5-IX statement changed from `a < 2` to `a < 3` is rejected by the comparator
 
 Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
+### About the GitHub workflow
+
+The library and its documentation build in the GitHub workflow, but the free hosted runner does not have the memory for
+the full three-kernel comparator on this library (the run is stopped while one kernel replays the solution). The
+comparator passes in full on a larger machine (all three kernels accept; altered statements are rejected), and the entry
+was checked and registered by Palomar (PALOMAR-2026-12-06-000062).
+
 ## Authorship
 
 DICTO: the project of revisiting Goldberg's space-filler papers and its title; the strict definition of filling space
