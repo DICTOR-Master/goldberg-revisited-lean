@@ -104,7 +104,7 @@ no achiral member of the first five in their ranges and only the members above i
 solved); tilings by directly congruent copies for every member of 5-I,
 5-VIII-1, 5-VIII-0 and 5-XI to 5-XIV-0 (the paper's Proposition 4 states them at the representative parameters only,
 and those are proved); the exact Dehn invariants of Proposition 4; Goldberg's counts `n` and `p`; the corrections of the table (Theorem 2), which rest on exact computation outside
-Lean. Each family is taken up to similarity; the ranges are Goldberg's open ranges, and nothing is stated at their ends
+Lean. Whether the list of space-filling pentahedra is complete is open. Each family is taken up to similarity; the ranges are Goldberg's open ranges, and nothing is stated at their ends
 (`formalization.yaml`, `fidelity`, lists the convex hull at each closed end: lower-dimensional, another entry, a
 tetrahedron, or a pentahedron not identified with another entry).
 
@@ -243,8 +243,9 @@ Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
 The library and its documentation build in the GitHub workflow, but the free hosted runner does not have the memory for
 the full three-kernel comparator on this library (the run is stopped while one kernel replays the solution). The
-comparator passes in full on a larger machine (all three kernels accept; altered statements are rejected), and the entry
-was checked and registered by Palomar (PALOMAR-2026-12-06-000062).
+comparator passes in full on a larger machine for version 2 at commit 86bb5aa (70 compared theorems; Lean's kernel,
+NanoDa and con-ron, the last with `CON_RON_JOBS=1`, all accept; altered statements are rejected). Palomar entry:
+PALOMAR-2026-12-06-000062.
 
 ## Authorship
 
