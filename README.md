@@ -15,8 +15,11 @@ finite). Also proved: the trapezoid pyramid of the trapezo-rhombic dodecahedron 
 with rhombus angle 120°. Proposition 4 of the paper is proved too: **tilings by directly congruent copies** (rotations
 and translations only), for every member of 5-II-1, 5-II-0, 5-III, 5-IV, 5-VI-1, 5-IX and 5-X and for 5-V, 5-VI-0 and
 5-VII, and at the representative parameters of the paper's Table 4 for 5-I, 5-VIII-1, 5-VIII-0 and 5-XI to 5-XIV-0;
-and the six achiral pieces (5-II-1, 5-II-0, 5-III, 5-IV, 5-V, 5-VII) are mapped onto themselves by a reflection. We
-found no earlier machine-checked proof that Goldberg's pentahedra fill space (sources in the
+the six achiral pieces (5-II-1, 5-II-0, 5-III, 5-IV, 5-V, 5-VII) are mapped onto themselves by a reflection; and the
+other thirteen are **chiral** (no reflection maps them onto themselves) at the representative parameters, as the
+paper states, and for every member of 5-VI-1, 5-X, 5-VIII-0 and of 5-IX except `a = 1`. Not every member of the
+thirteen families is chiral: 5-IX at `a = 1`, every right prism of 5-I, and one member each of 5-XIII-0 and 5-XIV-0
+(the same solid, at `a, h = √2/4, 3√2/4` and `p = q = √2/4`) are achiral, also proved. We found no earlier machine-checked proof that Goldberg's pentahedra fill space (sources in the
 paper, Section 7). Question answered: does every piece of Goldberg's Table II fill space as he says, for every member
 of its family? Yes.
 
@@ -57,13 +60,14 @@ theorem goldberg5IX_fillsSpaceDirect (a : ℝ) (ha0 : 0 < a) (ha2 : a < 2) : Fil
 theorem goldberg5XII_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XII (1 / 2) 1)
 ```
 
-53 compared theorems. From Theorem 1 and Corollary 3 (28): one `FillsSpace` statement for each of the nineteen entries (every member of each family), the
+70 compared theorems. From Theorem 1 and Corollary 3 (28): one `FillsSpace` statement for each of the nineteen entries (every member of each family), the
 explicit lattice tilings of 5-II-0, 5-III and 5-IV, the cube's centre pyramid (`cubePyramid_fillsSpace`,
 `cubePyramid_tiles_Z3`, and `goldberg5III_one_zero`: it is the member `r, s = 1, 0` of 5-III), the 5-II-0 member with
 rhombus angle 120°, and the TRD trapezoid pyramid (`trdTrapezoidPyramid_congruent`, `trdTrapezoidPyramid_fillsSpace`).
-From Proposition 4 (25): one `FillsSpaceDirect` statement for each of the nineteen entries (every member for ten of
-them, the representative of Table 4 for the other nine), and six `…_achiral` statements (an isometry of determinant
-`-1` maps the piece onto itself).
+From Proposition 4 (42): one `FillsSpaceDirect` statement for each of the nineteen entries (every member for ten of
+them, the representative of Table 4 for the other nine), six `…_achiral` statements (an isometry of determinant
+`-1` maps the piece onto itself), thirteen `…_chiral` and `…_chiral_rep` statements (no isometry of determinant `-1`
+maps the piece onto itself), and four statements giving achiral members of chiral families.
 
 ## Correspondence with the paper
 
@@ -88,10 +92,16 @@ them, the representative of Table 4 for the other nine), and six `…_achiral` s
 | Proposition 4, direct copies, every member | `goldberg5II1_fillsSpaceDirect`, `goldberg5II0_fillsSpaceDirect`, `goldberg5III_fillsSpaceDirect`, `goldberg5IV_fillsSpaceDirect`, `goldberg5VI1_fillsSpaceDirect`, `goldberg5IX_fillsSpaceDirect`, `goldberg5X_fillsSpaceDirect` | the ranges of Theorem 1 |
 | Proposition 4, direct copies, single pieces | `goldberg5V_fillsSpaceDirect`, `goldberg5VI0_fillsSpaceDirect`, `goldberg5VII_fillsSpaceDirect` | none |
 | Proposition 4, direct copies, representatives of Table 4 | `goldberg5I_fillsSpaceDirect_rep`, `goldberg5VIII1_fillsSpaceDirect_rep`, `goldberg5VIII0_fillsSpaceDirect_rep`, `goldberg5XI_fillsSpaceDirect_rep`, `goldberg5XII_fillsSpaceDirect_rep`, `goldberg5XIII1_fillsSpaceDirect_rep`, `goldberg5XIII0_fillsSpaceDirect_rep`, `goldberg5XIV1_fillsSpaceDirect_rep`, `goldberg5XIV0_fillsSpaceDirect_rep` | 5-I: `B = (4,0,0)`, `C = (1,3,0)`, lateral `(1,1,3)`; 5-VIII-1: `h, cot θ, W = 1, 1/2, 4`; 5-VIII-0: `1, 1/2`; 5-XI: `a, λ = 1/2, 1/3`; 5-XII: `a, h = 1/2, 1`; 5-XIII-1: `a, h, k = 1/2, 1, 1/3`; 5-XIII-0: `1/2, 1`; 5-XIV-1: `p, q, f = 1/2, 1, 1/3`; 5-XIV-0: `1/2, 1` |
+| Proposition 4, the chiral pieces at the representatives of Table 4 | `goldberg5I_chiral_rep`, `goldberg5VI0_chiral`, `goldberg5VIII1_chiral_rep`, `goldberg5XI_chiral_rep`, `goldberg5XII_chiral_rep`, `goldberg5XIII1_chiral_rep`, `goldberg5XIII0_chiral_rep`, `goldberg5XIV1_chiral_rep`, `goldberg5XIV0_chiral_rep` | as for the direct copies |
+| Proposition 4, the chiral pieces, every member | `goldberg5VI1_chiral`, `goldberg5IX_chiral`, `goldberg5X_chiral`, `goldberg5VIII0_chiral` | the ranges of Theorem 1; 5-IX also `a ≠ 1` |
+| Proposition 4, achiral members of chiral families | `goldberg5IX_one_achiral`, `goldberg5I_right_achiral`, `goldberg5XIII0_achiral_member`, `goldberg5XIV0_achiral_member` | 5-IX `a = 1`; 5-I lateral edge `(0, 0, d₃)`; 5-XIII-0 `a, h = √2/4, 3√2/4`; 5-XIV-0 `p = q = √2/4` |
 | Proposition 4, the achiral pieces | `goldberg5II1_achiral`, `goldberg5II0_achiral`, `goldberg5III_achiral`, `goldberg5IV_achiral`, `goldberg5V_achiral`, `goldberg5VII_achiral` | every member (no hypothesis) |
 
-Not stated in Lean (paper, Section 5): that the other thirteen pieces are chiral (Proposition 4; no proof that no
-reflection maps them onto themselves is formalised); tilings by directly congruent copies for every member of 5-I,
+Not stated in Lean (paper, Section 5): chirality of every member of 5-VIII-1, 5-XI, 5-XII, 5-XIII-1 and 5-XIV-1, and
+the complete set of achiral members of 5-I, 5-XIII-0 and 5-XIV-0 (these families have two or more parameters; the
+interval sign test of `Chiral` is for one parameter. An exact solve of the distance equations, outside Lean, finds
+no achiral member of the first five in their ranges and only the members above in 5-XIII-0 and 5-XIV-0; 5-I was not
+solved); tilings by directly congruent copies for every member of 5-I,
 5-VIII-1, 5-VIII-0 and 5-XI to 5-XIV-0 (the paper's Proposition 4 states them at the representative parameters only,
 and those are proved); the exact Dehn invariants of Proposition 4; Goldberg's counts `n` and `p`; the corrections of the table (Theorem 2), which rest on exact computation outside
 Lean. Each family is taken up to similarity; the ranges are Goldberg's open ranges, and nothing is stated at their ends
@@ -144,6 +154,17 @@ The proofs are in the library `GoldbergRevisited`:
   parameters by the certificates `hexACert` … `hexDCert` (the prism and its half-turn about a vertical line, in the
   rational frame of the triangle `(0, 0), (1, 0), (0, 1)`), carried to the equilateral column by the frame map
   `(x, y, z) ↦ (x + y/2, (√3/2) y, z)`, which commutes with the linear part `diag(-1, -1, 1)` of that half-turn.
+* `Chiral`, `ChiralPenta` (Proposition 4, chirality): an isometry `σ` mapping a convex polytope onto itself maps
+  extreme points to extreme points (`extreme_map`); each corner is the only maximum of a linear functional
+  (`extreme_of_lin`, by Krein–Milman), so `σ` permutes the corners, keeping the squared distances; for determinant
+  `-1` it reverses the orientation `det(c₁ - c₀, c₂ - c₀, c₃ - c₀)` (`rdet_map`, `chiral_core`). A search over the
+  corner maps, pruned by the distances, decided in the kernel (`chk5`, `chk6`), shows that no such map exists. The
+  corners may be polynomials in one parameter: a polynomial has no zero on `lo < t < hi` when the coefficients of
+  `(1 + s)^m p((lo + hi s)/(1 + s))` have one sign (`nzI`), so one search covers a whole interval (5-IX on
+  `0 < a < 1` and `1 < a < 2`); 5-VIII-0 reduces to its one parameter `c` by the homothety by `h`; pieces of the
+  column are handled in the frame of `hexL` with its Gram form. Data from `scripts/gen_chiral.py`, which runs the same
+  search in rational arithmetic. Achiral members by explicit reflections (for 5-XIII-0 and 5-XIV-0 the reflection in
+  the plane through three corners, with entries in `√2`).
 * `FamilyControls`, `PentaControls`: negative controls proved inside the library (perturbed certificates evaluate to
   `false`; `split_dup_not_tiling`, `clip_needs_crossings`, `tp_slice_needs_order`, `quarterTurn_conj_not_isometry`,
   `flatSquare_not_fillsSpace`).
@@ -172,17 +193,18 @@ statements and no published correction of the table in the sources checked.
 
 ## Files
 
-- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 53 compared theorems; read
+- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 70 compared theorems; read
   this first.
 - `Solution.lean`: the same definitions and statements with proofs.
 - `GoldbergRevisited/`: the proof library (see the proof account).
-- `comparator.json`: the 53 compared theorems and the permitted axioms.
-- `checks/`: `DirectControl.lean` (six changed claims of Proposition 4, each rejected) and `DirectAxioms.lean` (the
-  axioms of the 25 theorems of Proposition 4).
+- `comparator.json`: the 70 compared theorems and the permitted axioms.
+- `checks/`: `DirectControl.lean` and `ChiralControl.lean` (six changed claims each, for the direct copies and for
+  chirality, each rejected) and `DirectAxioms.lean` (the axioms of the 42 theorems of Proposition 4).
 - `formalization.yaml`: metadata (v0.4).
 - `CLAIMS.md`: each claim of the paper and the theorems that prove it.
 - `scripts/`: `check-lean-sources.py`, `verify-comparator.sh` (Palomar template), `compare_statements.py` (the one
-  definitions block), `gen_certs.py` and `gen_direct_certs.py` (certificate generators; read the study data).
+  definitions block), `gen_certs.py` and `gen_direct_certs.py` (certificate generators; read the study data), `gen_chiral.py` (the search
+  data of `ChiralPenta`).
 
 ## Build and check
 
@@ -208,7 +230,12 @@ is a valid tiling certificate but `properOK` fails (determinant `-1`), and so do
 `TruncPrism`; the mirror image of the 5-I representative placed by the proper motions of `d5iCert` fails the separation
 check; a reflection claimed of determinant `1` and a half-turn claimed of determinant `-1` are rejected; and the tiling
 of the point-reflection certificate claimed direct is rejected. The same controls are proved as `false` evaluations
-inside the library (`d5iPointCert_not_proper`, `prismCert_not_proper`, `d5iMirrorCert_check_fails`).
+inside the library (`d5iPointCert_not_proper`, `prismCert_not_proper`, `d5iMirrorCert_check_fails`). For chirality
+(`checks/ChiralControl.lean`, six errors expected and found): the search claimed to pass for the achiral 5-VII and for
+a right prism of 5-I, the 5-IX search on `0 < a < 2` (which contains the achiral `a = 1`), the interval sign test for
+`t - 1` on `0 < t < 2`, extremality with the zero functional, and 5-IX claimed chiral at `a = 1`; the library proves
+the first five evaluate to `false` (`chk_5VII_fails`, `chk_5IRight_fails`, `chk_5IX_wide_fails`, `nzI_root_fails`,
+`extI_zero_fails`).
 
 Submission, when the author decides: <https://submit.palomar-registry.org/>.
 

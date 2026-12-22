@@ -1,7 +1,7 @@
 module
 
 public import Solution
-/-! The axioms of the theorems of Proposition 4 (directly congruent copies, achiral pieces): each must depend only on
+/-! The axioms of the theorems of Proposition 4 (directly congruent copies, achiral and chiral pieces): each must depend only on
 `propext`, `Classical.choice` and `Quot.sound`. Run: `lake env lean checks/DirectAxioms.lean`. -/
 
 #print axioms GoldbergRevisited.goldberg5I_fillsSpaceDirect_rep
@@ -29,3 +29,20 @@ public import Solution
 #print axioms GoldbergRevisited.goldberg5IV_achiral
 #print axioms GoldbergRevisited.goldberg5V_achiral
 #print axioms GoldbergRevisited.goldberg5VII_achiral
+#print axioms GoldbergRevisited.goldberg5I_chiral_rep
+#print axioms GoldbergRevisited.goldberg5VI0_chiral
+#print axioms GoldbergRevisited.goldberg5VIII1_chiral_rep
+#print axioms GoldbergRevisited.goldberg5XI_chiral_rep
+#print axioms GoldbergRevisited.goldberg5XII_chiral_rep
+#print axioms GoldbergRevisited.goldberg5XIII1_chiral_rep
+#print axioms GoldbergRevisited.goldberg5XIII0_chiral_rep
+#print axioms GoldbergRevisited.goldberg5XIV1_chiral_rep
+#print axioms GoldbergRevisited.goldberg5XIV0_chiral_rep
+#print axioms GoldbergRevisited.goldberg5VI1_chiral
+#print axioms GoldbergRevisited.goldberg5IX_chiral
+#print axioms GoldbergRevisited.goldberg5X_chiral
+#print axioms GoldbergRevisited.goldberg5VIII0_chiral
+#print axioms GoldbergRevisited.goldberg5IX_one_achiral
+#print axioms GoldbergRevisited.goldberg5I_right_achiral
+#print axioms GoldbergRevisited.goldberg5XIII0_achiral_member
+#print axioms GoldbergRevisited.goldberg5XIV0_achiral_member

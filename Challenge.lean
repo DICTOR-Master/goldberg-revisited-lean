@@ -19,7 +19,10 @@ mirror images). The theorems `goldberg5…_fillsSpaceDirect` state it for every 
 5-VI-1, 5-IX and 5-X and for 5-V, 5-VI-0 and 5-VII; the theorems `goldberg5…_fillsSpaceDirect_rep` state it for
 5-I, 5-VIII-1, 5-VIII-0 and 5-XI to 5-XIV-0 at the representative parameters of the paper's Table 4. The theorems
 `goldberg5…_achiral` state that an isometry of determinant `-1` maps each of 5-II-1, 5-II-0, 5-III, 5-IV (every
-member), 5-V and 5-VII onto itself.
+member), 5-V and 5-VII onto itself. The theorems `goldberg5…_chiral` and `goldberg5…_chiral_rep` state that no
+isometry of determinant `-1` maps the other thirteen onto themselves: at the representatives of Table 4, and for every
+member of 5-VI-1, 5-X, 5-VIII-0 and of 5-IX except `a = 1`; the theorems `…_achiral_member`, `goldberg5IX_one_achiral`
+and `goldberg5I_right_achiral` give the achiral members of 5-IX, 5-I, 5-XIII-0 and 5-XIV-0.
 
 **Informal statement.** The square pyramid whose base is a face of the unit cube and whose apex is the centre of the
 cube fills space. The theorem `cubePyramid_tiles_Z3` states that there is a periodic tiling by six copies per period with
@@ -480,6 +483,108 @@ theorem goldberg5V_achiral :
 theorem goldberg5VII_achiral :
     ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
       σ '' goldberg5VII = goldberg5VII := by
+  sorry
+
+/-- **5-I at the representative `B, C = (4, 0, 0), (1, 3, 0)`, lateral edge `(1, 1, 3)`, is chiral** -/
+theorem goldberg5I_chiral_rep :
+    ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5I 4 1 3 1 1 3 = goldberg5I 4 1 3 1 1 3 := by
+  sorry
+
+/-- **5-VI-0 is chiral** -/
+theorem goldberg5VI0_chiral :
+    ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5VI0 = goldberg5VI0 := by
+  sorry
+
+/-- **5-VIII-1 at `h, cot θ, W = 1, 1/2, 4` is chiral** -/
+theorem goldberg5VIII1_chiral_rep :
+    ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5VIII1 1 (1 / 2) 4 = goldberg5VIII1 1 (1 / 2) 4 := by
+  sorry
+
+/-- **5-XI at `a, λ = 1/2, 1/3` is chiral** -/
+theorem goldberg5XI_chiral_rep :
+    ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5XI (1 / 2) (1 / 3) = goldberg5XI (1 / 2) (1 / 3) := by
+  sorry
+
+/-- **5-XII at `a, h = 1/2, 1` is chiral** -/
+theorem goldberg5XII_chiral_rep :
+    ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5XII (1 / 2) 1 = goldberg5XII (1 / 2) 1 := by
+  sorry
+
+/-- **5-XIII-1 at `a, h, k = 1/2, 1, 1/3` is chiral** -/
+theorem goldberg5XIII1_chiral_rep :
+    ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5XIII1 (1 / 2) 1 (1 / 3) = goldberg5XIII1 (1 / 2) 1 (1 / 3) := by
+  sorry
+
+/-- **5-XIII-0 at `a, h = 1/2, 1` is chiral** -/
+theorem goldberg5XIII0_chiral_rep :
+    ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5XIII0 (1 / 2) 1 = goldberg5XIII0 (1 / 2) 1 := by
+  sorry
+
+/-- **5-XIV-1 at `p, q, f = 1/2, 1, 1/3` is chiral** -/
+theorem goldberg5XIV1_chiral_rep :
+    ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5XIV1 (1 / 2) 1 (1 / 3) = goldberg5XIV1 (1 / 2) 1 (1 / 3) := by
+  sorry
+
+/-- **5-XIV-0 at `p, q = 1/2, 1` is chiral** -/
+theorem goldberg5XIV0_chiral_rep :
+    ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5XIV0 (1 / 2) 1 = goldberg5XIV0 (1 / 2) 1 := by
+  sorry
+
+/-- **every member of 5-VI-1 is chiral** -/
+theorem goldberg5VI1_chiral (k : ℝ) (hk0 : 0 < k) (hk1 : k < 1) :
+    ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5VI1 k = goldberg5VI1 k := by
+  sorry
+
+/-- **every member of 5-IX except `a = 1` is chiral** -/
+theorem goldberg5IX_chiral (a : ℝ) (ha0 : 0 < a) (ha2 : a < 2) (ha1 : a ≠ 1) :
+    ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5IX a = goldberg5IX a := by
+  sorry
+
+/-- **every member of 5-X is chiral** -/
+theorem goldberg5X_chiral (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1) :
+    ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5X t = goldberg5X t := by
+  sorry
+
+/-- **every member of 5-VIII-0 is chiral** -/
+theorem goldberg5VIII0_chiral (h c : ℝ) (hh : 0 < h) (hc : 0 < c) :
+    ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5VIII0 h c = goldberg5VIII0 h c := by
+  sorry
+
+/-- **5-IX at `a = 1` is achiral (the mirror `x = 0`)** -/
+theorem goldberg5IX_one_achiral :
+    ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5IX 1 = goldberg5IX 1 := by
+  sorry
+
+/-- **every right prism of 5-I (lateral edge `(0, 0, d₃)`) is achiral** -/
+theorem goldberg5I_right_achiral (b₁ c₁ c₂ d₃ : ℝ) :
+    ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5I b₁ c₁ c₂ 0 0 d₃ = goldberg5I b₁ c₁ c₂ 0 0 d₃ := by
+  sorry
+
+/-- **5-XIII-0 at `a, h = √2/4, 3√2/4` is achiral** -/
+theorem goldberg5XIII0_achiral_member :
+    ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5XIII0 (√2 / 4) (3 * √2 / 4) = goldberg5XIII0 (√2 / 4) (3 * √2 / 4) := by
+  sorry
+
+/-- **5-XIV-0 at `p = q = √2/4` is achiral (the same solid as the member of 5-XIII-0)** -/
+theorem goldberg5XIV0_achiral_member :
+    ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5XIV0 (√2 / 4) (√2 / 4) = goldberg5XIV0 (√2 / 4) (√2 / 4) := by
   sorry
 
 end GoldbergRevisited

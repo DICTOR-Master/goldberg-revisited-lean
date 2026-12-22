@@ -33,8 +33,15 @@ project:
     as it fills space, and the six achiral pieces are shown to be so
     mapped; the other routes keep Goldberg's constructions with proper
     motions, certificates with motions of determinant 1, and the prism of
-    the equilateral column carried from a rational frame. This formalises
-    Theorem 1, Proposition 4 and Corollary 3 of DICTO's paper #129.
+    the equilateral column carried from a rational frame. Chirality of the
+    other thirteen: an isometry of a convex polytope permutes its corners,
+    keeping distances, and one of determinant -1 reverses orientation; a
+    kernel-checked search over corner maps, with corners polynomial in one
+    parameter and a sign test on intervals, shows no such map at the
+    representatives and for every member of 5-VI-1, 5-X, 5-VIII-0 and of
+    5-IX except a = 1; achiral members of 5-IX, 5-I, 5-XIII-0 and 5-XIV-0
+    are given by explicit reflections. This formalises Theorem 1,
+    Proposition 4 and Corollary 3 of DICTO's paper #129.
   authors:
     - "DICTO"
   license: "Apache-2.0"
@@ -56,11 +63,14 @@ sources:
     note: >-
       Theorem 1 (all nineteen entries, every member), Proposition 4 (tilings
       by directly congruent copies at the representative parameters of
-      Table 4, for every member of ten entries; the six achiral pieces) and
+      Table 4, for every member of ten entries; the six achiral pieces; the
+      thirteen chiral pieces at the representatives, and every member of
+      four of their families except 5-IX at a = 1) and
       Corollary 3 (the TRD trapezoid pyramid is Goldberg's 5-II-0 with
-      rhombus angle 120 degrees) are formalised. Not formalised: the
-      chirality of the other thirteen pieces and the Dehn invariants of
-      Proposition 4, Goldberg's counts n and p, and the corrections of
+      rhombus angle 120 degrees) are formalised. Not formalised: chirality
+      of every member of the chiral families with two or more parameters,
+      the Dehn invariants of Proposition 4, Goldberg's counts n and p, and
+      the corrections of
       Goldberg's table (Theorem 2), which rest on exact computation.
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
@@ -151,8 +161,22 @@ status:
     goldberg5XIII0_fillsSpaceDirect_rep, goldberg5XIV1_fillsSpaceDirect_rep,
     goldberg5XIV0_fillsSpaceDirect_rep); the six achiral pieces
     (goldberg5II1_achiral, goldberg5II0_achiral, goldberg5III_achiral,
-    goldberg5IV_achiral, goldberg5V_achiral, goldberg5VII_achiral). Not
-    formalised: the chirality of the other thirteen pieces; tilings by
+    goldberg5IV_achiral, goldberg5V_achiral, goldberg5VII_achiral); the
+    thirteen chiral pieces at the representatives (goldberg5I_chiral_rep,
+    goldberg5VI0_chiral, goldberg5VIII1_chiral_rep, goldberg5XI_chiral_rep,
+    goldberg5XII_chiral_rep, goldberg5XIII1_chiral_rep,
+    goldberg5XIII0_chiral_rep, goldberg5XIV1_chiral_rep,
+    goldberg5XIV0_chiral_rep) and every member of 5-VI-1, 5-X, 5-VIII-0 and
+    of 5-IX except a = 1 (goldberg5VI1_chiral, goldberg5X_chiral,
+    goldberg5VIII0_chiral, goldberg5IX_chiral); achiral members of chiral
+    families (goldberg5IX_one_achiral, goldberg5I_right_achiral,
+    goldberg5XIII0_achiral_member, goldberg5XIV0_achiral_member). Not
+    formalised: chirality of every member of 5-VIII-1, 5-XI, 5-XII,
+    5-XIII-1 and 5-XIV-1, and the complete set of achiral members of 5-I,
+    5-XIII-0 and 5-XIV-0 (two or more parameters; an exact solve outside
+    Lean finds no achiral member of the first five in their ranges and
+    none of 5-XIII-0 or 5-XIV-0 other than the one proved; 5-I was not
+    solved); tilings by
     directly congruent copies for every member of 5-I, 5-VIII-1, 5-VIII-0
     and 5-XI to 5-XIV-0 (the paper states them at the representatives);
     Goldberg's counts n and p; Dehn invariants; the corrections of his
@@ -182,7 +206,9 @@ automation:
         Goldberg's constructions entry by entry, with milestone builds and
         negative controls. DICTO proposed formalising Proposition 4 (directly
         congruent copies) as well; the agent added it with certificates of
-        proper motions, the achirality lemma and negative controls.
+        proper motions, the achirality lemma and negative controls, and then
+        the chirality clause (corner-map search decided in the kernel,
+        achiral members by explicit reflections, negative controls).
   spend_usd: "subscription-based"
   notes: >-
     DICTO directed the work; the Lean statements and proofs were written by
@@ -217,8 +243,11 @@ fidelity:
     determinant 1. The paper's Proposition 4 is stated at the representative
     parameters of its Table 4; the Lean theorems state it there for nine
     entries and for every member of the other ten (in the ranges of
-    Theorem 1). Its chirality clause for the thirteen chiral pieces and its
-    Dehn invariants are not formalised. (4) For 5-VI-1 the parameter is k with Goldberg's
+    Theorem 1). Its chirality clause is stated at the representatives for
+    the thirteen chiral pieces and for every member of four of their
+    families (5-IX except a = 1, where it is achiral); 5-I, 5-XIII-0 and
+    5-XIV-0 have achiral members, proved. Its Dehn invariants are not
+    formalised. (4) For 5-VI-1 the parameter is k with Goldberg's
     a = k/2; for 5-VIII the parameter c is cot theta.
 
 review:
@@ -239,7 +268,12 @@ review:
     determinant check, the mirror image of the 5-I representative placed by
     the proper motions fails the separation check, a reflection claimed of
     determinant 1 and a half-turn claimed of determinant -1 are rejected,
-    and the point-reflection tiling claimed direct is rejected. The paper has not had human peer review.
+    and the point-reflection tiling claimed direct is rejected. For the
+    chirality clause (checks/ChiralControl.lean, six claims, each
+    rejected): the search claimed for the achiral 5-VII and for a right
+    prism of 5-I, the 5-IX search on 0 < a < 2, the interval sign test for
+    t - 1 on 0 < t < 2, extremality with the zero functional, and 5-IX
+    claimed chiral at a = 1. The paper has not had human peer review.
 
 alignment:
   namespace: "GoldbergRevisited"
@@ -299,6 +333,16 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "With goldberg5II1_achiral, goldberg5II0_achiral, goldberg5IV_achiral, goldberg5V_achiral, goldberg5VII_achiral; every member."
+    - source: "#129 Proposition 4, the thirteen chiral pieces"
+      lean: "GoldbergRevisited.goldberg5I_chiral_rep"
+      module: "Challenge"
+      status: "proved"
+      note: "With goldberg5VI0_chiral, goldberg5VIII1_chiral_rep, goldberg5XI_chiral_rep, goldberg5XII_chiral_rep, goldberg5XIII1_chiral_rep, goldberg5XIII0_chiral_rep, goldberg5XIV1_chiral_rep, goldberg5XIV0_chiral_rep (representatives of Table 4) and goldberg5VI1_chiral, goldberg5IX_chiral, goldberg5X_chiral, goldberg5VIII0_chiral (every member; 5-IX except a = 1)."
+    - source: "#129 Proposition 4, achiral members of chiral families"
+      lean: "GoldbergRevisited.goldberg5IX_one_achiral"
+      module: "Challenge"
+      status: "proved"
+      note: "With goldberg5I_right_achiral, goldberg5XIII0_achiral_member, goldberg5XIV0_achiral_member: the chirality clause holds at the representatives, not for every member of these families."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical

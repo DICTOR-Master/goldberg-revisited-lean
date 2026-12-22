@@ -9,3 +9,4 @@ public import GoldbergRevisited.Penta5VII
 public import GoldbergRevisited.PentaColumns
 public import GoldbergRevisited.PentaControls
 public import GoldbergRevisited.DirectPenta
+public import GoldbergRevisited.ChiralPenta
