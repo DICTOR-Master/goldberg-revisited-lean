@@ -11,6 +11,7 @@ public import GoldbergRevisited.PentaColumns
 public import GoldbergRevisited.PentaControls
 public import GoldbergRevisited.DirectPenta
 public import GoldbergRevisited.ChiralPenta
+public import GoldbergRevisited.RegionCerts
 
 @[expose] public section
 
@@ -467,5 +468,65 @@ theorem goldberg5XIV0_achiral_member :
     ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
       σ '' goldberg5XIV0 (√2 / 4) (√2 / 4) = goldberg5XIV0 (√2 / 4) (√2 / 4) :=
   g5XIV0_achiral_member
+
+/-! ## Theorem 2 of paper #129: Goldberg's Table II against his construction; his counts n and p -/
+
+/-- **Theorem 2 (the rows are Goldberg's pieces)**: the corners of each row of `goldbergTable` span the piece of
+Goldberg's construction at the representative of Table 4 -/
+theorem goldbergTable_pieces :
+    ∀ r ∈ goldbergTable, convexHull ℝ {z | ∃ v ∈ r.corners, z = framePt r.hex v} = r.piece :=
+  table_pieces
+
+/-- every column of a row with an angle cell is an edge of the piece, with the two facets named in the row -/
+theorem goldbergTable_edges :
+    ∀ r ∈ goldbergTable, ∀ e < r.angs.length, r.isEdge e = true →
+      IsEdgeOf r.piece (r.pt (r.edge e).1) (r.pt (r.edge e).2.1) (r.pt (r.edge e).2.2.1) (r.pt (r.edge e).2.2.2) :=
+  table_edges
+
+/-- **Theorem 2 (the cells)**: every printed cell of Goldberg's Table II (lengths, angles and dashes) holds at his
+construction exactly when it is not one of the cells of `goldbergDisagreements` -/
+theorem goldbergTable_cells :
+    ∀ r ∈ goldbergTable, ∀ c ∈ r.cells, (r.holds c ↔ (r.sym, c) ∉ goldbergDisagreements) :=
+  table_cells
+
+/-- 334 printed cells, 25 disagreements, each of them a printed cell -/
+theorem goldbergTable_counts :
+    (goldbergTable.map fun r => r.cells.length).sum = 334 ∧ goldbergDisagreements.length = 25 ∧
+      (goldbergTable.map fun r => (r.cells.filter fun c => (r.sym, c) ∈ goldbergDisagreements).length).sum = 25 :=
+  table_counts
+
+/-- **the angle sums**: the true sum of each row; the printed sum is right except for 5-VIII-0; the printed cells add
+up to the printed sum except for 5-I and 5-VIII-0 -/
+theorem goldbergTable_sums :
+    ∀ r ∈ goldbergTable, r.angleSum = r.trueSum.eval r.adefs r.ang ∧
+      (r.angleSum = r.printedSum.eval r.adefs r.ang ↔ r.sym ≠ "5-VIII-0") ∧
+      (r.rowSum = r.printedSum.eval r.adefs r.ang ↔ r.sym ∉ ["5-I", "5-VIII-0"]) :=
+  table_sums
+
+/-- **5-VIII-0**: the dihedral angles add up to `45π/12`, not the printed `48π/12` -/
+theorem goldberg5VIII0_angleSum :
+    row5VIII0.angleSum = 45 * Real.pi / 12 ∧ row5VIII0.angleSum ≠ 48 * Real.pi / 12 :=
+  g5VIII0_angleSum
+
+/-- **5-VI-0**: the three uncertain length cells, read with the radical restored (`√3/2`, `√3/2`, `√2`), are the
+lengths of the construction; read as `3/2`, `3/2`, `2` they are not -/
+theorem goldberg5VI0_radicals :
+    (row5VI0.len 0 = √3 / 2 ∧ row5VI0.len 2 = √3 / 2 ∧ row5VI0.len 4 = √2) ∧
+      (row5VI0.len 0 ≠ 3 / 2 ∧ row5VI0.len 2 ≠ 3 / 2 ∧ row5VI0.len 4 ≠ 2) :=
+  g5VI0_radicals
+
+/-- **5-I, every member**: the dihedral angles at the three lateral edges add up to `π` (the printed cell
+`π - ξ - η` of the edge `CF`) -/
+theorem goldberg5I_lateral (b₁ c₁ c₂ d₁ d₂ d₃ : ℝ) (hb : b₁ ≠ 0) (hd : d₃ ≠ 0) :
+    dihedral !₂[0, 0, 0] !₂[d₁, d₂, d₃] !₂[b₁, 0, 0] !₂[c₁, c₂, 0] +
+      dihedral !₂[b₁, 0, 0] !₂[b₁ + d₁, d₂, d₃] !₂[0, 0, 0] !₂[c₁, c₂, 0] +
+      dihedral !₂[c₁, c₂, 0] !₂[c₁ + d₁, c₂ + d₂, d₃] !₂[0, 0, 0] !₂[b₁, 0, 0] = Real.pi :=
+  g5I_lateral b₁ c₁ c₂ d₁ d₂ d₃ hb hd
+
+/-- **Goldberg's counts n and p**: each region of `goldbergRegions` is made up exactly of that number of copies of the
+piece, with pairwise disjoint interiors -/
+theorem goldbergRegions_filled :
+    ∀ x ∈ goldbergRegions, FilledBy x.2.1 x.2.2.1 x.2.2.2 :=
+  regions_filled
 
 end GoldbergRevisited

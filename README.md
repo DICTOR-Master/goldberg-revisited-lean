@@ -1,6 +1,6 @@
 # Goldberg's Space-Filling Pentahedra in Lean
 
-A Lean 4 / Mathlib formalisation of **Theorem 1, Proposition 4 and Corollary 3 of DICTO's paper #129**, *Goldberg's Space-Fillers
+A Lean 4 / Mathlib formalisation of **Theorem 1, Theorem 2, Proposition 4 and Corollary 3 of DICTO's paper #129**, *Goldberg's Space-Fillers
 Revisited: Knowns and Unknowns. Part I: The Pentahedra* (Version 1, 6 December 2026,
 DICTO DOI: [10.5281/zenodo.24885696](https://doi.org/10.5281/zenodo.24885696); all versions
 [10.5281/zenodo.24885695](https://doi.org/10.5281/zenodo.24885695)).
@@ -19,8 +19,12 @@ the six achiral pieces (5-II-1, 5-II-0, 5-III, 5-IV, 5-V, 5-VII) are mapped onto
 other thirteen are **chiral** (no reflection maps them onto themselves) at the representative parameters, as the
 paper states, and for every member of 5-VI-1, 5-X, 5-VIII-0 and of 5-IX except `a = 1`. Not every member of the
 thirteen families is chiral: 5-IX at `a = 1`, every right prism of 5-I, and one member each of 5-XIII-0 and 5-XIV-0
-(the same solid, at `a, h = √2/4, 3√2/4` and `p = q = √2/4`) are achiral, also proved. We found no earlier machine-checked proof that Goldberg's pentahedra fill space (sources in the
-paper, Section 7). Question answered: does every piece of Goldberg's Table II fill space as he says, for every member
+(the same solid, at `a, h = √2/4, 3√2/4` and `p = q = √2/4`) are achiral, also proved. Theorem 2 is proved at Goldberg's own construction (the representatives of Table 4): **each of the 334 printed cells of
+his Table II holds exactly when it is not one of the 25 cells of Table 3**, every row's angle sum is computed (the printed
+sum is right except for 5-VIII-0, whose true sum is `45π/12`, not `48π/12`), and the three uncertain cells of 5-VI-0
+hold with the radical restored. **Goldberg's counts `n` and `p`**: for the fifteen entries where he names the region,
+that number of isometric copies with disjoint interiors makes up the region exactly. We found no earlier machine-checked
+proof that Goldberg's pentahedra fill space (sources in the paper, Section 7). Question answered: does every piece of Goldberg's Table II fill space as he says, for every member
 of its family? Yes.
 
 Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude Code, Opus); see `formalization.yaml`,
@@ -60,7 +64,7 @@ theorem goldberg5IX_fillsSpaceDirect (a : ℝ) (ha0 : 0 < a) (ha2 : a < 2) : Fil
 theorem goldberg5XII_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XII (1 / 2) 1)
 ```
 
-70 compared theorems. From Theorem 1 and Corollary 3 (28): one `FillsSpace` statement for each of the nineteen entries (every member of each family), the
+79 compared theorems. From Theorem 1 and Corollary 3 (28): one `FillsSpace` statement for each of the nineteen entries (every member of each family), the
 explicit lattice tilings of 5-II-0, 5-III and 5-IV, the cube's centre pyramid (`cubePyramid_fillsSpace`,
 `cubePyramid_tiles_Z3`, and `goldberg5III_one_zero`: it is the member `r, s = 1, 0` of 5-III), the 5-II-0 member with
 rhombus angle 120°, and the TRD trapezoid pyramid (`trdTrapezoidPyramid_congruent`, `trdTrapezoidPyramid_fillsSpace`).
@@ -68,6 +72,29 @@ From Proposition 4 (42): one `FillsSpaceDirect` statement for each of the ninete
 them, the representative of Table 4 for the other nine), six `…_achiral` statements (an isometry of determinant
 `-1` maps the piece onto itself), thirteen `…_chiral` and `…_chiral_rep` statements (no isometry of determinant `-1`
 maps the piece onto itself), and four statements giving achiral members of chiral families.
+From Theorem 2 and Table 4 (9): `goldbergTable_pieces` (the corners of each row span Goldberg's piece),
+`goldbergTable_edges` (each column is an edge, with the two facets named), `goldbergTable_cells` (each printed cell holds
+exactly when it is not in `goldbergDisagreements`), `goldbergTable_counts` (334 cells, 25 disagreements),
+`goldbergTable_sums`, `goldberg5VIII0_angleSum`, `goldberg5VI0_radicals`, `goldberg5I_lateral` (the lateral angles of
+5-I add up to `π` for every member) and `goldbergRegions_filled` (Goldberg's counts).
+
+```lean
+def Row.holds (r : Row) : Bool × ℕ → Prop
+  | (true, e) => match r.lens.getD e .blank with | .val x => r.len e = x.eval r.ldefs r.len | .blank => True
+  | (false, e) => match r.angs.getD e .noEdge with
+    | .val x => r.ang e = x.eval r.adefs r.ang | .noEdge => r.pt (r.edge e).1 = r.pt (r.edge e).2.1
+
+theorem goldbergTable_cells :
+    ∀ r ∈ goldbergTable, ∀ c ∈ r.cells, (r.holds c ↔ (r.sym, c) ∉ goldbergDisagreements)
+
+def FilledBy (P : Set Space) (n : ℕ) (R : Set Space) : Prop :=
+  ∃ g : Fin n → Space ≃ᵃⁱ[ℝ] Space, (⋃ i, g i '' P) = R ∧
+    Pairwise fun i j => Disjoint (interior (g i '' P)) (interior (g j '' P))
+```
+
+`Row.len` is the distance between the ends of the column's edge and `Row.ang` the dihedral angle there (`dihedral`, the
+angle between the components of the two facet directions orthogonal to the edge); Goldberg's letters are defined by
+their own cells (`ldefs`, `adefs`), so a cell that only repeats a letter is checked against the cell defining it.
 
 ## Correspondence with the paper
 
@@ -96,6 +123,11 @@ maps the piece onto itself), and four statements giving achiral members of chira
 | Proposition 4, the chiral pieces, every member | `goldberg5VI1_chiral`, `goldberg5IX_chiral`, `goldberg5X_chiral`, `goldberg5VIII0_chiral` | the ranges of Theorem 1; 5-IX also `a ≠ 1` |
 | Proposition 4, achiral members of chiral families | `goldberg5IX_one_achiral`, `goldberg5I_right_achiral`, `goldberg5XIII0_achiral_member`, `goldberg5XIV0_achiral_member` | 5-IX `a = 1`; 5-I lateral edge `(0, 0, d₃)`; 5-XIII-0 `a, h = √2/4, 3√2/4`; 5-XIV-0 `p = q = √2/4` |
 | Proposition 4, the achiral pieces | `goldberg5II1_achiral`, `goldberg5II0_achiral`, `goldberg5III_achiral`, `goldberg5IV_achiral`, `goldberg5V_achiral`, `goldberg5VII_achiral` | every member (no hypothesis) |
+| Theorem 2 and Table 3, the cells of Goldberg's Table II | `goldbergTable_pieces`, `goldbergTable_edges`, `goldbergTable_cells`, `goldbergTable_counts` | the representatives of Table 4 |
+| Theorem 2, the angle sums (5-VIII-0: `45π/12`) | `goldbergTable_sums`, `goldberg5VIII0_angleSum` | the representatives of Table 4 |
+| Table 3, class C (5-VI-0, radical restored) | `goldberg5VI0_radicals` | none |
+| Table 3, 5-I lateral edge `CF` | `goldberg5I_lateral` | every member, `b₁, d₃ ≠ 0` |
+| Table 4, Goldberg's counts `n` and `p` ("Region checked") | `goldbergRegions_filled` | the representatives of Table 4; fifteen entries |
 
 Not stated in Lean (paper, Section 5): chirality of every member of 5-VIII-1, 5-XI, 5-XII, 5-XIII-1 and 5-XIV-1, and
 the complete set of achiral members of 5-I, 5-XIII-0 and 5-XIV-0 (these families have two or more parameters; the
@@ -103,8 +135,11 @@ interval sign test of `Chiral` is for one parameter. An exact solve of the dista
 no achiral member of the first five in their ranges and only the members above in 5-XIII-0 and 5-XIV-0; 5-I was not
 solved); tilings by directly congruent copies for every member of 5-I,
 5-VIII-1, 5-VIII-0 and 5-XI to 5-XIV-0 (the paper's Proposition 4 states them at the representative parameters only,
-and those are proved); the exact Dehn invariants of Proposition 4; Goldberg's counts `n` and `p`; the corrections of the table (Theorem 2), which rest on exact computation outside
-Lean. Whether the list of space-filling pentahedra is complete is open. Each family is taken up to similarity; the ranges are Goldberg's open ranges, and nothing is stated at their ends
+and those are proved); the exact Dehn invariants of Proposition 4; Theorem 2 and the counts for every member of each family (they are proved
+at the representatives of Table 4, as the paper computes them; for 5-I the lateral cell is proved for every member):
+the other cells are identities between arc cosines of algebraic functions of the parameters, with sign conditions over
+the ranges, which the rational kernel check does not cover. Goldberg names no region for 5-V, 5-VI-1, 5-VI-0 and 5-VII,
+so no count is stated for them. Whether the list of space-filling pentahedra is complete is open. Each family is taken up to similarity; the ranges are Goldberg's open ranges, and nothing is stated at their ends
 (`formalization.yaml`, `fidelity`, lists the convex hull at each closed end: lower-dimensional, another entry, a
 tetrahedron, or a pentahedron not identified with another entry).
 
@@ -165,6 +200,20 @@ The proofs are in the library `GoldbergRevisited`:
   column are handled in the frame of `hexL` with its Gram form. Data from `scripts/gen_chiral.py`, which runs the same
   search in rational arithmetic. Achiral members by explicit reflections (for 5-XIII-0 and 5-XIV-0 the reflection in
   the plane through three corners, with entries in `√2`).
+* `TableBasic`, `TableRows`, `TableTheorems` (Theorem 2): in the rational frame of a row (Cartesian, or the frame of
+  the equilateral prism, whose Gram form is rational) a squared length is a rational `q` and a dihedral angle is
+  `arccos (n / √d)` with rational `n, d` (`Row.len_eq`, `Row.ang_eq`). Every relation used in the table (equal,
+  supplementary, complementary, `x = π - 2y`, `x = 2π - 2y`, a rational multiple of `π`) and its negation follows
+  from rational identities between the `n` and `d` (`arccos_*_of`), decided in the kernel; the lateral angles of a
+  triangular prism add up to `π` (`dihedral_prism`, the angles of the cross-section triangle). `Row.isEdgeOf_of`: a
+  rational check that both facet planes support the hull of the corners. The 334 cell proofs, the sums and the corner
+  links are generated by `scripts/gen_table.py` from the study's transcription of the table.
+* `Region`, `RegionCerts` (Goldberg's counts): a region certificate lists rational motions keeping the Gram form of
+  the frame, the region (a parallelepiped or triangular prism) by a corner and three edges, separating normals and a
+  tetrahedral split of the piece; `RCert.filledBy`: the copies lie in the region and meet in null sets, the volume of
+  their union is at least that of the region (the prism has at most half the volume of the parallelepiped on its edges:
+  it and its point reflection lie inside and meet in a plane), the union is closed and a convex body is the closure of
+  its interior, so the copies make up the region exactly. Data from `scripts/gen_region.py` (the study's certificates).
 * `FamilyControls`, `PentaControls`: negative controls proved inside the library (perturbed certificates evaluate to
   `false`; `split_dup_not_tiling`, `clip_needs_crossings`, `tp_slice_needs_order`, `quarterTurn_conj_not_isometry`,
   `flatSquare_not_fillsSpace`).
@@ -193,18 +242,20 @@ statements and no published correction of the table in the sources checked.
 
 ## Files
 
-- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 70 compared theorems; read
+- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 79 compared theorems; read
   this first.
 - `Solution.lean`: the same definitions and statements with proofs.
 - `GoldbergRevisited/`: the proof library (see the proof account).
-- `comparator.json`: the 70 compared theorems and the permitted axioms.
+- `comparator.json`: the 79 compared theorems and the permitted axioms.
 - `checks/`: `DirectControl.lean` and `ChiralControl.lean` (six changed claims each, for the direct copies and for
-  chirality, each rejected) and `DirectAxioms.lean` (the axioms of the 42 theorems of Proposition 4).
+  chirality, each rejected), `TableControl.lean` (eight changed claims for Theorem 2 and the counts, each rejected),
+  `DirectAxioms.lean` and `TableAxioms.lean` (the axioms of the theorems of Proposition 4, Theorem 2 and the counts).
 - `formalization.yaml`: metadata (v0.4).
 - `CLAIMS.md`: each claim of the paper and the theorems that prove it.
 - `scripts/`: `check-lean-sources.py`, `verify-comparator.sh` (Palomar template), `compare_statements.py` (the one
   definitions block), `gen_certs.py` and `gen_direct_certs.py` (certificate generators; read the study data), `gen_chiral.py` (the search
-  data of `ChiralPenta`).
+  data of `ChiralPenta`), `gen_table.py` and `gen_region.py` (the rows, cell proofs and region certificates; they read the
+  study's script `pentahedra.py`).
 
 ## Build and check
 
@@ -236,6 +287,11 @@ a right prism of 5-I, the 5-IX search on `0 < a < 2` (which contains the achiral
 `t - 1` on `0 < t < 2`, extremality with the zero functional, and 5-IX claimed chiral at `a = 1`; the library proves
 the first five evaluate to `false` (`chk_5VII_fails`, `chk_5IRight_fails`, `chk_5IX_wide_fails`, `nzI_root_fails`,
 `extI_zero_fails`).
+For Theorem 2 and the counts (`checks/TableControl.lean`, eight errors expected): a misprinted length (5-XII, `DE`) and
+a misprinted angle (5-VIII-0, `AB`) claimed to hold with the tactics of the true cells; the printed sum `48π/12` of
+5-VIII-0 claimed; the 5-VI-0 length read as `3/2` claimed; two different angles of 5-I claimed equal by the rational
+test; 24 disagreements claimed; and the 5-IV region certificate with one copy left out (the volume check fails) and
+with one copy twice (the separation check fails).
 
 Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
@@ -243,9 +299,8 @@ Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
 The library and its documentation build in the GitHub workflow, but the free hosted runner does not have the memory for
 the full three-kernel comparator on this library (the run is stopped while one kernel replays the solution). The
-comparator passes in full on a larger machine for version 2 at commit 86bb5aa (70 compared theorems; Lean's kernel,
-NanoDa and con-ron, the last with `CON_RON_JOBS=1`, all accept; altered statements are rejected). Palomar entry:
-PALOMAR-2026-12-06-000062.
+comparator is run in full on a larger machine (Lean's kernel, NanoDa and con-ron, the last with `CON_RON_JOBS=1`).
+Palomar entry: PALOMAR-2026-12-06-000062.
 
 ## Authorship
 
