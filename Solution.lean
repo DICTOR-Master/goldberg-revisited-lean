@@ -9,6 +9,7 @@ public import GoldbergRevisited.Penta5VI0
 public import GoldbergRevisited.Penta5VII
 public import GoldbergRevisited.PentaColumns
 public import GoldbergRevisited.PentaControls
+public import GoldbergRevisited.DirectPenta
 
 @[expose] public section
 
@@ -20,6 +21,14 @@ Euclidean 3-space: rotations, reflections and translations) says: `P` is a conve
 non-empty interior); the index type `ι` is countable; the copies `g i '' P` cover space; they have pairwise disjoint
 interiors; and they are locally finite (every bounded set meets only finitely many copies). `FillsSpace P` says that
 some such family exists. A flat (degenerate) set cannot satisfy it, since it has empty interior.
+
+**Directly congruent copies (paper #129, Proposition 4).** `FillsSpaceDirect P` asks for such a tiling in which every
+isometry `g i` is proper: the determinant of its linear part is `1`, so every copy is directly congruent to `P` (no
+mirror images). The theorems `goldberg5…_fillsSpaceDirect` state it for every member of 5-II-1, 5-II-0, 5-III, 5-IV,
+5-VI-1, 5-IX and 5-X and for 5-V, 5-VI-0 and 5-VII; the theorems `goldberg5…_fillsSpaceDirect_rep` state it for
+5-I, 5-VIII-1, 5-VIII-0 and 5-XI to 5-XIV-0 at the representative parameters of the paper's Table 4. The theorems
+`goldberg5…_achiral` state that an isometry of determinant `-1` maps each of 5-II-1, 5-II-0, 5-III, 5-IV (every
+member), 5-V and 5-VII onto itself.
 
 **Informal statement.** The square pyramid whose base is a face of the unit cube and whose apex is the centre of the
 cube fills space. The theorem `cubePyramid_tiles_Z3` states that there is a periodic tiling by six copies per period with
@@ -232,5 +241,125 @@ theorem goldberg5XIV1_fillsSpace (p q f : ℝ) (hp : 0 < p) (hq : 0 < q) (hf : 0
 /-- **every member of Goldberg's 5-XIV-0 (trapezoidal pyramid) fills space**: `p, q > 0` -/
 theorem goldberg5XIV0_fillsSpace (p q : ℝ) (hp : 0 < p) (hq : 0 < q) : FillsSpace (goldberg5XIV0 p q) :=
   by rw [g5XIV0_eq]; exact tp14_fillsSpace p q 0 hp.le hq.le le_rfl (by linarith)
+
+/-! ## Proposition 4 (paper #129): Goldberg's pentahedra by directly congruent copies -/
+
+/-- **5-I, the representative of Table 4** (base `0, (4, 0, 0), (1, 3, 0)`, lateral edge `(1, 1, 3)`) fills space by directly congruent copies -/
+theorem goldberg5I_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5I 4 1 3 1 1 3) :=
+  g5I_rep_direct
+
+/-- **every member of 5-II-1 fills space by directly congruent copies**: `p, q, s > 0`, `s p < h₀` -/
+theorem goldberg5II1_fillsSpaceDirect (p q s h₀ : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hu : s * p < h₀) :
+    FillsSpaceDirect (goldberg5II1 p q s h₀) :=
+  g5II1_direct p q s h₀ hp hq hs hu
+
+/-- **every member of 5-II-0 fills space by directly congruent copies**: `p, q, s > 0` -/
+theorem goldberg5II0_fillsSpaceDirect (p q s : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) :
+    FillsSpaceDirect (goldberg5II0 p q s) :=
+  g5II0_direct p q s hp hq hs
+
+/-- **every member of 5-III fills space by directly congruent copies**: `r ≠ s`, `r + 2 s ≠ 0` -/
+theorem goldberg5III_fillsSpaceDirect (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    FillsSpaceDirect (goldberg5III r s) :=
+  g5III_direct r s h1 h2
+
+/-- **every member of 5-IV fills space by directly congruent copies**: `r ≠ s`, `r + 2 s ≠ 0` -/
+theorem goldberg5IV_fillsSpaceDirect (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
+    FillsSpaceDirect (goldberg5IV r s) :=
+  g5IV_direct r s h1 h2
+
+/-- **5-V fills space by directly congruent copies** -/
+theorem goldberg5V_fillsSpaceDirect : FillsSpaceDirect goldberg5V :=
+  g5V_direct
+
+/-- **every member of 5-VI-1 fills space by directly congruent copies**: `0 < k < 1` -/
+theorem goldberg5VI1_fillsSpaceDirect (k : ℝ) (hk0 : 0 < k) (hk1 : k < 1) : FillsSpaceDirect (goldberg5VI1 k) :=
+  g5VI1_direct k (by linarith) hk1.le
+
+/-- **5-VI-0 fills space by directly congruent copies** -/
+theorem goldberg5VI0_fillsSpaceDirect : FillsSpaceDirect goldberg5VI0 :=
+  g5VI0_direct
+
+/-- **5-VII fills space by directly congruent copies** -/
+theorem goldberg5VII_fillsSpaceDirect : FillsSpaceDirect goldberg5VII :=
+  g5VII_direct
+
+/-- **5-VIII-1, the representative of Table 4** (`h, cot θ, W = 1, 1/2, 4`) fills space by directly congruent copies -/
+theorem goldberg5VIII1_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5VIII1 1 (1 / 2) 4) :=
+  g5VIII1_rep_direct
+
+/-- **5-VIII-0, the representative of Table 4** (`h, cot θ = 1, 1/2`) fills space by directly congruent copies -/
+theorem goldberg5VIII0_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5VIII0 1 (1 / 2)) :=
+  g5VIII0_rep_direct
+
+/-- **every member of 5-IX fills space by directly congruent copies**: `0 < a < 2` -/
+theorem goldberg5IX_fillsSpaceDirect (a : ℝ) (ha0 : 0 < a) (ha2 : a < 2) : FillsSpaceDirect (goldberg5IX a) :=
+  g5IX_direct a ha0.le ha2.le
+
+/-- **every member of 5-X fills space by directly congruent copies**: `0 < t < 1` -/
+theorem goldberg5X_fillsSpaceDirect (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1) : FillsSpaceDirect (goldberg5X t) :=
+  g5X_direct t ht0.le ht1.le
+
+/-- **5-XI, the representative of Table 4** (`a, λ = 1/2, 1/3`) fills space by directly congruent copies -/
+theorem goldberg5XI_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XI (1 / 2) (1 / 3)) :=
+  g5XI_rep_direct
+
+/-- **5-XII, the representative of Table 4** (`a, h = 1/2, 1`) fills space by directly congruent copies -/
+theorem goldberg5XII_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XII (1 / 2) 1) :=
+  g5XII_rep_direct
+
+/-- **5-XIII-1, the representative of Table 4** (`a, h, k = 1/2, 1, 1/3`) fills space by directly congruent copies -/
+theorem goldberg5XIII1_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIII1 (1 / 2) 1 (1 / 3)) :=
+  g5XIII1_rep_direct
+
+/-- **5-XIII-0, the representative of Table 4** (`a, h = 1/2, 1`) fills space by directly congruent copies -/
+theorem goldberg5XIII0_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIII0 (1 / 2) 1) :=
+  g5XIII0_rep_direct
+
+/-- **5-XIV-1, the representative of Table 4** (`p, q, f = 1/2, 1, 1/3`) fills space by directly congruent copies -/
+theorem goldberg5XIV1_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIV1 (1 / 2) 1 (1 / 3)) :=
+  g5XIV1_rep_direct
+
+/-- **5-XIV-0, the representative of Table 4** (`p, q = 1/2, 1`) fills space by directly congruent copies -/
+theorem goldberg5XIV0_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIV0 (1 / 2) 1) :=
+  g5XIV0_rep_direct
+
+/-! ## Proposition 4 (paper #129): the six achiral pieces (a reflection maps the piece onto itself) -/
+
+/-- **every member of 5-II-1 is achiral**: an isometry of determinant `-1` maps it onto itself -/
+theorem goldberg5II1_achiral (p q s h₀ : ℝ) :
+    ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5II1 p q s h₀ = goldberg5II1 p q s h₀ :=
+  goldberg5II1_achiral' p q s h₀
+
+/-- **every member of 5-II-0 is achiral** -/
+theorem goldberg5II0_achiral (p q s : ℝ) :
+    ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5II0 p q s = goldberg5II0 p q s :=
+  goldberg5II0_achiral' p q s
+
+/-- **every member of 5-III is achiral** -/
+theorem goldberg5III_achiral (r s : ℝ) :
+    ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5III r s = goldberg5III r s :=
+  goldberg5III_achiral' r s
+
+/-- **every member of 5-IV is achiral** -/
+theorem goldberg5IV_achiral (r s : ℝ) :
+    ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5IV r s = goldberg5IV r s :=
+  goldberg5IV_achiral' r s
+
+/-- **5-V is achiral** -/
+theorem goldberg5V_achiral :
+    ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5V = goldberg5V :=
+  goldberg5V_achiral'
+
+/-- **5-VII is achiral** -/
+theorem goldberg5VII_achiral :
+    ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
+      σ '' goldberg5VII = goldberg5VII :=
+  goldberg5VII_achiral'
 
 end GoldbergRevisited

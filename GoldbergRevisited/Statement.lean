@@ -117,6 +117,13 @@ tiling in the sense of `IsTiling` -/
 def FillsSpace (P : Set Space) : Prop :=
   ∃ (ι : Type) (g : ι → Space ≃ᵃⁱ[ℝ] Space), IsTiling P g
 
+/-- **`P` fills space by directly congruent copies**: some tiling `IsTiling P g` in which every isometry `g i` is
+proper, that is, the linear part of `g i` has determinant `1` (rotations and translations and their compositions;
+no reflections, so every copy `g i '' P` is directly congruent to `P`) -/
+def FillsSpaceDirect (P : Set Space) : Prop :=
+  ∃ (ι : Type) (g : ι → Space ≃ᵃⁱ[ℝ] Space), IsTiling P g ∧
+    ∀ i, LinearMap.det ((g i).linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = 1
+
 /-- the translation of space by the integer vector `x` -/
 noncomputable def intShift (x : Fin 3 → ℤ) : Space ≃ᵃⁱ[ℝ] Space :=
   AffineIsometryEquiv.constVAdd ℝ Space (WithLp.toLp 2 fun i => (x i : ℝ))
