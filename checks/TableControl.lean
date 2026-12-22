@@ -6,7 +6,7 @@ true statements are proved. Every `example` below must be REJECTED (eight errors
 Run: `lake env lean checks/TableControl.lean`. -/
 open GoldbergRevisited Real
 
--- a misprinted length (5-XII, column DE: printed `c`, the length of AB) claimed to hold
+-- a misprinted length (5-XII, column DE: printed `b`, the length of AB) claimed to hold
 example : row5XII.holds (true, 3) := by
   show row5XII.len 3 = row5XII.len 0
   rw [row5XII_l0, row5XII_l3] <;> (try push_cast) <;> (try simp only [Real.sqrt_one, mul_one]) <;> (try ring_nf)

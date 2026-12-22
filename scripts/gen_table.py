@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the Lean rows of Goldberg's Table II (paper #129, Theorem 2) and their proofs.
 
-Reads the study's transcription of the printed table (GOLD in the study script pentahedra.py, placed next to this
+Reads the study's transcription of the printed table (GOLD in the study script pentahedra.py, vendored next to this
 script) and its constructions. Usage: python3 gen_table.py GoldbergRevisited/Statement.lean OUTDIR; writes
   rows.lean.txt       : the Row definitions (in Statement.lean and Challenge.lean)
   TableRows.body.txt  : the body of GoldbergRevisited/TableRows.lean after its header (cell, sum, edge, corner proofs).

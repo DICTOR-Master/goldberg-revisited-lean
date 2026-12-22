@@ -79,11 +79,12 @@ sources:
       thirteen chiral pieces at the representatives, and every member of
       four of their families except 5-IX at a = 1) and
       Corollary 3 (the TRD trapezoid pyramid is Goldberg's 5-II-0 with
-      rhombus angle 120 degrees) are formalised. Not formalised: chirality
+      rhombus angle 120 degrees) are formalised, and so are Theorem 2 (the
+      corrections of Goldberg's table) and Goldberg's counts n and p of
+      Table 4, at the representatives of Table 4. Not formalised: chirality
       of every member of the chiral families with two or more parameters,
-      the Dehn invariants of Proposition 4, Goldberg's counts n and p, and
-      the corrections of
-      Goldberg's table (Theorem 2), which rest on exact computation.
+      the Dehn invariants of Proposition 4, and Theorem 2 and the counts for
+      every member of each family.
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "The space-filling pentahedra"
@@ -103,8 +104,10 @@ sources:
       #129 is his claim for these entries, stated for every member of each
       family and proved; Corollary 3 of #129 (the TRD trapezoid pyramid is
       congruent to his 5-II-0 with rhombus angle 120 degrees) rests on his
-      5-II-0 but is not in his paper. His counts n and p, the angle sums and
-      the printed edge values are not formalised.
+      5-II-0 but is not in his paper. His counts n and p (where he names the
+      region), the angle sums and the printed lengths and angles are
+      compared with his construction at the representatives of Table 4 of
+      #129 (Theorem 2 and Table 4 of #129).
     author_endorsement: "n/a"
   - title: "The space-filling pentahedra II"
     authors:
@@ -120,8 +123,9 @@ sources:
       pieces per 120-degree screw period). These constructions supply the
       pieces and the proofs of the Lean entry for 5-XI to 5-XIV-0; Theorem 1
       of #129 is his claim for these entries, stated for every member of
-      each family and proved. His counts n and p and the printed edge values
-      are not formalised.
+      each family and proved. His counts p and the printed lengths and
+      angles are compared with his construction at the representatives of
+      Table 4 of #129 (Theorem 2 and Table 4 of #129).
     author_endorsement: "n/a"
   - title: "Three infinite families of tetrahedral space-fillers"
     authors:
@@ -201,7 +205,10 @@ status:
     the other cells are identities between arc cosines of algebraic
     functions of the parameters, with sign conditions over the ranges);
     counts for 5-V, 5-VI-1, 5-VI-0 and 5-VII, for which Goldberg names no
-    region; whether the list of space-filling pentahedra is complete
+    region; the classes A, B and C of Table 3, the count of 22 misprints
+    among the 25 disagreeing cells and the faithfulness of the
+    transcription goldbergTable to the printed page, which are not Lean
+    statements; whether the list of space-filling pentahedra is complete
     (open).
   sorry_count: 0
   sorry_in_definitions: 0

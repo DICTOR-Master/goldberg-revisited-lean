@@ -22,7 +22,8 @@ thirteen families is chiral: 5-IX at `a = 1`, every right prism of 5-I, and one 
 (the same solid, at `a, h = √2/4, 3√2/4` and `p = q = √2/4`) are achiral, also proved. Theorem 2 is proved at Goldberg's own construction (the representatives of Table 4): **each of the 334 printed cells of
 his Table II holds exactly when it is not one of the 25 cells of Table 3**, every row's angle sum is computed (the printed
 sum is right except for 5-VIII-0, whose true sum is `45π/12`, not `48π/12`), and the three uncertain cells of 5-VI-0
-hold with the radical restored. **Goldberg's counts `n` and `p`**: for the fifteen entries where he names the region,
+hold with the radical restored. **Goldberg's counts `n` and `p`**: for the fifteen entries where he names the region
+(for 5-XI the printed p is cut off in our copy; 6 is the number his construction gives),
 that number of isometric copies with disjoint interiors makes up the region exactly. We found no earlier machine-checked
 proof that Goldberg's pentahedra fill space (sources in the paper, Section 7). Question answered: does every piece of Goldberg's Table II fill space as he says, for every member
 of its family? Yes.
@@ -139,7 +140,7 @@ and those are proved); the exact Dehn invariants of Proposition 4; Theorem 2 and
 at the representatives of Table 4, as the paper computes them; for 5-I the lateral cell is proved for every member):
 the other cells are identities between arc cosines of algebraic functions of the parameters, with sign conditions over
 the ranges, which the rational kernel check does not cover. Goldberg names no region for 5-V, 5-VI-1, 5-VI-0 and 5-VII,
-so no count is stated for them. Whether the list of space-filling pentahedra is complete is open. Each family is taken up to similarity; the ranges are Goldberg's open ranges, and nothing is stated at their ends
+so no count is stated for them; the classes A, B and C of Table 3, the count of 22 misprints among the 25 disagreeing cells, and the faithfulness of the transcription `goldbergTable` to the printed page are not Lean statements. Whether the list of space-filling pentahedra is complete is open. Each family is taken up to similarity; the ranges are Goldberg's open ranges, and nothing is stated at their ends
 (`formalization.yaml`, `fidelity`, lists the convex hull at each closed end: lower-dimensional, another entry, a
 tetrahedron, or a pentahedron not identified with another entry).
 
@@ -254,8 +255,8 @@ statements and no published correction of the table in the sources checked.
 - `CLAIMS.md`: each claim of the paper and the theorems that prove it.
 - `scripts/`: `check-lean-sources.py`, `verify-comparator.sh` (Palomar template), `compare_statements.py` (the one
   definitions block), `gen_certs.py` and `gen_direct_certs.py` (certificate generators; read the study data), `gen_chiral.py` (the search
-  data of `ChiralPenta`), `gen_table.py` and `gen_region.py` (the rows, cell proofs and region certificates; they read the
-  study's script `pentahedra.py`).
+  data of `ChiralPenta`), `gen_table.py` and `gen_region.py` (the rows, cell proofs and region certificates; they import
+  `pentahedra.py`, a copy of the study's script, vendored in `scripts/`).
 
 ## Build and check
 
@@ -287,7 +288,7 @@ a right prism of 5-I, the 5-IX search on `0 < a < 2` (which contains the achiral
 `t - 1` on `0 < t < 2`, extremality with the zero functional, and 5-IX claimed chiral at `a = 1`; the library proves
 the first five evaluate to `false` (`chk_5VII_fails`, `chk_5IRight_fails`, `chk_5IX_wide_fails`, `nzI_root_fails`,
 `extI_zero_fails`).
-For Theorem 2 and the counts (`checks/TableControl.lean`, eight errors expected): a misprinted length (5-XII, `DE`) and
+For Theorem 2 and the counts (`checks/TableControl.lean`, eight errors expected and found): a misprinted length (5-XII, `DE`) and
 a misprinted angle (5-VIII-0, `AB`) claimed to hold with the tactics of the true cells; the printed sum `48π/12` of
 5-VIII-0 claimed; the 5-VI-0 length read as `3/2` claimed; two different angles of 5-I claimed equal by the rational
 test; 24 disagreements claimed; and the 5-IV region certificate with one copy left out (the volume check fails) and
@@ -297,7 +298,7 @@ Submission, when the author decides: <https://submit.palomar-registry.org/>.
 
 ### About the GitHub workflow
 
-The library and its documentation build in the GitHub workflow, but the free hosted runner does not have the memory for
+The library and its documentation build in the GitHub workflow on `main`, but the free hosted runner does not have the memory for
 the full three-kernel comparator on this library (the run is stopped while one kernel replays the solution). The
 comparator is run in full on a larger machine (Lean's kernel, NanoDa and con-ron, the last with `CON_RON_JOBS=1`).
 Palomar entry: PALOMAR-2026-12-06-000062.

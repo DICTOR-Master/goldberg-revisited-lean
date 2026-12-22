@@ -4,7 +4,7 @@
 For each entry where Goldberg names the region that his n (or p) copies fill, the study's certificate gives the copies
 inside the region. Here each copy is written as a rational motion (keeping the Gram form of the frame) of the row's
 corners, the region by a corner and three edges, with separating normals and a tetrahedral split of the piece.
-Needs the study script pentahedra.py next to this script. Writes RegionCerts.body.txt (the body of
+Needs the study script pentahedra.py (vendored next to this script). Writes RegionCerts.body.txt (the body of
 GoldbergRevisited/RegionCerts.lean after its header) and regions.lean.txt (the list in Statement and Challenge). Prints FINAL ok when all
 fifteen certificates pass the same checks in Python as the Lean `RCert.check`.
 """
