@@ -15,11 +15,12 @@ finite). Also proved: the trapezoid pyramid of the trapezo-rhombic dodecahedron 
 with rhombus angle 120°. Proposition 4 of the paper is proved too: **tilings by directly congruent copies** (rotations
 and translations only), for every member of 5-II-1, 5-II-0, 5-III, 5-IV, 5-VI-1, 5-IX and 5-X and for 5-V, 5-VI-0 and
 5-VII, and at the representative parameters of the paper's Table 4 for 5-I, 5-VIII-1, 5-VIII-0 and 5-XI to 5-XIV-0;
-the six achiral pieces (5-II-1, 5-II-0, 5-III, 5-IV, 5-V, 5-VII) are mapped onto themselves by a reflection; and the
-other thirteen are **chiral** (no reflection maps them onto themselves) at the representative parameters, as the
+the six achiral pieces (5-II-1, 5-II-0, 5-III, 5-IV, 5-V, 5-VII) are mapped onto themselves by an isometry of determinant −1; and the
+other thirteen are **chiral** (no isometry of determinant −1, mirror or rotary reflection, maps them onto themselves) at the representative parameters, as the
 paper states, and for every member of 5-VI-1, 5-X, 5-VIII-0 and of 5-IX except `a = 1`. Not every member of the
 thirteen families is chiral: 5-IX at `a = 1`, every right prism of 5-I, and one member each of 5-XIII-0 and 5-XIV-0
-(the same solid, at `a, h = √2/4, 3√2/4` and `p = q = √2/4`) are achiral, also proved. We found no earlier machine-checked proof that Goldberg's pentahedra fill space (sources in the
+(at `a, h = √2/4, 3√2/4` and `p = q = √2/4`; the two definitions have the same corner list at these values; the
+equality is not a compared statement) are achiral, also proved. We found no earlier machine-checked proof that Goldberg's pentahedra fill space (sources in the
 paper, Section 7). Question answered: does every piece of Goldberg's Table II fill space as he says, for every member
 of its family? Yes.
 
@@ -141,7 +142,7 @@ The proofs are in the library `GoldbergRevisited`:
 * `CubePyramid`, `FamilyTRD`: the cube's centre pyramid; the TRD pyramid by an explicit isometry (rotation by 150°
   about the axis and a translation).
 * `Direct`, `DirectCerts`, `DirectPenta` (Proposition 4): the determinant `idet` of an isometry (multiplicative,
-  `1` or `-1`); `fillsSpaceDirect_of_achiral` (if a reflection maps `P` onto itself, every copy `g i '' P` with
+  `1` or `-1`); `fillsSpaceDirect_of_achiral` (if an isometry of determinant −1 maps `P` onto itself, every copy `g i '' P` with
   `idet (g i) = -1` is also the image of `P` under the proper isometry `σ.trans (g i)`, so any tiling gives a direct
   one); direct forms of the moving, splitting and stacking lemmas (`isTiling_of_split` exposes the tiling built by the
   split lemma); `Cert.properOK` (every placed motion has determinant `1`, decided in the kernel) and

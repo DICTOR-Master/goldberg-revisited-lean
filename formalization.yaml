@@ -29,7 +29,8 @@ project:
     for every member of 5-II-1, 5-II-0, 5-III, 5-IV, 5-VI-1, 5-IX and 5-X,
     for 5-V, 5-VI-0 and 5-VII, and for 5-I, 5-VIII-1, 5-VIII-0 and 5-XI to
     5-XIV-0 at the representative parameters of the paper's Table 4; a
-    piece mapped onto itself by a reflection fills space directly as soon
+    piece mapped onto itself by an isometry of determinant -1 fills space
+    directly as soon
     as it fills space, and the six achiral pieces are shown to be so
     mapped; the other routes keep Goldberg's constructions with proper
     motions, certificates with motions of determinant 1, and the prism of
@@ -128,7 +129,13 @@ sources:
     relationship: "background"
     note: "Tetrahedron No. 1, whose halves and quarters are 5-V, 5-VI and 5-VII (cited through Goldberg)."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/DICTOR-Master/goldberg-revisited-part2-lean"
+    relationship: "other"
+    note: "DICTO's Part II entry (PALOMAR-2026-12-12-000015 v1; Goldberg's hexahedra, paper #134): it carries over the definitions and the library of this entry unchanged and obtains 6-XV as half of 5-XII."
+  - id: "https://github.com/DICTOR-Master/goldberg-revisited-part3-lean"
+    relationship: "other"
+    note: "DICTO's Part III entry (PALOMAR-2026-12-19-000331 v1; Goldberg's heptahedra, paper #135): the same definition of filling space and the same library."
 
 status:
   scope: >-

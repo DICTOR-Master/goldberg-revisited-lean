@@ -447,7 +447,7 @@ theorem goldberg5XIV1_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIV1 (1 
 theorem goldberg5XIV0_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIV0 (1 / 2) 1) := by
   sorry
 
-/-! ## Proposition 4 (paper #129): the six achiral pieces (a reflection maps the piece onto itself) -/
+/-! ## Proposition 4 (paper #129): the six achiral pieces (an isometry of determinant `-1` maps the piece onto itself) -/
 
 /-- **every member of 5-II-1 is achiral**: an isometry of determinant `-1` maps it onto itself -/
 theorem goldberg5II1_achiral (p q s h₀ : ℝ) :
@@ -581,7 +581,8 @@ theorem goldberg5XIII0_achiral_member :
       σ '' goldberg5XIII0 (√2 / 4) (3 * √2 / 4) = goldberg5XIII0 (√2 / 4) (3 * √2 / 4) := by
   sorry
 
-/-- **5-XIV-0 at `p = q = √2/4` is achiral (the same solid as the member of 5-XIII-0)** -/
+/-- **5-XIV-0 at `p = q = √2/4` is achiral** (the two definitions have the same corner list as the member of 5-XIII-0 at
+these values; the equality is not a compared statement) -/
 theorem goldberg5XIV0_achiral_member :
     ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
       σ '' goldberg5XIV0 (√2 / 4) (√2 / 4) = goldberg5XIV0 (√2 / 4) (√2 / 4) := by
