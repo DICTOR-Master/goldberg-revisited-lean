@@ -1,8 +1,8 @@
 # Goldberg's Space-Filling Pentahedra in Lean
 
 A Lean 4 / Mathlib formalisation of **Theorem 1, Theorem 2, Proposition 4 and Corollary 3 of DICTO's paper #129**, *Goldberg's Space-Fillers
-Revisited: Knowns and Unknowns. Part I: The Pentahedra* (Version 1, 6 December 2026,
-DICTO DOI: [10.5281/zenodo.24885696](https://doi.org/10.5281/zenodo.24885696); all versions
+Revisited: Knowns and Unknowns. Part I: The Pentahedra* (Version 2, 28 December 2026,
+DICTO DOI: [10.5281/zenodo.25718614](https://doi.org/10.5281/zenodo.25718614); all versions
 [10.5281/zenodo.24885695](https://doi.org/10.5281/zenodo.24885695)).
 
 **Known, new, and the question answered.** Michael Goldberg tabulated the known convex space-filling pentahedra in
@@ -19,11 +19,13 @@ the six achiral pieces (5-II-1, 5-II-0, 5-III, 5-IV, 5-V, 5-VII) are mapped onto
 other thirteen are **chiral** (no reflection maps them onto themselves) at the representative parameters, as the
 paper states, and for every member of 5-VI-1, 5-X, 5-VIII-0 and of 5-IX except `a = 1`. Not every member of the
 thirteen families is chiral: 5-IX at `a = 1`, every right prism of 5-I, and one member each of 5-XIII-0 and 5-XIV-0
-(the same solid, at `a, h = √2/4, 3√2/4` and `p = q = √2/4`) are achiral, also proved. Version 3 adds Theorem 2:
+(the same solid, at `a, h = √2/4, 3√2/4` and `p = q = √2/4`) are achiral, also proved. The version numbers below are those of this repository. Version 3 adds Theorem 2:
 Goldberg's Table II checked cell by cell against his constructions (334 printed cells, 25 in disagreement), and his
-counts `n` and `p`. Version 4 completes Proposition 4: **the Dehn invariant of every member of all nineteen entries is
-zero**, from a general theorem proved here (a convex polytope with a lattice-periodic tiling of space by congruent
-copies has Dehn invariant zero; the periodic case of a theorem of Debrunner, 1980); **every member** of 5-VIII-1, 5-XI,
+counts `n` and `p` for fifteen entries. Version 4 completes Proposition 4: **the Dehn invariant of every member of all
+nineteen entries is zero**, from a general theorem (`periodicTiling_dehnSet`: a convex polytope with a lattice-periodic
+tiling of space by congruent copies has Dehn invariant zero; the periodic case of a theorem of Debrunner, 1980); this
+theorem and its modules `DehnPeriodic` and `DehnPrism` are the same as in DICTO's Part II entry,
+PALOMAR-2026-12-12-000015 (its version 2), shared word for word; **every member** of 5-VIII-1, 5-XI,
 5-XII, 5-XIII-1 and 5-XIV-1 is chiral in the paper's ranges; and the **complete achiral sets** of 5-I, 5-XIII-0 and
 5-XIV-0 are determined (5-I: the right prisms and the prisms over an isosceles base with the lateral edge in its
 mirror plane; one member each of 5-XIII-0 and 5-XIV-0). We found no earlier machine-checked proof that Goldberg's pentahedra fill space (sources in the
@@ -77,7 +79,8 @@ them, the representative of Table 4 for the other nine), six `…_achiral` state
 maps the piece onto itself), and four statements giving achiral members of chiral families.
 From Theorem 2 (9, version 3): `goldbergTable_pieces`, `goldbergTable_edges`, `goldbergTable_cells`,
 `goldbergTable_counts`, `goldbergTable_sums`, `goldberg5VIII0_angleSum`, `goldberg5VI0_radicals`, `goldberg5I_lateral`,
-and Goldberg's counts `goldbergRegions_filled`. Version 4 (6): `periodicTiling_dehnSet` (the general theorem),
+and Goldberg's counts `goldbergRegions_filled`. Version 4 (6): `periodicTiling_dehnSet` (the general theorem, shared with
+PALOMAR-2026-12-12-000015),
 `goldbergPentahedra_dehnSet` (one conjunction of nineteen statements, one for each entry), `goldbergPentahedra_chiral`
 (seven statements), `goldberg5I_achiral_iff`, `goldberg5I_achiral_apex` (three) and `goldbergPentahedra_ends` (six).
 The statements of version 4 are grouped by family so that `Challenge.lean` stays within Palomar's limit of 1,000
@@ -125,12 +128,18 @@ lines; each conjunct is a theorem of the library under its own name (`goldberg5I
 Not stated in Lean (paper, Section 5): tilings by directly congruent copies for every member of 5-I,
 5-VIII-1, 5-VIII-0 and 5-XI to 5-XIV-0 (the paper's Proposition 4 states them at the representative parameters only,
 and those are proved); the cells of the table and Goldberg's counts `n` and `p` away from the representatives of
-Table 4 (Theorem 2 is proved at the representatives; `goldberg5I_lateral` for every member); that the right prisms
+Table 4 (Theorem 2 is proved at the representatives; `goldberg5I_lateral` for every member); the computed values of
+the paper's Table 3 for the cells in disagreement, other than the three lengths of 5-VI-0 and the angle sum of
+5-VIII-0; the classes A, B and C of Theorem 2 and the count of 22 misprints (they concern the printed page); the three
+statements of Goldberg's text taken up in the paper's Section 4; Goldberg's `n` for 5-V, 5-VI-1, 5-VI-0 and 5-VII (the
+regions are stated for the other fifteen entries; for 5-XI the count 6 is that of the construction, the column `p`
+being cut off in the copy used); that the right prisms
 `a = 0`, `h = 2k` of 5-XIII-1, `a = 0` of 5-XII and `p = q = 0` of 5-XIV-1 are achiral (they lie outside the paper's
 ranges `a, p, q > 0`). Whether the list of space-filling pentahedra is complete is open. Each family is taken up to
 similarity; the ranges of Theorem 1 are Goldberg's open ranges. At the ends, version 4 states the pieces `k = 0`,
-`k = h` of 5-XIII-1 and `f = 0` of 5-XIV-1 (`goldbergPentahedra_ends`), and the Dehn statement holds on the closed
-ranges listed in the table above; nothing else is stated at the ends
+`k = h` of 5-XIII-1 and `f = 0` of 5-XIV-1 (`goldbergPentahedra_ends`), the Dehn statement holds on the closed
+ranges listed in the table above, and the chirality statements of 5-XIII-1, 5-XIII-0, 5-XIV-1 and 5-XIV-0 include
+`a = 0`, `p = 0` and `q = 0` (`goldbergPentahedra_chiral`); that a piece fills space is not stated at any end
 (`formalization.yaml`, `fidelity`, lists the convex hull at each closed end: lower-dimensional, another entry, a
 tetrahedron, or a pentahedron not identified with another entry).
 
@@ -198,11 +207,14 @@ The proofs are in the library `GoldbergRevisited`:
   of the piece with disjoint interiors make up the region exactly), which gives Goldberg's counts.
 * `DehnCanon/` (a second library of this repository, namespace `DehnCanon.Library`): the Dehn invariant of a set
   `dehnSet`, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`, with its dissection theorem, its invariance under isometries and its scaling law;
-  the modules are those of DICTO's entry on Hilbert's third problem (dehn-canon-lean,
+  its fourteen modules are modules of DICTO's entry on Hilbert's third problem (dehn-canon-lean,
   PALOMAR-2026-11-20-000003), unchanged. The definitions block of `Challenge.lean` (and so `Statement`) repeats its definitions in the
   namespace `DehnCanon`, at its end, and `Solution.lean` uses the library theorems through them (the two copies unfold to the
-  same terms).
-* `DehnPeriodic`, `DehnPrism`, `DehnPenta` (Proposition 4, Dehn invariants, version 4): `dehnSet_eq_zero_of_periodic`
+  same terms). That each piece is a convex polytope in the sense of `IsPoly`, which the edge-sum reading of `dehnSet`
+  needs, is proved in the library (`tp_isPoly` for the truncated prisms, `isPoly_of_image` and `isPoly_linear_image`
+  for their images, `isPoly_g5V` and the like for the certificate pieces) and is not among the compared statements.
+* `DehnPeriodic`, `DehnPrism`, `DehnPenta` (Proposition 4, Dehn invariants, version 4; `DehnPeriodic` and `DehnPrism`
+  are the same files as in DICTO's Part II entry, PALOMAR-2026-12-12-000015): `dehnSet_eq_zero_of_periodic`
   and `dehnSet_eq_zero_of_isTiling`: a convex polytope with a lattice-periodic tiling of space by congruent copies
   (finitely many classes modulo the lattice) has Dehn invariant zero. Proof: the tiles and a fundamental
   parallelepiped are two dissections of the same region up to lattice translations, so `m · D(P)` is the invariant of
@@ -248,7 +260,8 @@ The proofs are in the library `GoldbergRevisited`:
   truncated prisms and the split and clipping
   lemmas, each with a negative control, apply to other space-fillers.
 * **The table checked against it.** The same exact rebuild found 25 of Goldberg's 334 printed cells in disagreement with
-  his constructions (22 misprints with clear print, 3 not certain in the copy used); the paper gives the computed values.
+  his constructions (the paper classes 22 as misprints with clear print and 3 as not certain in the copy used, and gives
+  the computed values; the classes are not Lean statements).
 
 ## Literature and sources checked
 
@@ -262,9 +275,10 @@ statements and no published correction of the table in the sources checked.
 
 - `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 85 compared theorems; read
   this first.
-- `Solution.lean`: the same definitions and statements with proofs.
+- `Solution.lean`: the same statements with proofs; the definitions come from
+  `GoldbergRevisited/Statement.lean`.
 - `GoldbergRevisited/`: the proof library (see the proof account).
-- `DehnCanon/`: the Dehn invariant library (from DICTO's dehn-canon-lean), used by the Dehn theorems.
+- `DehnCanon/`: the Dehn invariant library (from DICTO's dehn-canon-lean, PALOMAR-2026-11-20-000003), used by the Dehn theorems.
 - `comparator.json`: the 85 compared theorems and the permitted axioms.
 - `checks/`: `DirectControl.lean` and `ChiralControl.lean` (six changed claims each, for the direct copies and for
   chirality, each rejected) and `DirectAxioms.lean` (the axioms of the 42 theorems of Proposition 4);
@@ -272,7 +286,7 @@ statements and no published correction of the table in the sources checked.
   `DehnChiralControl.lean` (sixteen wrong claims about the Dehn invariants and the chirality of every member, each
   rejected) and `DehnChiralAxioms.lean` (the axioms of the six theorems of version 4).
 - `formalization.yaml`: metadata (v0.4).
-- `CLAIMS.md`: each claim of the paper and the theorems that prove it.
+- `CLAIMS.md`: each claim of the paper, and each further claim of this entry, with the theorems that prove it.
 - `scripts/`: `check-lean-sources.py`, `verify-comparator.sh` (Palomar template), `compare_statements.py` (the one
   definitions block), `gen_certs.py` and `gen_direct_certs.py` (certificate generators; read the study data), `gen_chiral.py` (the search
   data of `ChiralPenta`), `pentahedra.py`, `gen_table.py` and `gen_region.py` (the rows and the region certificates
@@ -326,10 +340,11 @@ Submission, when the author decides: <https://submit.palomar-registry.org/>.
 ### About the GitHub workflow
 
 The library and its documentation build in the GitHub workflow, but the free hosted runner does not have the memory for
-the full three-kernel comparator on this library (the run is stopped while one kernel replays the solution). The
-comparator passes in full on a larger machine for version 2 at commit 86bb5aa (70 compared theorems; Lean's kernel,
-NanoDa and con-ron, the last with `CON_RON_JOBS=1`, all accept; altered statements are rejected). Palomar entry:
-PALOMAR-2026-12-06-000062.
+the full three-kernel comparator on this library (the run is stopped while one kernel replays the solution). On a
+larger machine every module builds with the standard axioms only, `scripts/compare_statements.py` finds the
+statements of `Challenge.lean` and `Solution.lean` the same, and the wrong claims of `checks/DehnChiralControl.lean`
+and `checks/TableControl.lean` are rejected. The three-kernel comparator on this commit is the one run by Palomar's
+own check. Palomar entry: PALOMAR-2026-12-06-000062.
 
 ## Authorship
 
