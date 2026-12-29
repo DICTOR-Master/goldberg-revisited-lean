@@ -199,8 +199,8 @@ The proofs are in the library `GoldbergRevisited`:
 * `DehnCanon/` (a second library of this repository, namespace `DehnCanon.Library`): the Dehn invariant of a set
   `dehnSet`, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`, with its dissection theorem, its invariance under isometries and its scaling law;
   the modules are those of DICTO's entry on Hilbert's third problem (dehn-canon-lean,
-  PALOMAR-2026-11-20-000003), unchanged. `Challenge.lean` and `Solution.lean` repeat its definitions in the
-  namespace `DehnCanon`, and `Solution.lean` uses the library theorems through them (the two copies unfold to the
+  PALOMAR-2026-11-20-000003), unchanged. The definitions block of `Challenge.lean` (and so `Statement`) repeats its definitions in the
+  namespace `DehnCanon`, at its end, and `Solution.lean` uses the library theorems through them (the two copies unfold to the
   same terms).
 * `DehnPeriodic`, `DehnPrism`, `DehnPenta` (Proposition 4, Dehn invariants, version 4): `dehnSet_eq_zero_of_periodic`
   and `dehnSet_eq_zero_of_isTiling`: a convex polytope with a lattice-periodic tiling of space by congruent copies

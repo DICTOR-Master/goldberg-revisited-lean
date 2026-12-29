@@ -29,11 +29,6 @@ namespace GoldbergRevisited
 
 open Set
 
-/-- **`P` is achiral**: some isometry of determinant `-1` (a reflection, possibly composed with a motion) maps `P`
-onto itself; a piece that is not achiral is chiral -/
-def Achiral (P : Set Space) : Prop :=
-  ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧ σ '' P = P
-
 namespace Multi
 
 /-! ## Coefficient domains -/
