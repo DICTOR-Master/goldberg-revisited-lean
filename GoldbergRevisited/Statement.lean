@@ -229,4 +229,318 @@ def goldberg5XIV1 (p q f : ℝ) : Set Space :=
 def goldberg5XIV0 (p q : ℝ) : Set Space :=
   convexHull ℝ {!₂[0, 0, 0], !₂[1, 0, p], !₂[1 / 2, √3 / 2, p + q], !₂[0, 0, 2 * p + q], !₂[1, 0, 2 * p + 2 * q]}
 
+/-! ## Goldberg's Table II as printed (Theorem 2 of paper #129)
+
+Each entry of Goldberg's Table II is a `Row`: the piece at one rational member of its family (`piece`, one of the
+definitions above), its corners `A, B, C, D, E, F` (5-III, 5-IV: `A, B, C, D, E`; pyramids: `F = C`) as rational
+coordinates in a frame (`framePt`), its edges in Goldberg's column order with one corner of each of the two facets
+at the edge, and the printed cells, transcribed: lengths (`LE`) and dihedral angles (`AE`) in Goldberg's letters,
+each letter fixed by one cell of its row (`ldefs`, `adefs`), the printed angle sum, and the true one. -/
+
+/-- the component of `v` orthogonal to `e` -/
+noncomputable def perpTo (e v : Space) : Space := v - (inner ℝ v e / inner ℝ e e) • e
+
+/-- **the dihedral angle at the edge `PQ`** between the half-planes bounded by the line `PQ` that contain `R` and
+`S`: the angle between the components of `R - P` and `S - P` orthogonal to `Q - P` -/
+noncomputable def dihedral (P Q R S : Space) : ℝ :=
+  InnerProductGeometry.angle (perpTo (Q - P) (R - P)) (perpTo (Q - P) (S - P))
+
+/-- `PQ` is an edge of the convex set `K` where the facet through `R` meets the facet through `S`: the planes `PQR`
+and `PQS` support `K`, and `S` lies strictly inside the half-space of the plane `PQR`, `R` inside that of `PQS` -/
+def IsEdgeOf (K : Set Space) (P Q R S : Space) : Prop :=
+  P ∈ K ∧ Q ∈ K ∧ R ∈ K ∧ S ∈ K ∧ P ≠ Q ∧
+    ∃ n m : Space, inner ℝ n (Q - P) = 0 ∧ inner ℝ n (R - P) = 0 ∧ inner ℝ m (Q - P) = 0 ∧
+      inner ℝ m (S - P) = 0 ∧ (∀ X ∈ K, inner ℝ n (X - P) ≤ 0 ∧ inner ℝ m (X - P) ≤ 0) ∧
+      inner ℝ n (S - P) < 0 ∧ inner ℝ m (R - P) < 0
+
+/-- the point with rational coordinates `u` in the Cartesian frame (`hex = false`) or in the frame of the
+equilateral prism of the 1974 entries (`hex = true`: edges `(1, 0, 0)`, `(1/2, √3/2, 0)`, `(0, 0, 1)`) -/
+noncomputable def framePt (hex : Bool) (u : Fin 3 → ℚ) : Space :=
+  if hex then !₂[(u 0 : ℝ) + (u 1 : ℝ) / 2, (u 1 : ℝ) * √3 / 2, u 2] else !₂[u 0, u 1, u 2]
+
+/-- a printed length: `len e` the length of the edge in column `e` (from `0`), `var c` Goldberg's letter `c`,
+`num q` the number `q`, `rt q` the number `√q`, sums, differences, rational multiples, `hyp a b` = `√(a² + b²)` -/
+inductive LE where
+  | len (e : ℕ) | var (c : Char) | num (q : ℚ) | rt (q : ℚ)
+  | add (a b : LE) | sub (a b : LE) | smul (q : ℚ) (a : LE) | hyp (a b : LE)
+
+/-- a printed angle: `ang e` the dihedral angle at the edge in column `e`, `var c` Goldberg's letter `c`,
+`pi q` = `q π`, sums, differences and rational multiples -/
+inductive AE where
+  | ang (e : ℕ) | var (c : Char) | pi (q : ℚ) | add (a b : AE) | sub (a b : AE) | smul (q : ℚ) (a : AE)
+
+/-- a length cell: printed value, or not printed -/
+inductive LCell where | val (x : LE) | blank
+
+/-- an angle cell: printed value, or the dash of an edge of length `0` (the edge `CF` of a pyramid) -/
+inductive ACell where | val (x : AE) | noEdge
+
+/-- the value of a length expression without letters (`m e`: the length of edge `e`) -/
+noncomputable def LE.eval0 (m : ℕ → ℝ) : LE → ℝ
+  | .len e => m e | .var _ => 0 | .num q => q | .rt q => √(q : ℝ)
+  | .add a b => a.eval0 m + b.eval0 m | .sub a b => a.eval0 m - b.eval0 m
+  | .smul q a => q * a.eval0 m | .hyp a b => √(a.eval0 m ^ 2 + b.eval0 m ^ 2)
+
+/-- the value of a printed length, each letter `c` replaced by its definition `d.lookup c` -/
+noncomputable def LE.eval (d : List (Char × LE)) (m : ℕ → ℝ) : LE → ℝ
+  | .len e => m e | .var c => ((d.lookup c).getD (.num 0)).eval0 m | .num q => q | .rt q => √(q : ℝ)
+  | .add a b => a.eval d m + b.eval d m | .sub a b => a.eval d m - b.eval d m
+  | .smul q a => q * a.eval d m | .hyp a b => √(a.eval d m ^ 2 + b.eval d m ^ 2)
+
+/-- the value of an angle expression without letters (`m e`: the dihedral angle at edge `e`) -/
+noncomputable def AE.eval0 (m : ℕ → ℝ) : AE → ℝ
+  | .ang e => m e | .var _ => 0 | .pi q => q * Real.pi
+  | .add a b => a.eval0 m + b.eval0 m | .sub a b => a.eval0 m - b.eval0 m | .smul q a => q * a.eval0 m
+
+/-- the value of a printed angle, each letter `c` replaced by its definition `d.lookup c` -/
+noncomputable def AE.eval (d : List (Char × AE)) (m : ℕ → ℝ) : AE → ℝ
+  | .ang e => m e | .var c => ((d.lookup c).getD (.pi 0)).eval0 m | .pi q => q * Real.pi
+  | .add a b => a.eval d m + b.eval d m | .sub a b => a.eval d m - b.eval d m | .smul q a => q * a.eval d m
+
+/-- one entry of Goldberg's Table II at one member of its family -/
+structure Row where
+  sym : String
+  hex : Bool
+  piece : Set Space
+  corners : List (Fin 3 → ℚ)
+  edges : List (ℕ × ℕ × ℕ × ℕ)
+  lens : List LCell
+  angs : List ACell
+  ldefs : List (Char × LE)
+  adefs : List (Char × AE)
+  printedSum : AE
+  trueSum : AE
+
+/-- corner `i` of the row -/
+noncomputable def Row.pt (r : Row) (i : ℕ) : Space := framePt r.hex (r.corners.getD i 0)
+
+/-- edge `e`: its ends `P, Q` and one further corner `R`, `S` of each facet at the edge -/
+def Row.edge (r : Row) (e : ℕ) : ℕ × ℕ × ℕ × ℕ := r.edges.getD e (0, 0, 0, 0)
+
+/-- the length of edge `e` -/
+noncomputable def Row.len (r : Row) (e : ℕ) : ℝ := dist (r.pt (r.edge e).1) (r.pt (r.edge e).2.1)
+
+/-- the dihedral angle at edge `e` -/
+noncomputable def Row.ang (r : Row) (e : ℕ) : ℝ :=
+  dihedral (r.pt (r.edge e).1) (r.pt (r.edge e).2.1) (r.pt (r.edge e).2.2.1) (r.pt (r.edge e).2.2.2)
+
+/-- column `e` is an edge (its angle cell is not a dash) -/
+def Row.isEdge (r : Row) (e : ℕ) : Bool := match r.angs.getD e .noEdge with | .val _ => true | .noEdge => false
+
+/-- the printed cells: `(true, e)` the length, `(false, e)` the angle of column `e` -/
+def Row.cells (r : Row) : List (Bool × ℕ) :=
+  ((List.range r.lens.length).filter fun e => match r.lens.getD e .blank with | .val _ => true | .blank => false).map
+    (true, ·) ++ (List.range r.angs.length).map (false, ·)
+
+/-- **what a printed cell says**: the edge has the printed length, the dihedral angle has the printed value, a dash
+says that the edge has length `0` -/
+def Row.holds (r : Row) : Bool × ℕ → Prop
+  | (true, e) => match r.lens.getD e .blank with | .val x => r.len e = x.eval r.ldefs r.len | .blank => True
+  | (false, e) => match r.angs.getD e .noEdge with
+    | .val x => r.ang e = x.eval r.adefs r.ang | .noEdge => r.pt (r.edge e).1 = r.pt (r.edge e).2.1
+
+/-- the sum of the dihedral angles at the edges -/
+noncomputable def Row.angleSum (r : Row) : ℝ := (((List.range r.angs.length).filter r.isEdge).map r.ang).sum
+
+/-- the sum of the printed angle cells of the row -/
+noncomputable def Row.rowSum (r : Row) : ℝ :=
+  ((List.range r.angs.length).map fun e => match r.angs.getD e .noEdge with
+    | .val x => x.eval r.adefs r.ang | .noEdge => 0).sum
+
+/-- the triangular prism with base corners `o`, `o + u`, `o + v` and lateral edge `w` -/
+def triPrism (o u v w : Space) : Set Space :=
+  {z | ∃ a b c : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ a + b ≤ 1 ∧ 0 ≤ c ∧ c ≤ 1 ∧ z = o + a • u + b • v + c • w}
+
+/-- the parallelepiped with corner `o` and edges `u`, `v`, `w` -/
+def parReg (o u v w : Space) : Set Space :=
+  {z | ∃ a b c : ℝ, 0 ≤ a ∧ a ≤ 1 ∧ 0 ≤ b ∧ b ≤ 1 ∧ 0 ≤ c ∧ c ≤ 1 ∧ z = o + a • u + b • v + c • w}
+
+/-- **Goldberg's count**: `n` copies of `P` (images under isometries) with pairwise disjoint interiors make up the
+region `R` exactly -/
+def FilledBy (P : Set Space) (n : ℕ) (R : Set Space) : Prop :=
+  ∃ g : Fin n → Space ≃ᵃⁱ[ℝ] Space, (⋃ i, g i '' P) = R ∧
+    Pairwise fun i j => Disjoint (interior (g i '' P)) (interior (g j '' P))
+
+def row5I : Row :=
+  { sym := "5-I", hex := false, piece := goldberg5I 4 1 3 1 1 3,
+    corners := [![0, 0, 0], ![4, 0, 0], ![1, 3, 0], ![1, 1, 3], ![5, 1, 3], ![2, 4, 3]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 5), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 0, 1)],
+    lens := [.val (.var 'c'), .val (.var 'a'), .val (.var 'b'), .val (.var 'c'), .val (.var 'a'), .val (.var 'b'), .val (.var 's'), .val (.var 's'), .val (.var 's')],
+    angs := [.val (.var 'β'), .val (.var 'α'), .val (.var 'β'), .val (.sub (.pi 1) (.var 'β')), .val (.sub (.pi 1) (.var 'α')), .val (.sub (.pi 1) (.var 'γ')), .val (.var 'ξ'), .val (.var 'η'), .val (.sub (.sub (.pi 1) (.var 'ξ')) (.var 'η'))],
+    ldefs := [('c', .len 0), ('a', .len 1), ('b', .len 2), ('s', .len 6)], adefs := [('β', .ang 0), ('α', .ang 1), ('γ', .sub (.pi 1) (.ang 5)), ('ξ', .ang 6), ('η', .ang 7)], printedSum := .pi 4, trueSum := .pi 4 }
+
+def row5II1 : Row :=
+  { sym := "5-II-1", hex := false, piece := goldberg5II1 2 1 (1 / 4) (3 / 2),
+    corners := [![(-2), 0, (-1 / 2)], ![0, 1, 0], ![2, 0, (1 / 2)], ![(-2), 0, (7 / 2)], ![0, 1, 3], ![2, 0, (5 / 2)]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 5), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 0, 1)],
+    lens := [.val (.var 'c'), .val (.var 'c'), .val (.var 'b'), .val (.var 'b'), .val (.var 'c'), .val (.var 'c'), .val (.add (.var 'u') (.smul 2 (.var 'a'))), .val (.add (.var 'u') (.var 'a')), .val (.var 'u')],
+    angs := [.val (.var 'γ'), .val (.sub (.pi 1) (.var 'γ')), .val (.pi (1 / 2)), .val (.sub (.pi 1) (.var 'γ')), .val (.var 'γ'), .val (.pi (1 / 2)), .val (.smul (1 / 2) (.var 'α')), .val (.sub (.pi 1) (.var 'α')), .val (.smul (1 / 2) (.var 'α'))],
+    ldefs := [('c', .len 0), ('b', .len 2), ('u', .len 8), ('a', .sub (.len 7) (.len 8))], adefs := [('γ', .ang 0), ('α', .sub (.pi 1) (.ang 7))], printedSum := .pi 4, trueSum := .pi 4 }
+
+def row5II0 : Row :=
+  { sym := "5-II-0", hex := false, piece := goldberg5II0 2 1 (1 / 4),
+    corners := [![(-2), 0, (-1 / 2)], ![0, 1, 0], ![2, 0, (1 / 2)], ![(-2), 0, (3 / 2)], ![0, 1, 1], ![2, 0, (1 / 2)]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 2), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 2, 5)],
+    lens := [.val (.var 'c'), .val (.var 'c'), .val (.var 'b'), .val (.var 'b'), .val (.var 'c'), .val (.var 'c'), .val (.smul 2 (.var 'a')), .val (.var 'a'), .val (.num 0)],
+    angs := [.val (.var 'γ'), .val (.sub (.pi 1) (.var 'γ')), .val (.pi (1 / 2)), .val (.sub (.pi 1) (.var 'γ')), .val (.var 'γ'), .val (.pi (1 / 2)), .val (.smul (1 / 2) (.var 'α')), .val (.sub (.pi 1) (.var 'α')), .noEdge],
+    ldefs := [('c', .len 0), ('b', .len 2), ('a', .len 7)], adefs := [('γ', .ang 0), ('α', .sub (.pi 1) (.ang 7))], printedSum := .sub (.pi 4) (.smul (1 / 2) (.var 'α')), trueSum := .sub (.pi 4) (.smul (1 / 2) (.var 'α')) }
+
+def row5III : Row :=
+  { sym := "5-III", hex := false, piece := goldberg5III 3 1,
+    corners := [![0, 0, 0], ![3, 1, 1], ![4, 4, 2], ![1, 3, 1], ![(5 / 2), (5 / 2), (5 / 2)]], edges := [(0, 1, 2, 4), (1, 2, 0, 4), (2, 3, 0, 4), (3, 0, 1, 4), (4, 0, 1, 3), (4, 1, 0, 2), (4, 2, 1, 3), (4, 3, 0, 2)],
+    lens := [.val (.var 'c'), .val (.var 'c'), .val (.var 'c'), .val (.var 'c'), .val (.var 'a'), .val (.var 'b'), .val (.var 'd'), .val (.var 'b')],
+    angs := [.val (.sub (.pi (1 / 4)) (.var 'α')), .val (.sub (.pi (1 / 4)) (.var 'α')), .val (.add (.pi (1 / 4)) (.var 'α')), .val (.add (.pi (1 / 4)) (.var 'α')), .val (.pi (2 / 3)), .val (.sub (.pi 1) (.var 'β')), .val (.smul 2 (.var 'β')), .val (.sub (.pi 1) (.var 'β'))],
+    ldefs := [('c', .len 0), ('a', .len 4), ('b', .len 5), ('d', .len 6)], adefs := [('α', .sub (.pi (1 / 4)) (.ang 0)), ('β', .sub (.pi 1) (.ang 5))], printedSum := .pi (11 / 3), trueSum := .pi (11 / 3) }
+
+def row5IV : Row :=
+  { sym := "5-IV", hex := false, piece := goldberg5IV 3 1,
+    corners := [![5, 5, 5], ![4, 2, 4], ![1, 1, 3], ![2, 4, 4], ![0, 0, 0]], edges := [(0, 1, 2, 4), (1, 2, 0, 4), (2, 3, 0, 4), (3, 0, 1, 4), (4, 0, 1, 3), (4, 1, 0, 2), (4, 2, 1, 3), (4, 3, 0, 2)],
+    lens := [.val (.var 'a'), .val (.var 'a'), .val (.var 'a'), .val (.var 'a'), .blank, .blank, .blank, .blank],
+    angs := [.val (.smul (1 / 2) (.sub (.pi 1) (.var 'α'))), .val (.var 'α'), .val (.var 'α'), .val (.smul (1 / 2) (.sub (.pi 1) (.var 'α'))), .val (.pi (2 / 3)), .val (.pi (1 / 2)), .val (.sub (.pi 1) (.var 'α')), .val (.pi (1 / 2))],
+    ldefs := [('a', .len 0)], adefs := [('α', .ang 1)], printedSum := .pi (11 / 3), trueSum := .pi (11 / 3) }
+
+def row5V : Row :=
+  { sym := "5-V", hex := false, piece := goldberg5V,
+    corners := [![(-1), 0, 0], ![(-1 / 2), (1 / 2), (1 / 2)], ![(-1 / 2), (-1 / 2), (1 / 2)], ![1, 0, 0], ![(1 / 2), (1 / 2), (1 / 2)], ![(1 / 2), (-1 / 2), (1 / 2)]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 5), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 0, 1)],
+    lens := [.val (.smul (1 / 2) (.rt 3)), .val (.num 1), .val (.smul (1 / 2) (.rt 3)), .val (.smul (1 / 2) (.rt 3)), .val (.num 1), .val (.smul (1 / 2) (.rt 3)), .val (.num 2), .val (.num 1), .val (.num 1)],
+    angs := [.val (.pi (1 / 3)), .val (.pi (3 / 4)), .val (.pi (1 / 3)), .val (.pi (1 / 3)), .val (.pi (3 / 4)), .val (.pi (1 / 3)), .val (.pi (1 / 2)), .val (.pi (1 / 4)), .val (.pi (1 / 4))],
+    ldefs := [], adefs := [], printedSum := .pi (23 / 6), trueSum := .pi (23 / 6) }
+
+def row5VI1 : Row :=
+  { sym := "5-VI-1", hex := false, piece := goldberg5VI1 (1 / 3),
+    corners := [![(-1), 0, 0], ![(-1 / 2), (1 / 2), (1 / 2)], ![(-1 / 2), (-1 / 2), (1 / 2)], ![0, 0, 0], ![(1 / 6), (1 / 2), (1 / 2)], ![(-1 / 6), (-1 / 2), (1 / 2)]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 5), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 0, 1)],
+    lens := [.val (.smul (1 / 2) (.rt 3)), .val (.num 1), .val (.smul (1 / 2) (.rt 3)), .val (.smul (1 / 2) (.rt 3)), .val (.num 1), .val (.smul (1 / 2) (.rt 2)), .val (.num 1), .val (.add (.num (1 / 2)) (.var 'a')), .val (.sub (.num (1 / 2)) (.var 'a'))],
+    angs := [.val (.pi (1 / 3)), .val (.pi (3 / 4)), .val (.pi (1 / 3)), .val (.sub (.pi (1 / 2)) (.var 'α')), .val (.pi (1 / 2)), .val (.add (.pi (1 / 2)) (.var 'α')), .val (.pi (1 / 2)), .val (.pi (1 / 4)), .val (.pi (1 / 4))],
+    ldefs := [('a', .sub (.len 7) (.num (1 / 2)))], adefs := [('α', .sub (.pi (1 / 2)) (.ang 3))], printedSum := .pi (47 / 12), trueSum := .pi (47 / 12) }
+
+def row5VI0 : Row :=
+  { sym := "5-VI-0", hex := false, piece := goldberg5VI0,
+    corners := [![(-1), 0, 0], ![(-1 / 2), (1 / 2), (1 / 2)], ![(-1 / 2), (-1 / 2), (1 / 2)], ![0, 0, 0], ![(1 / 2), (1 / 2), (1 / 2)], ![(-1 / 2), (-1 / 2), (1 / 2)]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 2), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 2, 5)],
+    lens := [.val (.num (3 / 2)), .val (.num 1), .val (.num (3 / 2)), .val (.num 3), .val (.num 2), .val (.num 3), .val (.num 1), .val (.num 1), .val (.num 0)],
+    angs := [.val (.pi (1 / 3)), .val (.pi (3 / 4)), .val (.pi (1 / 3)), .val (.pi (1 / 3)), .val (.pi (1 / 2)), .val (.pi (2 / 3)), .val (.pi (1 / 2)), .val (.pi (1 / 4)), .noEdge],
+    ldefs := [], adefs := [], printedSum := .pi (11 / 3), trueSum := .pi (11 / 3) }
+
+def row5VII : Row :=
+  { sym := "5-VII", hex := false, piece := goldberg5VII,
+    corners := [![(-1), 0, 0], ![(-1 / 2), 0, (1 / 2)], ![(-1 / 2), (1 / 2), (1 / 2)], ![1, 0, 0], ![(1 / 2), 0, (1 / 2)], ![(1 / 2), (1 / 2), (1 / 2)]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 5), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 0, 1)],
+    lens := [.val (.smul (1 / 2) (.rt 2)), .val (.num (1 / 2)), .val (.smul (1 / 2) (.rt 3)), .val (.smul (1 / 2) (.rt 2)), .val (.num (1 / 2)), .val (.smul (1 / 2) (.rt 3)), .val (.num 2), .val (.num 1), .val (.num 1)],
+    angs := [.val (.pi (1 / 2)), .val (.pi (3 / 4)), .val (.pi (1 / 3)), .val (.pi (1 / 2)), .val (.pi (3 / 4)), .val (.pi (1 / 3)), .val (.pi (1 / 4)), .val (.pi (1 / 2)), .val (.pi (1 / 4))],
+    ldefs := [], adefs := [], printedSum := .pi (25 / 6), trueSum := .pi (25 / 6) }
+
+def row5VIII1 : Row :=
+  { sym := "5-VIII-1", hex := false, piece := goldberg5VIII1 1 (1 / 2) 4,
+    corners := [![0, 0, 0], ![0, 1, 0], ![(1 / 2), 0, 1], ![(7 / 4), 0, 0], ![(9 / 4), 1, 0], ![(7 / 4), 0, 1]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 5), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 0, 1)],
+    lens := [.val (.var 'c'), .val (.hyp (.var 'c') (.var 'd')), .val (.var 'd'), .val (.var 'd'), .val (.hyp (.var 'c') (.var 'd')), .val (.var 'c'), .val (.add (.var 'u') (.var 'a')), .val (.add (.var 'u') (.smul 2 (.var 'a'))), .val (.var 'u')],
+    angs := [.val (.pi (1 / 2)), .val (.var 'β'), .val (.sub (.pi 1) (.var 'α')), .val (.var 'α'), .val (.sub (.pi 1) (.var 'β')), .val (.pi (1 / 2)), .val (.pi (1 / 2)), .val (.pi (1 / 4)), .val (.pi (1 / 4))],
+    ldefs := [('c', .len 0), ('d', .len 2), ('u', .len 8), ('a', .sub (.len 6) (.len 8))], adefs := [('β', .ang 1), ('α', .ang 3)], printedSum := .pi 4, trueSum := .pi 4 }
+
+def row5VIII0 : Row :=
+  { sym := "5-VIII-0", hex := false, piece := goldberg5VIII0 1 (1 / 2),
+    corners := [![0, 0, 0], ![0, 1, 0], ![(1 / 2), 0, 1], ![(1 / 2), 0, 0], ![1, 1, 0], ![(1 / 2), 0, 1]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 2), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 2, 5)],
+    lens := [.val (.var 'c'), .val (.hyp (.var 'c') (.var 'd')), .val (.var 'd'), .val (.var 'd'), .val (.hyp (.var 'c') (.var 'd')), .val (.var 'c'), .val (.add (.var 'u') (.var 'a')), .val (.add (.var 'u') (.smul 2 (.var 'a'))), .val (.num 0)],
+    angs := [.val (.pi (1 / 2)), .val (.var 'β'), .val (.sub (.pi 1) (.var 'α')), .val (.var 'α'), .val (.sub (.pi 1) (.var 'β')), .val (.pi (1 / 2)), .val (.pi (1 / 2)), .val (.pi (1 / 4)), .noEdge],
+    ldefs := [('c', .len 0), ('d', .len 2), ('u', .num 0), ('a', .len 6)], adefs := [('β', .ang 1), ('α', .ang 3)], printedSum := .pi 4, trueSum := .pi (15 / 4) }
+
+def row5IX : Row :=
+  { sym := "5-IX", hex := false, piece := goldberg5IX (1 / 2),
+    corners := [![(-1), (1 / 2), (-1)], ![1, (-1 / 2), (-1)], ![0, 0, 0], ![(-1), (-1), (-1)], ![1, (-1), (-1)], ![0, 0, 0]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 2), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 2, 5)],
+    lens := [.val (.var 'c'), .val (.var 'b'), .val (.var 'b'), .val (.num 2), .val (.rt 3), .val (.rt 3), .val (.sub (.num 2) (.var 'a')), .val (.var 'a'), .val (.num 0)],
+    angs := [.val (.pi (1 / 2)), .val (.var 'α'), .val (.sub (.pi 1) (.var 'α')), .val (.pi (1 / 4)), .val (.pi (2 / 3)), .val (.pi (2 / 3)), .val (.pi (1 / 4)), .val (.pi (1 / 4)), .noEdge],
+    ldefs := [('c', .len 0), ('b', .len 1), ('a', .len 7)], adefs := [('α', .ang 1)], printedSum := .pi (43 / 12), trueSum := .pi (43 / 12) }
+
+def row5X : Row :=
+  { sym := "5-X", hex := false, piece := goldberg5X (1 / 4),
+    corners := [![(3 / 4), (5 / 4), (3 / 4)], ![(5 / 4), (3 / 4), (-3 / 4)], ![0, 0, 0], ![0, 2, 0], ![1, 1, (-1)], ![0, 0, 0]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 2), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 2, 5)],
+    lens := [.val (.var 'c'), .val (.var 'b'), .val (.var 'b'), .val (.rt 3), .val (.rt 3), .val (.num 2), .val (.sub (.rt 3) (.var 'a')), .val (.var 'a'), .val (.num 0)],
+    angs := [.val (.pi (1 / 2)), .val (.var 'α'), .val (.sub (.pi 1) (.var 'α')), .val (.pi (1 / 3)), .val (.pi (2 / 3)), .val (.pi (1 / 2)), .val (.pi (1 / 3)), .val (.pi (1 / 3)), .noEdge],
+    ldefs := [('c', .len 0), ('b', .len 1), ('a', .len 7)], adefs := [('α', .ang 1)], printedSum := .pi (11 / 3), trueSum := .pi (11 / 3) }
+
+def row5XI : Row :=
+  { sym := "5-XI", hex := true, piece := goldberg5XI (1 / 2) (1 / 3),
+    corners := [![0, 0, 0], ![0, (2 / 3), (2 / 3)], ![0, 0, (3 / 4)], ![1, 0, (1 / 2)], ![(1 / 2), (1 / 2), (3 / 4)], ![(2 / 3), 0, (5 / 6)]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 5), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 0, 1)],
+    lens := [.val (.sub (.var 'c') (.var 'f')), .val (.var 'g'), .val (.smul (1 / 2) (.smul 3 (.var 'a'))), .val (.smul (1 / 2) (.var 'b')), .val (.var 'h'), .val (.var 'f'), .val (.var 'b'), .val (.var 'h'), .val (.var 'g')],
+    angs := [.val (.pi (1 / 2)), .val (.var 'β'), .val (.pi (1 / 3)), .val (.sub (.pi 1) (.smul 2 (.var 'α'))), .val (.var 'γ'), .val (.pi (1 / 2)), .val (.var 'α'), .val (.sub (.pi 1) (.var 'γ')), .val (.sub (.pi 1) (.var 'β'))],
+    ldefs := [('a', .smul (2 / 3) (.len 2)), ('b', .len 6), ('f', .len 5), ('c', .add (.len 0) (.len 5)), ('g', .len 1), ('h', .len 4)], adefs := [('α', .ang 6), ('β', .ang 1), ('γ', .ang 4)], printedSum := .sub (.pi (13 / 3)) (.var 'α'), trueSum := .sub (.pi (13 / 3)) (.var 'α') }
+
+def row5XII : Row :=
+  { sym := "5-XII", hex := true, piece := goldberg5XII (1 / 2) 1,
+    corners := [![0, 0, 0], ![1, 0, (1 / 2)], ![0, 1, 1], ![0, 0, (5 / 2)], ![1, 0, (3 / 2)], ![0, 1, 2]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 5), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 0, 1)],
+    lens := [.val (.var 'b'), .val (.var 'b'), .val (.var 'c'), .val (.var 'b'), .val (.var 'c'), .val (.var 'b'), .val (.add (.smul 3 (.var 'a')) (.var 'h')), .val (.var 'h'), .val (.var 'h')],
+    angs := [.val (.var 'α'), .val (.sub (.pi 1) (.var 'α')), .val (.pi (1 / 2)), .val (.pi (1 / 2)), .val (.sub (.pi 1) (.var 'α')), .val (.var 'α'), .val (.pi (1 / 3)), .val (.pi (1 / 3)), .val (.pi (1 / 3))],
+    ldefs := [('b', .len 0), ('c', .len 2), ('h', .len 7), ('a', .sub (.smul (1 / 3) (.len 6)) (.smul (1 / 3) (.len 7)))], adefs := [('α', .ang 0)], printedSum := .pi 4, trueSum := .pi 4 }
+
+def row5XIII1 : Row :=
+  { sym := "5-XIII-1", hex := true, piece := goldberg5XIII1 (1 / 2) 1 (1 / 3),
+    corners := [![0, 0, 0], ![1, 0, (1 / 2)], ![0, 1, 1], ![0, 0, (5 / 4)], ![1, 0, (7 / 6)], ![0, 1, (4 / 3)]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 5), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 0, 1)],
+    lens := [.val (.var 'b'), .val (.var 'b'), .val (.var 'c'), .val (.var 'f'), .val (.var 'g'), .val (.var 'f'), .val (.smul (1 / 2) (.add (.smul 3 (.var 'a')) (.var 'h'))), .val (.sub (.var 'h') (.var 'k')), .val (.var 'k')],
+    angs := [.val (.var 'α'), .val (.sub (.pi 1) (.var 'α')), .val (.pi (1 / 2)), .val (.var 'β'), .val (.pi (1 / 2)), .val (.sub (.pi 1) (.var 'β')), .val (.pi (1 / 3)), .val (.pi (1 / 3)), .val (.pi (1 / 3))],
+    ldefs := [('b', .len 0), ('c', .len 2), ('f', .len 3), ('g', .len 4), ('k', .len 8), ('h', .add (.len 7) (.len 8)), ('a', .sub (.sub (.smul (2 / 3) (.len 6)) (.smul (1 / 3) (.len 7))) (.smul (1 / 3) (.len 8)))], adefs := [('α', .ang 0), ('β', .ang 3)], printedSum := .pi 4, trueSum := .pi 4 }
+
+def row5XIII0 : Row :=
+  { sym := "5-XIII-0", hex := true, piece := goldberg5XIII0 (1 / 2) 1,
+    corners := [![0, 0, 0], ![1, 0, (1 / 2)], ![0, 1, 1], ![0, 0, (5 / 4)], ![1, 0, (3 / 2)], ![0, 1, 1]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 2), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 2, 5)],
+    lens := [.val (.var 'b'), .val (.var 'b'), .val (.var 'c'), .val (.var 'f'), .val (.var 'g'), .val (.var 'f'), .val (.smul (1 / 2) (.add (.smul 3 (.var 'a')) (.var 'h'))), .val (.var 'h'), .val (.num 0)],
+    angs := [.val (.var 'α'), .val (.sub (.pi 1) (.var 'α')), .val (.pi (1 / 2)), .val (.var 'β'), .val (.pi (1 / 2)), .val (.sub (.pi 1) (.var 'β')), .val (.pi (1 / 3)), .val (.pi (1 / 3)), .noEdge],
+    ldefs := [('b', .len 0), ('c', .len 2), ('f', .len 3), ('g', .len 4), ('h', .len 7), ('a', .sub (.smul (2 / 3) (.len 6)) (.smul (1 / 3) (.len 7)))], adefs := [('α', .ang 0), ('β', .ang 3)], printedSum := .pi (11 / 3), trueSum := .pi (11 / 3) }
+
+def row5XIV1 : Row :=
+  { sym := "5-XIV-1", hex := true, piece := goldberg5XIV1 (1 / 2) 1 (1 / 3),
+    corners := [![0, 0, 0], ![1, 0, (1 / 2)], ![0, 1, (3 / 2)], ![0, 0, (7 / 3)], ![1, 0, (10 / 3)], ![0, 1, (11 / 6)]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 5), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 0, 1)],
+    lens := [.val (.var 'a'), .val (.var 'b'), .val (.var 'c'), .val (.var 'b'), .val (.var 'c'), .val (.var 'a'), .val (.var 'g'), .val (.var 'h'), .val (.var 'f')],
+    angs := [.val (.var 'α'), .val (.var 'β'), .val (.var 'γ'), .val (.sub (.pi 1) (.var 'β')), .val (.sub (.pi 1) (.var 'γ')), .val (.sub (.pi 1) (.var 'α')), .val (.pi (1 / 3)), .val (.pi (1 / 3)), .val (.pi (1 / 3))],
+    ldefs := [('a', .len 0), ('b', .len 1), ('c', .len 2), ('g', .len 6), ('h', .len 7), ('f', .len 8)], adefs := [('α', .ang 0), ('β', .ang 1), ('γ', .ang 2)], printedSum := .pi 4, trueSum := .pi 4 }
+
+def row5XIV0 : Row :=
+  { sym := "5-XIV-0", hex := true, piece := goldberg5XIV0 (1 / 2) 1,
+    corners := [![0, 0, 0], ![1, 0, (1 / 2)], ![0, 1, (3 / 2)], ![0, 0, 2], ![1, 0, 3], ![0, 1, (3 / 2)]], edges := [(0, 1, 2, 3), (1, 2, 0, 4), (2, 0, 1, 3), (3, 4, 0, 2), (4, 5, 1, 3), (5, 3, 0, 4), (0, 3, 1, 2), (1, 4, 0, 2), (2, 5, 2, 5)],
+    lens := [.val (.var 'a'), .val (.var 'b'), .val (.var 'c'), .val (.var 'b'), .val (.var 'c'), .val (.var 'a'), .val (.var 'g'), .val (.var 'h'), .val (.num 0)],
+    angs := [.val (.var 'α'), .val (.var 'β'), .val (.var 'γ'), .val (.sub (.pi 1) (.var 'β')), .val (.sub (.pi 1) (.var 'γ')), .val (.sub (.pi 1) (.var 'α')), .val (.pi (1 / 3)), .val (.pi (1 / 3)), .noEdge],
+    ldefs := [('a', .len 0), ('b', .len 1), ('c', .len 2), ('g', .len 6), ('h', .len 7)], adefs := [('α', .ang 0), ('β', .ang 1), ('γ', .ang 2)], printedSum := .pi (11 / 3), trueSum := .pi (11 / 3) }
+
+/-- the nineteen rows of Goldberg's Table II (1972 parts 1 and 2, 1974 part 3) -/
+def goldbergTable : List Row :=
+  [row5I, row5II1, row5II0, row5III, row5IV, row5V, row5VI1,
+   row5VI0, row5VII, row5VIII1, row5VIII0, row5IX, row5X, row5XI,
+   row5XII, row5XIII1, row5XIII0, row5XIV1, row5XIV0]
+
+/-- the cells that disagree with Goldberg's construction (Table 3 of paper #129): symbol, `(true, e)` the length and `(false, e)` the angle of column `e` -/
+def goldbergDisagreements : List (String × Bool × ℕ) :=
+  [("5-I", false, 2), ("5-II-1", true, 3), ("5-II-1", true, 5), ("5-II-1", false, 3),
+   ("5-II-1", false, 4), ("5-II-0", true, 3), ("5-II-0", true, 5), ("5-II-0", false, 3),
+   ("5-II-0", false, 4), ("5-III", false, 1), ("5-III", false, 3), ("5-VI-1", true, 3),
+   ("5-VI-1", true, 4), ("5-VI-1", true, 5), ("5-VI-0", true, 0), ("5-VI-0", true, 2),
+   ("5-VI-0", true, 3), ("5-VI-0", true, 4), ("5-VI-0", true, 5), ("5-VIII-1", false, 0),
+   ("5-VIII-1", false, 5), ("5-VIII-0", false, 0), ("5-VIII-0", false, 5), ("5-XII", true, 3),
+   ("5-XII", true, 4)]
+
+/-- **Goldberg's counts** (Table 4 of paper #129, "Region checked"): entry, piece at the representative, Goldberg's `n` (or `p`), and the region he names -/
+def goldbergRegions : List (String × Set Space × ℕ × Set Space) :=
+  [("5-I", goldberg5I 4 1 3 1 1 3, 2,
+    parReg !₂[0, 0, 0] !₂[1, 3, 0] !₂[1, 1, 3] !₂[4, 0, 0]),
+   ("5-II-1", goldberg5II1 2 1 (1 / 4) (3 / 2), 4,
+    parReg !₂[-2, 0, -(1 / 2)] !₂[2, -1, 1 / 2] !₂[2, 1, 1 / 2] !₂[0, 0, 6]),
+   ("5-II-0", goldberg5II0 2 1 (1 / 4), 4,
+    parReg !₂[-2, 0, -(1 / 2)] !₂[2, -1, 1 / 2] !₂[2, 1, 1 / 2] !₂[0, 0, 2]),
+   ("5-III", goldberg5III 3 1, 6,
+    parReg !₂[0, 0, 0] !₂[1, 3, 1] !₂[1, 1, 3] !₂[3, 1, 1]),
+   ("5-IV", goldberg5IV 3 1, 3,
+    parReg !₂[0, 0, 0] !₂[1, 3, 1] !₂[1, 1, 3] !₂[3, 1, 1]),
+   ("5-VIII-1", goldberg5VIII1 1 (1 / 2) 4, 8,
+    parReg !₂[0, 0, 0] !₂[1 / 2, 0, 1] !₂[7, 0, 0] !₂[0, 1, 0]),
+   ("5-VIII-0", goldberg5VIII0 1 (1 / 2), 8,
+    parReg !₂[0, 0, 0] !₂[1 / 2, 0, 1] !₂[2, 0, 0] !₂[0, 1, 0]),
+   ("5-IX", goldberg5IX (1 / 2), 12,
+    parReg !₂[-1, -1, -1] !₂[0, 2, 0] !₂[0, 0, 2] !₂[2, 0, 0]),
+   ("5-X", goldberg5X (1 / 4), 6,
+    parReg !₂[0, 0, 0] !₂[1, -1, 1] !₂[1, 1, -1] !₂[-1, 1, 1]),
+   ("5-XI", goldberg5XI (1 / 2) (1 / 3), 6,
+    triPrism !₂[0, 0, 0] !₂[1, 0, 1 / 2] !₂[1 / 2, √3 / 2, 1] !₂[0, 0, 3 / 2]),
+   ("5-XII", goldberg5XII (1 / 2) 1, 3,
+    triPrism !₂[0, 0, 0] !₂[1, 0, 1 / 2] !₂[1 / 2, √3 / 2, 1] !₂[0, 0, 9 / 2]),
+   ("5-XIII-1", goldberg5XIII1 (1 / 2) 1 (1 / 3), 6,
+    triPrism !₂[0, 0, 0] !₂[1, 0, 1 / 2] !₂[1 / 2, √3 / 2, 1] !₂[0, 0, 9 / 2]),
+   ("5-XIII-0", goldberg5XIII0 (1 / 2) 1, 6,
+    triPrism !₂[0, 0, 0] !₂[1, 0, 1 / 2] !₂[1 / 2, √3 / 2, 1] !₂[0, 0, 9 / 2]),
+   ("5-XIV-1", goldberg5XIV1 (1 / 2) 1 (1 / 3), 3,
+    triPrism !₂[0, 0, 0] !₂[1, 0, 1 / 2] !₂[1 / 2, √3 / 2, 3 / 2] !₂[0, 0, 11 / 2]),
+   ("5-XIV-0", goldberg5XIV0 (1 / 2) 1, 3,
+    triPrism !₂[0, 0, 0] !₂[1, 0, 1 / 2] !₂[1 / 2, √3 / 2, 3 / 2] !₂[0, 0, 9 / 2])]
+
 end GoldbergRevisited

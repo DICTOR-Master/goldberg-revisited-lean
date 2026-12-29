@@ -10,3 +10,4 @@ public import GoldbergRevisited.PentaColumns
 public import GoldbergRevisited.PentaControls
 public import GoldbergRevisited.DirectPenta
 public import GoldbergRevisited.ChiralPenta
+public import GoldbergRevisited.RegionCerts

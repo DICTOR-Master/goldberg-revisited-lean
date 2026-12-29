@@ -71,7 +71,16 @@
     "GoldbergRevisited.goldberg5IX_one_achiral",
     "GoldbergRevisited.goldberg5I_right_achiral",
     "GoldbergRevisited.goldberg5XIII0_achiral_member",
-    "GoldbergRevisited.goldberg5XIV0_achiral_member"
+    "GoldbergRevisited.goldberg5XIV0_achiral_member",
+    "GoldbergRevisited.goldbergTable_pieces",
+    "GoldbergRevisited.goldbergTable_edges",
+    "GoldbergRevisited.goldbergTable_cells",
+    "GoldbergRevisited.goldbergTable_counts",
+    "GoldbergRevisited.goldbergTable_sums",
+    "GoldbergRevisited.goldberg5VIII0_angleSum",
+    "GoldbergRevisited.goldberg5VI0_radicals",
+    "GoldbergRevisited.goldberg5I_lateral",
+    "GoldbergRevisited.goldbergRegions_filled"
   ],
   "definition_names": [],
   "permitted_axioms": [
