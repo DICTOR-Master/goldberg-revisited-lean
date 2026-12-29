@@ -538,23 +538,20 @@ def goldbergRegions : List (String × Set Space × ℕ × Set Space) :=
 -- END DEFINITIONS
 
 /-- **the centre pyramid of the cube tiles space by isometric copies** -/
-theorem cubePyramid_fillsSpace : FillsSpace cubePyramid := by
-  sorry
+theorem cubePyramid_fillsSpace : FillsSpace cubePyramid := by sorry
 
 /-- **six copies and their `ℤ³` translates**: six isometries `g k` such that the copies `g k` followed by the
 integer translations tile space -/
 theorem cubePyramid_tiles_Z3 :
     ∃ g : Fin 6 → Space ≃ᵃⁱ[ℝ] Space,
-      IsTiling cubePyramid (fun p : Fin 6 × (Fin 3 → ℤ) => (g p.1).trans (intShift p.2)) := by
-  sorry
+      IsTiling cubePyramid (fun p : Fin 6 × (Fin 3 → ℤ) => (g p.1).trans (intShift p.2)) := by sorry
 
 /-! ## Goldberg's families 5-II-0 and 5-III: every member tiles space -/
 
 /-- **every member of Goldberg's 5-II-0 (trapezoidal pyramid) tiles space by isometric copies**: all rhombus
 half-diagonals `p, q > 0` and all slopes `s > 0` -/
 theorem goldberg5II0_fillsSpace (p q s : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) :
-    FillsSpace (goldberg5II0 p q s) := by
-  sorry
+    FillsSpace (goldberg5II0 p q s) := by sorry
 
 /-- **5-II-0, a periodic tiling**: there are four placed copies `g k` (placements existential) such that, followed by the translations of the lattice with basis
 `(p, -q, 0)`, `(p, q, 0)`, `(0, 0, 4 s p)`, they tile space -/
@@ -562,27 +559,22 @@ theorem goldberg5II0_tiles_lattice (p q s : ℝ) (hp : 0 < p) (hq : 0 < q) (hs :
     ∃ g : Fin 4 → Space ≃ᵃⁱ[ℝ] Space,
       IsTiling (goldberg5II0 p q s) (fun i : Fin 4 × (Fin 3 → ℤ) => (g i.1).trans
         (AffineIsometryEquiv.constVAdd ℝ Space
-          ((i.2 0 : ℝ) • !₂[p, -q, 0] + (i.2 1 : ℝ) • !₂[p, q, 0] + (i.2 2 : ℝ) • !₂[0, 0, 4 * (s * p)]))) := by
-  sorry
+          ((i.2 0 : ℝ) • !₂[p, -q, 0] + (i.2 1 : ℝ) • !₂[p, q, 0] + (i.2 2 : ℝ) • !₂[0, 0, 4 * (s * p)]))) := by sorry
 
 /-- **the member of 5-II-0 with rhombus angle 120 degrees** (`q / p = √3`, slope `√2/2`) tiles space -/
-theorem goldberg5II0_rhombus120_fillsSpace : FillsSpace (goldberg5II0 (√3 / 6) (1 / 2) (√2 / 2)) := by
-  sorry
+theorem goldberg5II0_rhombus120_fillsSpace : FillsSpace (goldberg5II0 (√3 / 6) (1 / 2) (√2 / 2)) := by sorry
 
 /-- **the TRD trapezoid pyramid is congruent to that member and tiles space** -/
 theorem trdTrapezoidPyramid_congruent :
-    ∃ g : Space ≃ᵃⁱ[ℝ] Space, g '' goldberg5II0 (√3 / 6) (1 / 2) (√2 / 2) = trdTrapezoidPyramid := by
-  sorry
+    ∃ g : Space ≃ᵃⁱ[ℝ] Space, g '' goldberg5II0 (√3 / 6) (1 / 2) (√2 / 2) = trdTrapezoidPyramid := by sorry
 
-theorem trdTrapezoidPyramid_fillsSpace : FillsSpace trdTrapezoidPyramid := by
-  sorry
+theorem trdTrapezoidPyramid_fillsSpace : FillsSpace trdTrapezoidPyramid := by sorry
 
 /-- **every member of Goldberg's 5-III (rhombic pyramid) tiles space by isometric copies**: the centre pyramid on a
 face of every non-degenerate rhombohedron with threefold symmetry about a body diagonal (trigonal; edges `(r, s, s)`,
 `(s, r, s)`, `(s, s, r)`, `r ≠ s`, `r + 2 s ≠ 0`) -/
 theorem goldberg5III_fillsSpace (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
-    FillsSpace (goldberg5III r s) := by
-  sorry
+    FillsSpace (goldberg5III r s) := by sorry
 
 /-- **5-III, a periodic tiling**: there are six placed copies `g k` (placements existential) such that, followed by the
 translations of the lattice spanned by the rhombohedron edges `(r, s, s)`, `(s, r, s)`, `(s, s, r)`, they tile space -/
@@ -590,12 +582,10 @@ theorem goldberg5III_tiles_lattice (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s �
     ∃ g : Fin 6 → Space ≃ᵃⁱ[ℝ] Space,
       IsTiling (goldberg5III r s) (fun i : Fin 6 × (Fin 3 → ℤ) => (g i.1).trans
         (AffineIsometryEquiv.constVAdd ℝ Space
-          ((i.2 0 : ℝ) • !₂[r, s, s] + (i.2 1 : ℝ) • !₂[s, r, s] + (i.2 2 : ℝ) • !₂[s, s, r]))) := by
-  sorry
+          ((i.2 0 : ℝ) • !₂[r, s, s] + (i.2 1 : ℝ) • !₂[s, r, s] + (i.2 2 : ℝ) • !₂[s, s, r]))) := by sorry
 
 /-- **the cube's centre pyramid is the member `r = 1, s = 0` of 5-III** -/
-theorem goldberg5III_one_zero : goldberg5III 1 0 = cubePyramid := by
-  sorry
+theorem goldberg5III_one_zero : goldberg5III 1 0 = cubePyramid := by sorry
 
 /-! ## Goldberg's 5-IV (every member), 5-V, 5-VI-0, 5-VII -/
 
@@ -603,8 +593,7 @@ theorem goldberg5III_one_zero : goldberg5III 1 0 = cubePyramid := by
 every non-degenerate rhombohedron with threefold symmetry about a body diagonal (trigonal; edges `(r, s, s)`,
 `(s, r, s)`, `(s, s, r)`, `r ≠ s`, `r + 2 s ≠ 0`) -/
 theorem goldberg5IV_fillsSpace (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
-    FillsSpace (goldberg5IV r s) := by
-  sorry
+    FillsSpace (goldberg5IV r s) := by sorry
 
 /-- **5-IV, a periodic tiling**: there are three placed copies `g k` (placements existential) such that, followed by the
 translations of the lattice spanned by the rhombohedron edges `(r, s, s)`, `(s, r, s)`, `(s, s, r)`, they tile space -/
@@ -612,361 +601,395 @@ theorem goldberg5IV_tiles_lattice (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠
     ∃ g : Fin 3 → Space ≃ᵃⁱ[ℝ] Space,
       IsTiling (goldberg5IV r s) (fun i : Fin 3 × (Fin 3 → ℤ) => (g i.1).trans
         (AffineIsometryEquiv.constVAdd ℝ Space
-          ((i.2 0 : ℝ) • !₂[r, s, s] + (i.2 1 : ℝ) • !₂[s, r, s] + (i.2 2 : ℝ) • !₂[s, s, r]))) := by
-  sorry
+          ((i.2 0 : ℝ) • !₂[r, s, s] + (i.2 1 : ℝ) • !₂[s, r, s] + (i.2 2 : ℝ) • !₂[s, s, r]))) := by sorry
 
 /-- **Goldberg's 5-V (half of the regular sphenoid) fills space** -/
-theorem goldberg5V_fillsSpace : FillsSpace goldberg5V := by
-  sorry
+theorem goldberg5V_fillsSpace : FillsSpace goldberg5V := by sorry
 
 /-- **Goldberg's 5-VI-0 (half of 5-V by a plane through its 2-fold axis) fills space** -/
-theorem goldberg5VI0_fillsSpace : FillsSpace goldberg5VI0 := by
-  sorry
+theorem goldberg5VI0_fillsSpace : FillsSpace goldberg5VI0 := by sorry
 
 /-- **Goldberg's 5-VII (half of 5-V by its mirror plane) fills space** -/
-theorem goldberg5VII_fillsSpace : FillsSpace goldberg5VII := by
-  sorry
+theorem goldberg5VII_fillsSpace : FillsSpace goldberg5VII := by sorry
 
 /-! ## The remaining pentahedra of Goldberg's table: every member fills space -/
 
 /-- **Goldberg's 5-I: every triangular prism fills space** -/
 theorem goldberg5I_fillsSpace (b₁ c₁ c₂ d₁ d₂ d₃ : ℝ) (hb : b₁ ≠ 0) (hc : c₂ ≠ 0) (hd : d₃ ≠ 0) :
-    FillsSpace (goldberg5I b₁ c₁ c₂ d₁ d₂ d₃) := by
-  sorry
+    FillsSpace (goldberg5I b₁ c₁ c₂ d₁ d₂ d₃) := by sorry
 
 /-- **every member of Goldberg's 5-II-1 (truncated prism) fills space**: `p, q, s > 0`, `s p < h₀` -/
 theorem goldberg5II1_fillsSpace (p q s h₀ : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hu : s * p < h₀) :
-    FillsSpace (goldberg5II1 p q s h₀) := by
-  sorry
+    FillsSpace (goldberg5II1 p q s h₀) := by sorry
 
 /-- **every member of Goldberg's 5-VI-1 (truncated prism) fills space**: `0 < k < 1` -/
-theorem goldberg5VI1_fillsSpace (k : ℝ) (hk0 : 0 < k) (hk1 : k < 1) : FillsSpace (goldberg5VI1 k) := by
-  sorry
+theorem goldberg5VI1_fillsSpace (k : ℝ) (hk0 : 0 < k) (hk1 : k < 1) : FillsSpace (goldberg5VI1 k) := by sorry
 
 /-- **every member of Goldberg's 5-VIII-1 (truncated prism) fills space**: `h, c > 0`, `3 h c < W` -/
 theorem goldberg5VIII1_fillsSpace (h c W : ℝ) (hh : 0 < h) (hc : 0 < c) (hW : 3 * (h * c) < W) :
-    FillsSpace (goldberg5VIII1 h c W) := by
-  sorry
+    FillsSpace (goldberg5VIII1 h c W) := by sorry
 
 /-- **every member of Goldberg's 5-VIII-0 (trapezoidal pyramid) fills space**: `h, c > 0` -/
-theorem goldberg5VIII0_fillsSpace (h c : ℝ) (hh : 0 < h) (hc : 0 < c) : FillsSpace (goldberg5VIII0 h c) := by
-  sorry
+theorem goldberg5VIII0_fillsSpace (h c : ℝ) (hh : 0 < h) (hc : 0 < c) : FillsSpace (goldberg5VIII0 h c) := by sorry
 
 /-- **every member of Goldberg's 5-IX (trapezoidal pyramid) fills space**: `0 < a < 2` -/
-theorem goldberg5IX_fillsSpace (a : ℝ) (ha0 : 0 < a) (ha2 : a < 2) : FillsSpace (goldberg5IX a) := by
-  sorry
+theorem goldberg5IX_fillsSpace (a : ℝ) (ha0 : 0 < a) (ha2 : a < 2) : FillsSpace (goldberg5IX a) := by sorry
 
 /-- **every member of Goldberg's 5-X (trapezoidal pyramid) fills space**: `0 < t < 1` -/
-theorem goldberg5X_fillsSpace (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1) : FillsSpace (goldberg5X t) := by
-  sorry
+theorem goldberg5X_fillsSpace (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1) : FillsSpace (goldberg5X t) := by sorry
 
 /-- **every member of Goldberg's 5-XI (truncated pyramid) fills space**: `a > 0`, `0 < l < 1` -/
 theorem goldberg5XI_fillsSpace (a l : ℝ) (ha : 0 < a) (hl0 : 0 < l) (hl1 : l < 1) :
-    FillsSpace (goldberg5XI a l) := by
-  sorry
+    FillsSpace (goldberg5XI a l) := by sorry
 
 /-- **every member of Goldberg's 5-XII (truncated prism) fills space**: `a, h > 0` -/
-theorem goldberg5XII_fillsSpace (a h : ℝ) (ha : 0 < a) (hh : 0 < h) : FillsSpace (goldberg5XII a h) := by
-  sorry
+theorem goldberg5XII_fillsSpace (a h : ℝ) (ha : 0 < a) (hh : 0 < h) : FillsSpace (goldberg5XII a h) := by sorry
 
 /-- **every member of Goldberg's 5-XIII-1 (truncated prism) fills space**: `a, h > 0`, `0 < k < h` -/
 theorem goldberg5XIII1_fillsSpace (a h k : ℝ) (ha : 0 < a) (hh : 0 < h) (hk0 : 0 < k) (hkh : k < h) :
-    FillsSpace (goldberg5XIII1 a h k) := by
-  sorry
+    FillsSpace (goldberg5XIII1 a h k) := by sorry
 
 /-- **every member of Goldberg's 5-XIII-0 (trapezoidal pyramid) fills space**: `a, h > 0` -/
-theorem goldberg5XIII0_fillsSpace (a h : ℝ) (ha : 0 < a) (hh : 0 < h) : FillsSpace (goldberg5XIII0 a h) := by
-  sorry
+theorem goldberg5XIII0_fillsSpace (a h : ℝ) (ha : 0 < a) (hh : 0 < h) : FillsSpace (goldberg5XIII0 a h) := by sorry
 
 /-- **every member of Goldberg's 5-XIV-1 (truncated prism) fills space**: `p, q, f > 0` -/
 theorem goldberg5XIV1_fillsSpace (p q f : ℝ) (hp : 0 < p) (hq : 0 < q) (hf : 0 < f) :
-    FillsSpace (goldberg5XIV1 p q f) := by
-  sorry
+    FillsSpace (goldberg5XIV1 p q f) := by sorry
 
 /-- **every member of Goldberg's 5-XIV-0 (trapezoidal pyramid) fills space**: `p, q > 0` -/
-theorem goldberg5XIV0_fillsSpace (p q : ℝ) (hp : 0 < p) (hq : 0 < q) : FillsSpace (goldberg5XIV0 p q) := by
-  sorry
+theorem goldberg5XIV0_fillsSpace (p q : ℝ) (hp : 0 < p) (hq : 0 < q) : FillsSpace (goldberg5XIV0 p q) := by sorry
 
 /-! ## Proposition 4 (paper #129): Goldberg's pentahedra by directly congruent copies -/
 
 /-- **5-I, the representative of Table 4** (base `0, (4, 0, 0), (1, 3, 0)`, lateral edge `(1, 1, 3)`) fills space by directly congruent copies -/
-theorem goldberg5I_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5I 4 1 3 1 1 3) := by
-  sorry
+theorem goldberg5I_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5I 4 1 3 1 1 3) := by sorry
 
 /-- **every member of 5-II-1 fills space by directly congruent copies**: `p, q, s > 0`, `s p < h₀` -/
 theorem goldberg5II1_fillsSpaceDirect (p q s h₀ : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hu : s * p < h₀) :
-    FillsSpaceDirect (goldberg5II1 p q s h₀) := by
-  sorry
+    FillsSpaceDirect (goldberg5II1 p q s h₀) := by sorry
 
 /-- **every member of 5-II-0 fills space by directly congruent copies**: `p, q, s > 0` -/
 theorem goldberg5II0_fillsSpaceDirect (p q s : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) :
-    FillsSpaceDirect (goldberg5II0 p q s) := by
-  sorry
+    FillsSpaceDirect (goldberg5II0 p q s) := by sorry
 
 /-- **every member of 5-III fills space by directly congruent copies**: `r ≠ s`, `r + 2 s ≠ 0` -/
 theorem goldberg5III_fillsSpaceDirect (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
-    FillsSpaceDirect (goldberg5III r s) := by
-  sorry
+    FillsSpaceDirect (goldberg5III r s) := by sorry
 
 /-- **every member of 5-IV fills space by directly congruent copies**: `r ≠ s`, `r + 2 s ≠ 0` -/
 theorem goldberg5IV_fillsSpaceDirect (r s : ℝ) (h1 : r ≠ s) (h2 : r + 2 * s ≠ 0) :
-    FillsSpaceDirect (goldberg5IV r s) := by
-  sorry
+    FillsSpaceDirect (goldberg5IV r s) := by sorry
 
 /-- **5-V fills space by directly congruent copies** -/
-theorem goldberg5V_fillsSpaceDirect : FillsSpaceDirect goldberg5V := by
-  sorry
+theorem goldberg5V_fillsSpaceDirect : FillsSpaceDirect goldberg5V := by sorry
 
 /-- **every member of 5-VI-1 fills space by directly congruent copies**: `0 < k < 1` -/
-theorem goldberg5VI1_fillsSpaceDirect (k : ℝ) (hk0 : 0 < k) (hk1 : k < 1) : FillsSpaceDirect (goldberg5VI1 k) := by
-  sorry
+theorem goldberg5VI1_fillsSpaceDirect (k : ℝ) (hk0 : 0 < k) (hk1 : k < 1) : FillsSpaceDirect (goldberg5VI1 k) := by sorry
 
 /-- **5-VI-0 fills space by directly congruent copies** -/
-theorem goldberg5VI0_fillsSpaceDirect : FillsSpaceDirect goldberg5VI0 := by
-  sorry
+theorem goldberg5VI0_fillsSpaceDirect : FillsSpaceDirect goldberg5VI0 := by sorry
 
 /-- **5-VII fills space by directly congruent copies** -/
-theorem goldberg5VII_fillsSpaceDirect : FillsSpaceDirect goldberg5VII := by
-  sorry
+theorem goldberg5VII_fillsSpaceDirect : FillsSpaceDirect goldberg5VII := by sorry
 
 /-- **5-VIII-1, the representative of Table 4** (`h, cot θ, W = 1, 1/2, 4`) fills space by directly congruent copies -/
-theorem goldberg5VIII1_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5VIII1 1 (1 / 2) 4) := by
-  sorry
+theorem goldberg5VIII1_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5VIII1 1 (1 / 2) 4) := by sorry
 
 /-- **5-VIII-0, the representative of Table 4** (`h, cot θ = 1, 1/2`) fills space by directly congruent copies -/
-theorem goldberg5VIII0_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5VIII0 1 (1 / 2)) := by
-  sorry
+theorem goldberg5VIII0_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5VIII0 1 (1 / 2)) := by sorry
 
 /-- **every member of 5-IX fills space by directly congruent copies**: `0 < a < 2` -/
-theorem goldberg5IX_fillsSpaceDirect (a : ℝ) (ha0 : 0 < a) (ha2 : a < 2) : FillsSpaceDirect (goldberg5IX a) := by
-  sorry
+theorem goldberg5IX_fillsSpaceDirect (a : ℝ) (ha0 : 0 < a) (ha2 : a < 2) : FillsSpaceDirect (goldberg5IX a) := by sorry
 
 /-- **every member of 5-X fills space by directly congruent copies**: `0 < t < 1` -/
-theorem goldberg5X_fillsSpaceDirect (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1) : FillsSpaceDirect (goldberg5X t) := by
-  sorry
+theorem goldberg5X_fillsSpaceDirect (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1) : FillsSpaceDirect (goldberg5X t) := by sorry
 
 /-- **5-XI, the representative of Table 4** (`a, λ = 1/2, 1/3`) fills space by directly congruent copies -/
-theorem goldberg5XI_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XI (1 / 2) (1 / 3)) := by
-  sorry
+theorem goldberg5XI_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XI (1 / 2) (1 / 3)) := by sorry
 
 /-- **5-XII, the representative of Table 4** (`a, h = 1/2, 1`) fills space by directly congruent copies -/
-theorem goldberg5XII_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XII (1 / 2) 1) := by
-  sorry
+theorem goldberg5XII_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XII (1 / 2) 1) := by sorry
 
 /-- **5-XIII-1, the representative of Table 4** (`a, h, k = 1/2, 1, 1/3`) fills space by directly congruent copies -/
-theorem goldberg5XIII1_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIII1 (1 / 2) 1 (1 / 3)) := by
-  sorry
+theorem goldberg5XIII1_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIII1 (1 / 2) 1 (1 / 3)) := by sorry
 
 /-- **5-XIII-0, the representative of Table 4** (`a, h = 1/2, 1`) fills space by directly congruent copies -/
-theorem goldberg5XIII0_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIII0 (1 / 2) 1) := by
-  sorry
+theorem goldberg5XIII0_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIII0 (1 / 2) 1) := by sorry
 
 /-- **5-XIV-1, the representative of Table 4** (`p, q, f = 1/2, 1, 1/3`) fills space by directly congruent copies -/
-theorem goldberg5XIV1_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIV1 (1 / 2) 1 (1 / 3)) := by
-  sorry
+theorem goldberg5XIV1_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIV1 (1 / 2) 1 (1 / 3)) := by sorry
 
 /-- **5-XIV-0, the representative of Table 4** (`p, q = 1/2, 1`) fills space by directly congruent copies -/
-theorem goldberg5XIV0_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIV0 (1 / 2) 1) := by
-  sorry
+theorem goldberg5XIV0_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XIV0 (1 / 2) 1) := by sorry
 
 /-! ## Proposition 4 (paper #129): the six achiral pieces (a reflection maps the piece onto itself) -/
 
 /-- **every member of 5-II-1 is achiral**: an isometry of determinant `-1` maps it onto itself -/
 theorem goldberg5II1_achiral (p q s h₀ : ℝ) :
     ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5II1 p q s h₀ = goldberg5II1 p q s h₀ := by
-  sorry
+      σ '' goldberg5II1 p q s h₀ = goldberg5II1 p q s h₀ := by sorry
 
 /-- **every member of 5-II-0 is achiral** -/
 theorem goldberg5II0_achiral (p q s : ℝ) :
     ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5II0 p q s = goldberg5II0 p q s := by
-  sorry
+      σ '' goldberg5II0 p q s = goldberg5II0 p q s := by sorry
 
 /-- **every member of 5-III is achiral** -/
 theorem goldberg5III_achiral (r s : ℝ) :
     ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5III r s = goldberg5III r s := by
-  sorry
+      σ '' goldberg5III r s = goldberg5III r s := by sorry
 
 /-- **every member of 5-IV is achiral** -/
 theorem goldberg5IV_achiral (r s : ℝ) :
     ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5IV r s = goldberg5IV r s := by
-  sorry
+      σ '' goldberg5IV r s = goldberg5IV r s := by sorry
 
 /-- **5-V is achiral** -/
 theorem goldberg5V_achiral :
     ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5V = goldberg5V := by
-  sorry
+      σ '' goldberg5V = goldberg5V := by sorry
 
 /-- **5-VII is achiral** -/
 theorem goldberg5VII_achiral :
     ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5VII = goldberg5VII := by
-  sorry
+      σ '' goldberg5VII = goldberg5VII := by sorry
 
 /-- **5-I at the representative `B, C = (4, 0, 0), (1, 3, 0)`, lateral edge `(1, 1, 3)`, is chiral** -/
 theorem goldberg5I_chiral_rep :
     ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5I 4 1 3 1 1 3 = goldberg5I 4 1 3 1 1 3 := by
-  sorry
+      σ '' goldberg5I 4 1 3 1 1 3 = goldberg5I 4 1 3 1 1 3 := by sorry
 
 /-- **5-VI-0 is chiral** -/
 theorem goldberg5VI0_chiral :
     ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5VI0 = goldberg5VI0 := by
-  sorry
+      σ '' goldberg5VI0 = goldberg5VI0 := by sorry
 
 /-- **5-VIII-1 at `h, cot θ, W = 1, 1/2, 4` is chiral** -/
 theorem goldberg5VIII1_chiral_rep :
     ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5VIII1 1 (1 / 2) 4 = goldberg5VIII1 1 (1 / 2) 4 := by
-  sorry
+      σ '' goldberg5VIII1 1 (1 / 2) 4 = goldberg5VIII1 1 (1 / 2) 4 := by sorry
 
 /-- **5-XI at `a, λ = 1/2, 1/3` is chiral** -/
 theorem goldberg5XI_chiral_rep :
     ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5XI (1 / 2) (1 / 3) = goldberg5XI (1 / 2) (1 / 3) := by
-  sorry
+      σ '' goldberg5XI (1 / 2) (1 / 3) = goldberg5XI (1 / 2) (1 / 3) := by sorry
 
 /-- **5-XII at `a, h = 1/2, 1` is chiral** -/
 theorem goldberg5XII_chiral_rep :
     ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5XII (1 / 2) 1 = goldberg5XII (1 / 2) 1 := by
-  sorry
+      σ '' goldberg5XII (1 / 2) 1 = goldberg5XII (1 / 2) 1 := by sorry
 
 /-- **5-XIII-1 at `a, h, k = 1/2, 1, 1/3` is chiral** -/
 theorem goldberg5XIII1_chiral_rep :
     ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5XIII1 (1 / 2) 1 (1 / 3) = goldberg5XIII1 (1 / 2) 1 (1 / 3) := by
-  sorry
+      σ '' goldberg5XIII1 (1 / 2) 1 (1 / 3) = goldberg5XIII1 (1 / 2) 1 (1 / 3) := by sorry
 
 /-- **5-XIII-0 at `a, h = 1/2, 1` is chiral** -/
 theorem goldberg5XIII0_chiral_rep :
     ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5XIII0 (1 / 2) 1 = goldberg5XIII0 (1 / 2) 1 := by
-  sorry
+      σ '' goldberg5XIII0 (1 / 2) 1 = goldberg5XIII0 (1 / 2) 1 := by sorry
 
 /-- **5-XIV-1 at `p, q, f = 1/2, 1, 1/3` is chiral** -/
 theorem goldberg5XIV1_chiral_rep :
     ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5XIV1 (1 / 2) 1 (1 / 3) = goldberg5XIV1 (1 / 2) 1 (1 / 3) := by
-  sorry
+      σ '' goldberg5XIV1 (1 / 2) 1 (1 / 3) = goldberg5XIV1 (1 / 2) 1 (1 / 3) := by sorry
 
 /-- **5-XIV-0 at `p, q = 1/2, 1` is chiral** -/
 theorem goldberg5XIV0_chiral_rep :
     ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5XIV0 (1 / 2) 1 = goldberg5XIV0 (1 / 2) 1 := by
-  sorry
+      σ '' goldberg5XIV0 (1 / 2) 1 = goldberg5XIV0 (1 / 2) 1 := by sorry
 
 /-- **every member of 5-VI-1 is chiral** -/
 theorem goldberg5VI1_chiral (k : ℝ) (hk0 : 0 < k) (hk1 : k < 1) :
     ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5VI1 k = goldberg5VI1 k := by
-  sorry
+      σ '' goldberg5VI1 k = goldberg5VI1 k := by sorry
 
 /-- **every member of 5-IX except `a = 1` is chiral** -/
 theorem goldberg5IX_chiral (a : ℝ) (ha0 : 0 < a) (ha2 : a < 2) (ha1 : a ≠ 1) :
     ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5IX a = goldberg5IX a := by
-  sorry
+      σ '' goldberg5IX a = goldberg5IX a := by sorry
 
 /-- **every member of 5-X is chiral** -/
 theorem goldberg5X_chiral (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1) :
     ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5X t = goldberg5X t := by
-  sorry
+      σ '' goldberg5X t = goldberg5X t := by sorry
 
 /-- **every member of 5-VIII-0 is chiral** -/
 theorem goldberg5VIII0_chiral (h c : ℝ) (hh : 0 < h) (hc : 0 < c) :
     ¬ ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5VIII0 h c = goldberg5VIII0 h c := by
-  sorry
+      σ '' goldberg5VIII0 h c = goldberg5VIII0 h c := by sorry
 
 /-- **5-IX at `a = 1` is achiral (the mirror `x = 0`)** -/
 theorem goldberg5IX_one_achiral :
     ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5IX 1 = goldberg5IX 1 := by
-  sorry
+      σ '' goldberg5IX 1 = goldberg5IX 1 := by sorry
 
 /-- **every right prism of 5-I (lateral edge `(0, 0, d₃)`) is achiral** -/
 theorem goldberg5I_right_achiral (b₁ c₁ c₂ d₃ : ℝ) :
     ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5I b₁ c₁ c₂ 0 0 d₃ = goldberg5I b₁ c₁ c₂ 0 0 d₃ := by
-  sorry
+      σ '' goldberg5I b₁ c₁ c₂ 0 0 d₃ = goldberg5I b₁ c₁ c₂ 0 0 d₃ := by sorry
 
 /-- **5-XIII-0 at `a, h = √2/4, 3√2/4` is achiral** -/
 theorem goldberg5XIII0_achiral_member :
     ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5XIII0 (√2 / 4) (3 * √2 / 4) = goldberg5XIII0 (√2 / 4) (3 * √2 / 4) := by
-  sorry
+      σ '' goldberg5XIII0 (√2 / 4) (3 * √2 / 4) = goldberg5XIII0 (√2 / 4) (3 * √2 / 4) := by sorry
 
 /-- **5-XIV-0 at `p = q = √2/4` is achiral (the same solid as the member of 5-XIII-0)** -/
 theorem goldberg5XIV0_achiral_member :
     ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧
-      σ '' goldberg5XIV0 (√2 / 4) (√2 / 4) = goldberg5XIV0 (√2 / 4) (√2 / 4) := by
-  sorry
+      σ '' goldberg5XIV0 (√2 / 4) (√2 / 4) = goldberg5XIV0 (√2 / 4) (√2 / 4) := by sorry
 
 /-! ## Theorem 2 of paper #129: Goldberg's Table II against his construction; his counts n and p -/
 
 /-- **Theorem 2 (the rows are Goldberg's pieces)**: the corners of each row of `goldbergTable` span the piece of
 Goldberg's construction at the representative of Table 4 -/
 theorem goldbergTable_pieces :
-    ∀ r ∈ goldbergTable, convexHull ℝ {z | ∃ v ∈ r.corners, z = framePt r.hex v} = r.piece := by
-  sorry
+    ∀ r ∈ goldbergTable, convexHull ℝ {z | ∃ v ∈ r.corners, z = framePt r.hex v} = r.piece := by sorry
 
 /-- every column of a row with an angle cell is an edge of the piece, with the two facets named in the row -/
 theorem goldbergTable_edges :
     ∀ r ∈ goldbergTable, ∀ e < r.angs.length, r.isEdge e = true →
-      IsEdgeOf r.piece (r.pt (r.edge e).1) (r.pt (r.edge e).2.1) (r.pt (r.edge e).2.2.1) (r.pt (r.edge e).2.2.2) := by
-  sorry
+      IsEdgeOf r.piece (r.pt (r.edge e).1) (r.pt (r.edge e).2.1) (r.pt (r.edge e).2.2.1) (r.pt (r.edge e).2.2.2) := by sorry
 
 /-- **Theorem 2 (the cells)**: every printed cell of Goldberg's Table II (lengths, angles and dashes) holds at his
 construction exactly when it is not one of the cells of `goldbergDisagreements` -/
 theorem goldbergTable_cells :
-    ∀ r ∈ goldbergTable, ∀ c ∈ r.cells, (r.holds c ↔ (r.sym, c) ∉ goldbergDisagreements) := by
-  sorry
+    ∀ r ∈ goldbergTable, ∀ c ∈ r.cells, (r.holds c ↔ (r.sym, c) ∉ goldbergDisagreements) := by sorry
 
 /-- 334 printed cells, 25 disagreements, each of them a printed cell -/
 theorem goldbergTable_counts :
     (goldbergTable.map fun r => r.cells.length).sum = 334 ∧ goldbergDisagreements.length = 25 ∧
-      (goldbergTable.map fun r => (r.cells.filter fun c => (r.sym, c) ∈ goldbergDisagreements).length).sum = 25 := by
-  sorry
+      (goldbergTable.map fun r => (r.cells.filter fun c => (r.sym, c) ∈ goldbergDisagreements).length).sum = 25 := by sorry
 
 /-- **the angle sums**: the true sum of each row; the printed sum is right except for 5-VIII-0; the printed cells add
 up to the printed sum except for 5-I and 5-VIII-0 -/
 theorem goldbergTable_sums :
     ∀ r ∈ goldbergTable, r.angleSum = r.trueSum.eval r.adefs r.ang ∧
       (r.angleSum = r.printedSum.eval r.adefs r.ang ↔ r.sym ≠ "5-VIII-0") ∧
-      (r.rowSum = r.printedSum.eval r.adefs r.ang ↔ r.sym ∉ ["5-I", "5-VIII-0"]) := by
-  sorry
+      (r.rowSum = r.printedSum.eval r.adefs r.ang ↔ r.sym ∉ ["5-I", "5-VIII-0"]) := by sorry
 
 /-- **5-VIII-0**: the dihedral angles add up to `45π/12`, not the printed `48π/12` -/
 theorem goldberg5VIII0_angleSum :
-    row5VIII0.angleSum = 45 * Real.pi / 12 ∧ row5VIII0.angleSum ≠ 48 * Real.pi / 12 := by
-  sorry
+    row5VIII0.angleSum = 45 * Real.pi / 12 ∧ row5VIII0.angleSum ≠ 48 * Real.pi / 12 := by sorry
 
 /-- **5-VI-0**: the three uncertain length cells, read with the radical restored (`√3/2`, `√3/2`, `√2`), are the
 lengths of the construction; read as `3/2`, `3/2`, `2` they are not -/
 theorem goldberg5VI0_radicals :
     (row5VI0.len 0 = √3 / 2 ∧ row5VI0.len 2 = √3 / 2 ∧ row5VI0.len 4 = √2) ∧
-      (row5VI0.len 0 ≠ 3 / 2 ∧ row5VI0.len 2 ≠ 3 / 2 ∧ row5VI0.len 4 ≠ 2) := by
-  sorry
+      (row5VI0.len 0 ≠ 3 / 2 ∧ row5VI0.len 2 ≠ 3 / 2 ∧ row5VI0.len 4 ≠ 2) := by sorry
 
 /-- **5-I, every member**: the dihedral angles at the three lateral edges add up to `π` (the printed cell
 `π - ξ - η` of the edge `CF`) -/
 theorem goldberg5I_lateral (b₁ c₁ c₂ d₁ d₂ d₃ : ℝ) (hb : b₁ ≠ 0) (hd : d₃ ≠ 0) :
     dihedral !₂[0, 0, 0] !₂[d₁, d₂, d₃] !₂[b₁, 0, 0] !₂[c₁, c₂, 0] +
       dihedral !₂[b₁, 0, 0] !₂[b₁ + d₁, d₂, d₃] !₂[0, 0, 0] !₂[c₁, c₂, 0] +
-      dihedral !₂[c₁, c₂, 0] !₂[c₁ + d₁, c₂ + d₂, d₃] !₂[0, 0, 0] !₂[b₁, 0, 0] = Real.pi := by
-  sorry
+      dihedral !₂[c₁, c₂, 0] !₂[c₁ + d₁, c₂ + d₂, d₃] !₂[0, 0, 0] !₂[b₁, 0, 0] = Real.pi := by sorry
 
 /-- **Goldberg's counts n and p**: each region of `goldbergRegions` is made up exactly of that number of copies of the
 piece, with pairwise disjoint interiors -/
 theorem goldbergRegions_filled :
-    ∀ x ∈ goldbergRegions, FilledBy x.2.1 x.2.2.1 x.2.2.2 := by
-  sorry
+    ∀ x ∈ goldbergRegions, FilledBy x.2.1 x.2.2.1 x.2.2.2 := by sorry
+
+end GoldbergRevisited
+
+/-! ## The Dehn invariant (paper #129, Proposition 4)
+
+`DehnCanon.dehnSet P`, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`: the sum over the angle classes `θ` of (length of the set of edge points
+of `P` with dihedral angle class `θ`) `⊗ θ`. The definitions are those of DICTO's entry on Hilbert's third problem
+(dehn-canon-lean, PALOMAR-2026-11-20-000003), each copied unchanged; there `dehnSet_eq_edge_sum` proves that for a convex
+polytope with interior points this is the classical sum over the edges of length `⊗` dihedral angle. -/
+
+namespace DehnCanon
+section
+open Real TensorProduct
+/-- The rational multiples of π, a ℚ-subspace of ℝ. -/ noncomputable def ratPi : Submodule ℚ ℝ := Submodule.span ℚ {π}
+/-- Angles modulo rational multiples of π. -/ abbrev Angle := ℝ ⧸ ratPi
+/-- Where Dehn invariants live. -/ abbrev DehnSpace := ℝ ⊗[ℚ] Angle
+end
+section
+open scoped RealInnerProductSpace
+open Set
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+/-- The solution set of a system of linear inequalities `⟪a i, x⟫ ≤ b i`. -/ def sol {ι : Type} (a : ι → E) (b : ι → ℝ) : Set E := {x | ∀ i, ⟪a i, x⟫ ≤ b i}
+/-- A convex polytope: a bounded intersection of finitely many closed half-spaces. -/ def IsPoly (P : Set E) : Prop :=
+  Bornology.IsBounded P ∧ ∃ (ι : Type) (_ : Fintype ι) (a : ι → E) (b : ι → ℝ), P = sol a b
+end
+section
+open scoped RealInnerProductSpace
+open Set MeasureTheory Module TensorProduct
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E]
+/-- The cone of directions that stay in `P` near the point `x` of `P` (empty when `x ∉ P`). -/ def tcone (P : Set E) (x : E) : Set E := {v | x ∈ P ∧ ∃ t : ℝ, 0 < t ∧ x + t • v ∈ P}
+/-- The span of the directions `v` of a cone for which `-v` is in the cone too. -/ def linSpace (T : Set E) : Submodule ℝ E := Submodule.span ℝ {v | v ∈ T ∧ -v ∈ T}
+/-- The part of the cone `T` inside the open unit disc of the space perpendicular to `K`. -/ def wedgeSet (T : Set E) (K : Submodule ℝ E) : Set Kᗮ := {w | (w : E) ∈ T ∧ ‖w‖ < 1}
+/-- The angle of the cone `T` around the line `K`: 2π × area(T ∩ unit disc of Kᗮ) / area(unit disc of Kᗮ). -/ noncomputable def wedgeAngle (T : Set E) (K : Submodule ℝ E) : ℝ :=
+  2 * Real.pi * ((volume (wedgeSet T K)).toReal / (volume (Metric.ball (0 : Kᗮ) 1)).toReal)
+/-- The angle class in ℝ/ℚπ of a cone: its angle around `linSpace` when that is a line, else 0. -/ noncomputable def theta (T : Set E) : Angle :=
+  if finrank ℝ (linSpace T) = 1 then Submodule.Quotient.mk (wedgeAngle T (linSpace T)) else 0
+/-- The dihedral angle class of the set `P` at the point `x` (0 unless `x` is an edge point). -/ noncomputable def edgeAngle (P : Set E) (x : E) : Angle := theta (tcone P x)
+/-- **The Dehn invariant of a set**, in ℝ ⊗[ℚ] (ℝ/ℚπ): Σ over angle classes θ of length{edge points with class θ} ⊗ θ. -/ noncomputable def dehnSet (P : Set E) : DehnSpace :=
+  ∑ᶠ θ : Angle, (μH[1] {x | edgeAngle P x = θ}).toReal ⊗ₜ[ℚ] θ
+end
+end DehnCanon
+
+namespace GoldbergRevisited
+open Set DehnCanon
+
+/-- **a convex polytope with a lattice-periodic tiling of space by congruent copies has Dehn invariant zero**: the copies
+are `G (k, x)`, `k < m`, `x` an integer vector, `G (k, x)` being `G (k, 0)` moved by `∑ x r • v r`; `d`: the dual vectors -/
+theorem periodicTiling_dehnSet (v d : Fin 3 → Space) (hvd : ∀ r s, inner ℝ (d r) (v s) = if r = s then (1 : ℝ) else 0)
+    {m : ℕ} {P : Set Space} (hP : IsPoly P) (G : Fin m × (Fin 3 → ℤ) → Space ≃ᵃⁱ[ℝ] Space)
+    (hG : ∀ k x z, G (k, x) z = (∑ r, (x r : ℝ) • v r) + G (k, 0) z) (ht : IsTiling P G) : dehnSet P = 0 := by sorry
+
+/-- **Proposition 4 (paper #129), Dehn invariants**: every member of each of the nineteen entries has Dehn invariant
+zero, in the ranges of the fills-space theorems or wider ones -/
+theorem goldbergPentahedra_dehnSet :
+    (∀ b₁ c₁ c₂ d₁ d₂ d₃ : ℝ, b₁ ≠ 0 → c₂ ≠ 0 → d₃ ≠ 0 → dehnSet (goldberg5I b₁ c₁ c₂ d₁ d₂ d₃) = 0) ∧
+    (∀ p q s h₀ : ℝ, p ≠ 0 → q ≠ 0 → 0 ≤ s * p → s * p ≤ h₀ → 0 < h₀ → dehnSet (goldberg5II1 p q s h₀) = 0) ∧
+    (∀ p q s : ℝ, 0 < p → 0 < q → 0 < s → dehnSet (goldberg5II0 p q s) = 0) ∧
+    (∀ r s : ℝ, r ≠ s → r + 2 * s ≠ 0 → dehnSet (goldberg5III r s) = 0) ∧ (∀ r s : ℝ, r ≠ s → r + 2 * s ≠ 0 → dehnSet (goldberg5IV r s) = 0) ∧
+    dehnSet goldberg5V = 0 ∧ (∀ k : ℝ, -1 ≤ k → k ≤ 1 → dehnSet (goldberg5VI1 k) = 0) ∧ dehnSet goldberg5VI0 = 0 ∧ dehnSet goldberg5VII = 0 ∧
+    (∀ h c W : ℝ, 0 < h → 0 < c → 3 * (h * c) < W → dehnSet (goldberg5VIII1 h c W) = 0) ∧ (∀ h c : ℝ, 0 < h → 0 < c → dehnSet (goldberg5VIII0 h c) = 0) ∧
+    (∀ a : ℝ, 0 ≤ a → a ≤ 2 → dehnSet (goldberg5IX a) = 0) ∧ (∀ t : ℝ, 0 ≤ t → t ≤ 1 → dehnSet (goldberg5X t) = 0) ∧
+    (∀ a l : ℝ, 0 < a → 0 < l → l < 1 → dehnSet (goldberg5XI a l) = 0) ∧ (∀ a h : ℝ, 0 ≤ a → 0 ≤ h → 0 < a + h → dehnSet (goldberg5XII a h) = 0) ∧
+    (∀ a h k : ℝ, 0 ≤ a → 0 ≤ h → 0 < a + h → 0 ≤ k → k ≤ h → dehnSet (goldberg5XIII1 a h k) = 0) ∧
+    (∀ a h : ℝ, 0 ≤ a → 0 ≤ h → 0 < a + h → dehnSet (goldberg5XIII0 a h) = 0) ∧
+    (∀ p q f : ℝ, 0 ≤ p → 0 ≤ q → 0 ≤ f → 0 < p + q + f → dehnSet (goldberg5XIV1 p q f) = 0) ∧
+    (∀ p q : ℝ, 0 ≤ p → 0 ≤ q → 0 < p + q → dehnSet (goldberg5XIV0 p q) = 0) := by sorry
+
+/-- **`P` is achiral**: some isometry of determinant `-1` (a reflection, possibly composed with a motion) maps `P`
+onto itself; a piece that is not achiral is chiral -/
+def Achiral (P : Set Space) : Prop :=
+  ∃ σ : Space ≃ᵃⁱ[ℝ] Space, LinearMap.det (σ.linearIsometryEquiv.toLinearEquiv : Space →ₗ[ℝ] Space) = -1 ∧ σ '' P = P
+
+/-- **Proposition 4, every member is chiral**: 5-VIII-1, 5-XI, 5-XII, 5-XIV-1; 5-XIII-1 except the right prisms `a = 0`,
+`h = 2k`; 5-XIII-0 except `a, h = √2/4, 3√2/4`; 5-XIV-0 except `p = q = √2/4` (the two excepted members are achiral) -/
+theorem goldbergPentahedra_chiral :
+    (∀ h c W : ℝ, 0 < h → 0 < c → 3 * (h * c) < W → ¬ Achiral (goldberg5VIII1 h c W)) ∧
+    (∀ a l : ℝ, 0 < a → 0 < l → l < 1 → ¬ Achiral (goldberg5XI a l)) ∧ (∀ a h : ℝ, 0 < a → 0 < h → ¬ Achiral (goldberg5XII a h)) ∧
+    (∀ a h k : ℝ, 0 ≤ a → 0 < k → k < h → ¬ (a = 0 ∧ h = 2 * k) → ¬ Achiral (goldberg5XIII1 a h k)) ∧
+    (∀ p q f : ℝ, 0 ≤ p → 0 ≤ q → 0 < p + q → 0 < f → ¬ Achiral (goldberg5XIV1 p q f)) ∧
+    (∀ a h : ℝ, 0 ≤ a → 0 < h → ¬ (a = √2 / 4 ∧ h = 3 * √2 / 4) → ¬ Achiral (goldberg5XIII0 a h)) ∧
+    (∀ p q : ℝ, 0 ≤ p → 0 ≤ q → 0 < p + q → ¬ (p = √2 / 4 ∧ q = √2 / 4) → ¬ Achiral (goldberg5XIV0 p q)) := by sorry
+
+/-- **5-I, the complete achiral set**: a triangular prism (base `0, b, c`, lateral edge `d`) is achiral exactly when it is
+a right prism, or its base is isosceles with the lateral edge in its mirror plane (apex `0`, `b` or `c`); else chiral -/
+theorem goldberg5I_achiral_iff (b₁ c₁ c₂ d₁ d₂ d₃ : ℝ) (hb : b₁ ≠ 0) (hc : c₂ ≠ 0) (hd : d₃ ≠ 0) :
+    Achiral (goldberg5I b₁ c₁ c₂ d₁ d₂ d₃) ↔ (d₁ = 0 ∧ d₂ = 0) ∨ (c₁ ^ 2 + c₂ ^ 2 = b₁ ^ 2 ∧ b₁ * d₁ = c₁ * d₁ + c₂ * d₂) ∨
+      (c₁ ^ 2 + c₂ ^ 2 = 2 * b₁ * c₁ ∧ c₁ * d₁ + c₂ * d₂ = 0) ∨ (2 * c₁ = b₁ ∧ d₁ = 0) := by sorry
+
+/-- **5-I, the isosceles prisms are achiral** (apex `0`, apex `b`, apex `c`), with fewer conditions than above -/
+theorem goldberg5I_achiral_apex :
+    (∀ b₁ c₁ c₂ d₁ d₂ d₃ : ℝ, c₂ ≠ 0 → c₁ ^ 2 + c₂ ^ 2 = b₁ ^ 2 → b₁ * d₁ = c₁ * d₁ + c₂ * d₂ → Achiral (goldberg5I b₁ c₁ c₂ d₁ d₂ d₃)) ∧
+    (∀ b₁ c₁ c₂ d₁ d₂ d₃ : ℝ, c₂ ≠ 0 → c₁ ^ 2 + c₂ ^ 2 = 2 * b₁ * c₁ → c₁ * d₁ + c₂ * d₂ = 0 → Achiral (goldberg5I b₁ c₁ c₂ d₁ d₂ d₃)) ∧
+    (∀ c₁ c₂ d₂ d₃ : ℝ, Achiral (goldberg5I (2 * c₁) c₁ c₂ 0 d₂ d₃)) := by sorry
+
+/-- **the ends of the ranges**: `k = 0` of 5-XIII-1 is 5-XIII-0, `f = 0` of 5-XIV-1 is 5-XIV-0, and 5-XIV-0 on
+`p = q` is 5-XIII-0 with `h = 3a`; the end `k = h` of 5-XIII-1 is chiral; 5-XIII-1 and 5-XIV-1 on the closed ranges -/
+theorem goldbergPentahedra_ends :
+    (∀ a h : ℝ, goldberg5XIII1 a h 0 = goldberg5XIII0 a h) ∧ (∀ p q : ℝ, goldberg5XIV1 p q 0 = goldberg5XIV0 p q) ∧
+    (∀ p : ℝ, goldberg5XIV0 p p = goldberg5XIII0 p (3 * p)) ∧ (∀ a h : ℝ, 0 ≤ a → 0 < h → ¬ Achiral (goldberg5XIII1 a h h)) ∧
+    (∀ a h k : ℝ, 0 ≤ a → 0 < h → 0 ≤ k → k ≤ h → ¬ (a = 0 ∧ h = 2 * k) → ¬ (a = √2 / 4 ∧ h = 3 * √2 / 4 ∧ k = 0) → ¬ Achiral (goldberg5XIII1 a h k)) ∧
+    (∀ p q f : ℝ, 0 ≤ p → 0 ≤ q → 0 < p + q → 0 ≤ f → ¬ (p = √2 / 4 ∧ q = √2 / 4 ∧ f = 0) → ¬ Achiral (goldberg5XIV1 p q f)) := by sorry
 
 end GoldbergRevisited

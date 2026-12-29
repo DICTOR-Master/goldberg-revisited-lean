@@ -12,6 +12,9 @@ public import GoldbergRevisited.PentaControls
 public import GoldbergRevisited.DirectPenta
 public import GoldbergRevisited.ChiralPenta
 public import GoldbergRevisited.RegionCerts
+public import GoldbergRevisited.DehnPenta
+public import GoldbergRevisited.ChiralPentaEnds
+public import GoldbergRevisited.ChiralPrism
 
 @[expose] public section
 
@@ -528,5 +531,113 @@ piece, with pairwise disjoint interiors -/
 theorem goldbergRegions_filled :
     ∀ x ∈ goldbergRegions, FilledBy x.2.1 x.2.2.1 x.2.2.2 :=
   regions_filled
+
+end GoldbergRevisited
+
+/-! ## The Dehn invariant (paper #129, Proposition 4)
+
+`DehnCanon.dehnSet P`, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`: the sum over the angle classes `θ` of (length of the set of edge points
+of `P` with dihedral angle class `θ`) `⊗ θ`. The definitions are those of DICTO's entry on Hilbert's third problem
+(dehn-canon-lean, PALOMAR-2026-11-20-000003), each copied unchanged; there `dehnSet_eq_edge_sum` proves that for a convex
+polytope with interior points this is the classical sum over the edges of length `⊗` dihedral angle. -/
+
+namespace DehnCanon
+section
+open Real TensorProduct
+/-- The rational multiples of π, a ℚ-subspace of ℝ. -/ noncomputable def ratPi : Submodule ℚ ℝ := Submodule.span ℚ {π}
+/-- Angles modulo rational multiples of π. -/ abbrev Angle := ℝ ⧸ ratPi
+/-- Where Dehn invariants live. -/ abbrev DehnSpace := ℝ ⊗[ℚ] Angle
+end
+section
+open scoped RealInnerProductSpace
+open Set
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+/-- The solution set of a system of linear inequalities `⟪a i, x⟫ ≤ b i`. -/ def sol {ι : Type} (a : ι → E) (b : ι → ℝ) : Set E := {x | ∀ i, ⟪a i, x⟫ ≤ b i}
+/-- A convex polytope: a bounded intersection of finitely many closed half-spaces. -/ def IsPoly (P : Set E) : Prop :=
+  Bornology.IsBounded P ∧ ∃ (ι : Type) (_ : Fintype ι) (a : ι → E) (b : ι → ℝ), P = sol a b
+end
+section
+open scoped RealInnerProductSpace
+open Set MeasureTheory Module TensorProduct
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E]
+/-- The cone of directions that stay in `P` near the point `x` of `P` (empty when `x ∉ P`). -/ def tcone (P : Set E) (x : E) : Set E := {v | x ∈ P ∧ ∃ t : ℝ, 0 < t ∧ x + t • v ∈ P}
+/-- The span of the directions `v` of a cone for which `-v` is in the cone too. -/ def linSpace (T : Set E) : Submodule ℝ E := Submodule.span ℝ {v | v ∈ T ∧ -v ∈ T}
+/-- The part of the cone `T` inside the open unit disc of the space perpendicular to `K`. -/ def wedgeSet (T : Set E) (K : Submodule ℝ E) : Set Kᗮ := {w | (w : E) ∈ T ∧ ‖w‖ < 1}
+/-- The angle of the cone `T` around the line `K`: 2π × area(T ∩ unit disc of Kᗮ) / area(unit disc of Kᗮ). -/ noncomputable def wedgeAngle (T : Set E) (K : Submodule ℝ E) : ℝ :=
+  2 * Real.pi * ((volume (wedgeSet T K)).toReal / (volume (Metric.ball (0 : Kᗮ) 1)).toReal)
+/-- The angle class in ℝ/ℚπ of a cone: its angle around `linSpace` when that is a line, else 0. -/ noncomputable def theta (T : Set E) : Angle :=
+  if finrank ℝ (linSpace T) = 1 then Submodule.Quotient.mk (wedgeAngle T (linSpace T)) else 0
+/-- The dihedral angle class of the set `P` at the point `x` (0 unless `x` is an edge point). -/ noncomputable def edgeAngle (P : Set E) (x : E) : Angle := theta (tcone P x)
+/-- **The Dehn invariant of a set**, in ℝ ⊗[ℚ] (ℝ/ℚπ): Σ over angle classes θ of length{edge points with class θ} ⊗ θ. -/ noncomputable def dehnSet (P : Set E) : DehnSpace :=
+  ∑ᶠ θ : Angle, (μH[1] {x | edgeAngle P x = θ}).toReal ⊗ₜ[ℚ] θ
+end
+end DehnCanon
+
+namespace GoldbergRevisited
+open Set DehnCanon
+
+/-- **a convex polytope with a lattice-periodic tiling of space by congruent copies has Dehn invariant zero**: the copies
+are `G (k, x)`, `k < m`, `x` an integer vector, `G (k, x)` being `G (k, 0)` moved by `∑ x r • v r`; `d`: the dual vectors -/
+theorem periodicTiling_dehnSet (v d : Fin 3 → Space) (hvd : ∀ r s, inner ℝ (d r) (v s) = if r = s then (1 : ℝ) else 0)
+    {m : ℕ} {P : Set Space} (hP : IsPoly P) (G : Fin m × (Fin 3 → ℤ) → Space ≃ᵃⁱ[ℝ] Space)
+    (hG : ∀ k x z, G (k, x) z = (∑ r, (x r : ℝ) • v r) + G (k, 0) z) (ht : IsTiling P G) : dehnSet P = 0 :=
+  dehnSet_eq_zero_of_isTiling ⟨v, d, hvd⟩ hP G hG ht
+
+/-- **Proposition 4 (paper #129), Dehn invariants**: every member of each of the nineteen entries has Dehn invariant
+zero, in the ranges of the fills-space theorems or wider ones -/
+theorem goldbergPentahedra_dehnSet :
+    (∀ b₁ c₁ c₂ d₁ d₂ d₃ : ℝ, b₁ ≠ 0 → c₂ ≠ 0 → d₃ ≠ 0 → dehnSet (goldberg5I b₁ c₁ c₂ d₁ d₂ d₃) = 0) ∧
+    (∀ p q s h₀ : ℝ, p ≠ 0 → q ≠ 0 → 0 ≤ s * p → s * p ≤ h₀ → 0 < h₀ → dehnSet (goldberg5II1 p q s h₀) = 0) ∧
+    (∀ p q s : ℝ, 0 < p → 0 < q → 0 < s → dehnSet (goldberg5II0 p q s) = 0) ∧
+    (∀ r s : ℝ, r ≠ s → r + 2 * s ≠ 0 → dehnSet (goldberg5III r s) = 0) ∧ (∀ r s : ℝ, r ≠ s → r + 2 * s ≠ 0 → dehnSet (goldberg5IV r s) = 0) ∧
+    dehnSet goldberg5V = 0 ∧ (∀ k : ℝ, -1 ≤ k → k ≤ 1 → dehnSet (goldberg5VI1 k) = 0) ∧ dehnSet goldberg5VI0 = 0 ∧ dehnSet goldberg5VII = 0 ∧
+    (∀ h c W : ℝ, 0 < h → 0 < c → 3 * (h * c) < W → dehnSet (goldberg5VIII1 h c W) = 0) ∧ (∀ h c : ℝ, 0 < h → 0 < c → dehnSet (goldberg5VIII0 h c) = 0) ∧
+    (∀ a : ℝ, 0 ≤ a → a ≤ 2 → dehnSet (goldberg5IX a) = 0) ∧ (∀ t : ℝ, 0 ≤ t → t ≤ 1 → dehnSet (goldberg5X t) = 0) ∧
+    (∀ a l : ℝ, 0 < a → 0 < l → l < 1 → dehnSet (goldberg5XI a l) = 0) ∧ (∀ a h : ℝ, 0 ≤ a → 0 ≤ h → 0 < a + h → dehnSet (goldberg5XII a h) = 0) ∧
+    (∀ a h k : ℝ, 0 ≤ a → 0 ≤ h → 0 < a + h → 0 ≤ k → k ≤ h → dehnSet (goldberg5XIII1 a h k) = 0) ∧
+    (∀ a h : ℝ, 0 ≤ a → 0 ≤ h → 0 < a + h → dehnSet (goldberg5XIII0 a h) = 0) ∧
+    (∀ p q f : ℝ, 0 ≤ p → 0 ≤ q → 0 ≤ f → 0 < p + q + f → dehnSet (goldberg5XIV1 p q f) = 0) ∧
+    (∀ p q : ℝ, 0 ≤ p → 0 ≤ q → 0 < p + q → dehnSet (goldberg5XIV0 p q) = 0) :=
+  ⟨goldberg5I_dehnSet, goldberg5II1_dehnSet, goldberg5II0_dehnSet, goldberg5III_dehnSet, goldberg5IV_dehnSet,
+    goldberg5V_dehnSet, goldberg5VI1_dehnSet, goldberg5VI0_dehnSet, goldberg5VII_dehnSet, goldberg5VIII1_dehnSet,
+    goldberg5VIII0_dehnSet, goldberg5IX_dehnSet, goldberg5X_dehnSet, goldberg5XI_dehnSet, goldberg5XII_dehnSet,
+    goldberg5XIII1_dehnSet, goldberg5XIII0_dehnSet, goldberg5XIV1_dehnSet, goldberg5XIV0_dehnSet⟩
+
+/-- **Proposition 4, every member is chiral**: 5-VIII-1, 5-XI, 5-XII, 5-XIV-1; 5-XIII-1 except the right prisms `a = 0`,
+`h = 2k`; 5-XIII-0 except `a, h = √2/4, 3√2/4`; 5-XIV-0 except `p = q = √2/4` (the two excepted members are achiral) -/
+theorem goldbergPentahedra_chiral :
+    (∀ h c W : ℝ, 0 < h → 0 < c → 3 * (h * c) < W → ¬ Achiral (goldberg5VIII1 h c W)) ∧
+    (∀ a l : ℝ, 0 < a → 0 < l → l < 1 → ¬ Achiral (goldberg5XI a l)) ∧ (∀ a h : ℝ, 0 < a → 0 < h → ¬ Achiral (goldberg5XII a h)) ∧
+    (∀ a h k : ℝ, 0 ≤ a → 0 < k → k < h → ¬ (a = 0 ∧ h = 2 * k) → ¬ Achiral (goldberg5XIII1 a h k)) ∧
+    (∀ p q f : ℝ, 0 ≤ p → 0 ≤ q → 0 < p + q → 0 < f → ¬ Achiral (goldberg5XIV1 p q f)) ∧
+    (∀ a h : ℝ, 0 ≤ a → 0 < h → ¬ (a = √2 / 4 ∧ h = 3 * √2 / 4) → ¬ Achiral (goldberg5XIII0 a h)) ∧
+    (∀ p q : ℝ, 0 ≤ p → 0 ≤ q → 0 < p + q → ¬ (p = √2 / 4 ∧ q = √2 / 4) → ¬ Achiral (goldberg5XIV0 p q)) :=
+  ⟨Multi.goldberg5VIII1_chiral, Multi.goldberg5XI_chiral, Multi.goldberg5XII_chiral, Multi.goldberg5XIII1_chiral,
+    Multi.goldberg5XIV1_chiral, Multi.goldberg5XIII0_chiral, Multi.goldberg5XIV0_chiral⟩
+
+/-- **5-I, the complete achiral set**: a triangular prism (base `0, b, c`, lateral edge `d`) is achiral exactly when it is
+a right prism, or its base is isosceles with the lateral edge in its mirror plane (apex `0`, `b` or `c`); else chiral -/
+theorem goldberg5I_achiral_iff (b₁ c₁ c₂ d₁ d₂ d₃ : ℝ) (hb : b₁ ≠ 0) (hc : c₂ ≠ 0) (hd : d₃ ≠ 0) :
+    Achiral (goldberg5I b₁ c₁ c₂ d₁ d₂ d₃) ↔ (d₁ = 0 ∧ d₂ = 0) ∨ (c₁ ^ 2 + c₂ ^ 2 = b₁ ^ 2 ∧ b₁ * d₁ = c₁ * d₁ + c₂ * d₂) ∨
+      (c₁ ^ 2 + c₂ ^ 2 = 2 * b₁ * c₁ ∧ c₁ * d₁ + c₂ * d₂ = 0) ∨ (2 * c₁ = b₁ ∧ d₁ = 0) :=
+  Multi.goldberg5I_achiral_iff b₁ c₁ c₂ d₁ d₂ d₃ hb hc hd
+
+/-- **5-I, the isosceles prisms are achiral** (apex `0`, apex `b`, apex `c`), with fewer conditions than above -/
+theorem goldberg5I_achiral_apex :
+    (∀ b₁ c₁ c₂ d₁ d₂ d₃ : ℝ, c₂ ≠ 0 → c₁ ^ 2 + c₂ ^ 2 = b₁ ^ 2 → b₁ * d₁ = c₁ * d₁ + c₂ * d₂ → Achiral (goldberg5I b₁ c₁ c₂ d₁ d₂ d₃)) ∧
+    (∀ b₁ c₁ c₂ d₁ d₂ d₃ : ℝ, c₂ ≠ 0 → c₁ ^ 2 + c₂ ^ 2 = 2 * b₁ * c₁ → c₁ * d₁ + c₂ * d₂ = 0 → Achiral (goldberg5I b₁ c₁ c₂ d₁ d₂ d₃)) ∧
+    (∀ c₁ c₂ d₂ d₃ : ℝ, Achiral (goldberg5I (2 * c₁) c₁ c₂ 0 d₂ d₃)) :=
+  ⟨Multi.goldberg5I_achiral_apex0, Multi.goldberg5I_achiral_apexB, Multi.goldberg5I_achiral_apexC⟩
+
+/-- **the ends of the ranges**: `k = 0` of 5-XIII-1 is 5-XIII-0, `f = 0` of 5-XIV-1 is 5-XIV-0, and 5-XIV-0 on
+`p = q` is 5-XIII-0 with `h = 3a`; the end `k = h` of 5-XIII-1 is chiral; 5-XIII-1 and 5-XIV-1 on the closed ranges -/
+theorem goldbergPentahedra_ends :
+    (∀ a h : ℝ, goldberg5XIII1 a h 0 = goldberg5XIII0 a h) ∧ (∀ p q : ℝ, goldberg5XIV1 p q 0 = goldberg5XIV0 p q) ∧
+    (∀ p : ℝ, goldberg5XIV0 p p = goldberg5XIII0 p (3 * p)) ∧ (∀ a h : ℝ, 0 ≤ a → 0 < h → ¬ Achiral (goldberg5XIII1 a h h)) ∧
+    (∀ a h k : ℝ, 0 ≤ a → 0 < h → 0 ≤ k → k ≤ h → ¬ (a = 0 ∧ h = 2 * k) → ¬ (a = √2 / 4 ∧ h = 3 * √2 / 4 ∧ k = 0) → ¬ Achiral (goldberg5XIII1 a h k)) ∧
+    (∀ p q f : ℝ, 0 ≤ p → 0 ≤ q → 0 < p + q → 0 ≤ f → ¬ (p = √2 / 4 ∧ q = √2 / 4 ∧ f = 0) → ¬ Achiral (goldberg5XIV1 p q f)) :=
+  ⟨Multi.g5XIII1_k0, Multi.g5XIV1_f0, Multi.g5XIV0_diag, Multi.goldberg5XIII1_kh_chiral,
+    Multi.goldberg5XIII1_chiral_closed, Multi.goldberg5XIV1_chiral_closed⟩
 
 end GoldbergRevisited

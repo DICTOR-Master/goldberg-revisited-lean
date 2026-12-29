@@ -11,3 +11,9 @@ public import GoldbergRevisited.PentaControls
 public import GoldbergRevisited.DirectPenta
 public import GoldbergRevisited.ChiralPenta
 public import GoldbergRevisited.RegionCerts
+public import GoldbergRevisited.DehnPenta
+public import GoldbergRevisited.ChiralPentaEnds
+public import GoldbergRevisited.ChiralPrism
+public import GoldbergRevisited.DehnPentaControls
+public import GoldbergRevisited.ChiralMultiControls
+public import GoldbergRevisited.ChiralPrismControls

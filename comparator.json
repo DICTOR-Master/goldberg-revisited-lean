@@ -80,7 +80,13 @@
     "GoldbergRevisited.goldberg5VIII0_angleSum",
     "GoldbergRevisited.goldberg5VI0_radicals",
     "GoldbergRevisited.goldberg5I_lateral",
-    "GoldbergRevisited.goldbergRegions_filled"
+    "GoldbergRevisited.goldbergRegions_filled",
+    "GoldbergRevisited.periodicTiling_dehnSet",
+    "GoldbergRevisited.goldbergPentahedra_dehnSet",
+    "GoldbergRevisited.goldbergPentahedra_chiral",
+    "GoldbergRevisited.goldberg5I_achiral_iff",
+    "GoldbergRevisited.goldberg5I_achiral_apex",
+    "GoldbergRevisited.goldbergPentahedra_ends"
   ],
   "definition_names": [],
   "permitted_axioms": [

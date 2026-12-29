@@ -1,6 +1,6 @@
 # Goldberg's Space-Filling Pentahedra in Lean
 
-A Lean 4 / Mathlib formalisation of **Theorem 1, Proposition 4 and Corollary 3 of DICTO's paper #129**, *Goldberg's Space-Fillers
+A Lean 4 / Mathlib formalisation of **Theorem 1, Theorem 2, Proposition 4 and Corollary 3 of DICTO's paper #129**, *Goldberg's Space-Fillers
 Revisited: Knowns and Unknowns. Part I: The Pentahedra* (Version 1, 6 December 2026,
 DICTO DOI: [10.5281/zenodo.24885696](https://doi.org/10.5281/zenodo.24885696); all versions
 [10.5281/zenodo.24885695](https://doi.org/10.5281/zenodo.24885695)).
@@ -19,7 +19,14 @@ the six achiral pieces (5-II-1, 5-II-0, 5-III, 5-IV, 5-V, 5-VII) are mapped onto
 other thirteen are **chiral** (no reflection maps them onto themselves) at the representative parameters, as the
 paper states, and for every member of 5-VI-1, 5-X, 5-VIII-0 and of 5-IX except `a = 1`. Not every member of the
 thirteen families is chiral: 5-IX at `a = 1`, every right prism of 5-I, and one member each of 5-XIII-0 and 5-XIV-0
-(the same solid, at `a, h = √2/4, 3√2/4` and `p = q = √2/4`) are achiral, also proved. We found no earlier machine-checked proof that Goldberg's pentahedra fill space (sources in the
+(the same solid, at `a, h = √2/4, 3√2/4` and `p = q = √2/4`) are achiral, also proved. Version 3 adds Theorem 2:
+Goldberg's Table II checked cell by cell against his constructions (334 printed cells, 25 in disagreement), and his
+counts `n` and `p`. Version 4 completes Proposition 4: **the Dehn invariant of every member of all nineteen entries is
+zero**, from a general theorem proved here (a convex polytope with a lattice-periodic tiling of space by congruent
+copies has Dehn invariant zero; the periodic case of a theorem of Debrunner, 1980); **every member** of 5-VIII-1, 5-XI,
+5-XII, 5-XIII-1 and 5-XIV-1 is chiral in the paper's ranges; and the **complete achiral sets** of 5-I, 5-XIII-0 and
+5-XIV-0 are determined (5-I: the right prisms and the prisms over an isosceles base with the lateral edge in its
+mirror plane; one member each of 5-XIII-0 and 5-XIV-0). We found no earlier machine-checked proof that Goldberg's pentahedra fill space (sources in the
 paper, Section 7). Question answered: does every piece of Goldberg's Table II fill space as he says, for every member
 of its family? Yes.
 
@@ -60,7 +67,7 @@ theorem goldberg5IX_fillsSpaceDirect (a : ℝ) (ha0 : 0 < a) (ha2 : a < 2) : Fil
 theorem goldberg5XII_fillsSpaceDirect_rep : FillsSpaceDirect (goldberg5XII (1 / 2) 1)
 ```
 
-70 compared theorems. From Theorem 1 and Corollary 3 (28): one `FillsSpace` statement for each of the nineteen entries (every member of each family), the
+85 compared theorems. From Theorem 1 and Corollary 3 (28): one `FillsSpace` statement for each of the nineteen entries (every member of each family), the
 explicit lattice tilings of 5-II-0, 5-III and 5-IV, the cube's centre pyramid (`cubePyramid_fillsSpace`,
 `cubePyramid_tiles_Z3`, and `goldberg5III_one_zero`: it is the member `r, s = 1, 0` of 5-III), the 5-II-0 member with
 rhombus angle 120°, and the TRD trapezoid pyramid (`trdTrapezoidPyramid_congruent`, `trdTrapezoidPyramid_fillsSpace`).
@@ -68,6 +75,17 @@ From Proposition 4 (42): one `FillsSpaceDirect` statement for each of the ninete
 them, the representative of Table 4 for the other nine), six `…_achiral` statements (an isometry of determinant
 `-1` maps the piece onto itself), thirteen `…_chiral` and `…_chiral_rep` statements (no isometry of determinant `-1`
 maps the piece onto itself), and four statements giving achiral members of chiral families.
+From Theorem 2 (9, version 3): `goldbergTable_pieces`, `goldbergTable_edges`, `goldbergTable_cells`,
+`goldbergTable_counts`, `goldbergTable_sums`, `goldberg5VIII0_angleSum`, `goldberg5VI0_radicals`, `goldberg5I_lateral`,
+and Goldberg's counts `goldbergRegions_filled`. Version 4 (6): `periodicTiling_dehnSet` (the general theorem),
+`goldbergPentahedra_dehnSet` (one conjunction of nineteen statements, one for each entry), `goldbergPentahedra_chiral`
+(seven statements), `goldberg5I_achiral_iff`, `goldberg5I_achiral_apex` (three) and `goldbergPentahedra_ends` (six).
+The statements of version 4 are grouped by family so that `Challenge.lean` stays within Palomar's limit of 1,000
+lines; each conjunct is a theorem of the library under its own name (`goldberg5I_dehnSet` to `goldberg5XIV0_dehnSet`;
+`Multi.goldberg5VIII1_chiral`, `Multi.goldberg5XI_chiral`, `Multi.goldberg5XII_chiral`, `Multi.goldberg5XIII1_chiral`,
+`Multi.goldberg5XIV1_chiral`, `Multi.goldberg5XIII0_chiral`, `Multi.goldberg5XIV0_chiral`; `Multi.goldberg5I_chiral`,
+`Multi.goldberg5I_achiral_apex0`, `_apexB`, `_apexC`; `Multi.g5XIII1_k0`, `Multi.g5XIV1_f0`, `Multi.g5XIV0_diag`,
+`Multi.goldberg5XIII1_kh_chiral`, `Multi.goldberg5XIII1_chiral_closed`, `Multi.goldberg5XIV1_chiral_closed`).
 
 ## Correspondence with the paper
 
@@ -96,15 +114,23 @@ maps the piece onto itself), and four statements giving achiral members of chira
 | Proposition 4, the chiral pieces, every member | `goldberg5VI1_chiral`, `goldberg5IX_chiral`, `goldberg5X_chiral`, `goldberg5VIII0_chiral` | the ranges of Theorem 1; 5-IX also `a ≠ 1` |
 | Proposition 4, achiral members of chiral families | `goldberg5IX_one_achiral`, `goldberg5I_right_achiral`, `goldberg5XIII0_achiral_member`, `goldberg5XIV0_achiral_member` | 5-IX `a = 1`; 5-I lateral edge `(0, 0, d₃)`; 5-XIII-0 `a, h = √2/4, 3√2/4`; 5-XIV-0 `p = q = √2/4` |
 | Proposition 4, the achiral pieces | `goldberg5II1_achiral`, `goldberg5II0_achiral`, `goldberg5III_achiral`, `goldberg5IV_achiral`, `goldberg5V_achiral`, `goldberg5VII_achiral` | every member (no hypothesis) |
+| Theorem 2, Table II against the constructions | `goldbergTable_pieces`, `goldbergTable_edges`, `goldbergTable_cells`, `goldbergTable_counts`, `goldbergTable_sums`, `goldberg5VIII0_angleSum`, `goldberg5VI0_radicals`, `goldberg5I_lateral` | the nineteen rows at the representatives of Table 4; `goldberg5I_lateral` for every member (`b₁, d₃ ≠ 0`) |
+| Goldberg's counts `n` and `p` | `goldbergRegions_filled` | the regions of `goldbergRegions`, at the representatives |
+| Proposition 4, Dehn invariants | `goldbergPentahedra_dehnSet` | every member of each entry: the ranges of Theorem 1, and wider for 5-II-1 (`p, q ≠ 0`, `0 ≤ sp ≤ h₀`, `h₀ > 0`), 5-VI-1 (`−1 ≤ k ≤ 1`), 5-IX (`0 ≤ a ≤ 2`), 5-X (`0 ≤ t ≤ 1`), 5-XII to 5-XIV-0 (`a, h, p, q, f ≥ 0` with positive sum, `0 ≤ k ≤ h`) |
+| The general theorem behind the Dehn invariants | `periodicTiling_dehnSet` | any convex polytope (`IsPoly`) with a tiling (`IsTiling`) by the copies `G (k, x)`, `k < m`, `x ∈ ℤ³`, periodic in a lattice with basis `v` (dual vectors `d`) |
+| Proposition 4, the chiral pieces, every member (two and three parameters) | `goldbergPentahedra_chiral` | 5-VIII-1 `h, c > 0`, `3hc < W`; 5-XI `a > 0`, `0 < l < 1`; 5-XII `a, h > 0`; 5-XIII-1 `a ≥ 0`, `0 < k < h`, not (`a = 0` and `h = 2k`); 5-XIV-1 `p, q ≥ 0`, `p + q > 0`, `f > 0`; 5-XIII-0 `a ≥ 0`, `h > 0`, not `a, h = √2/4, 3√2/4`; 5-XIV-0 `p, q ≥ 0`, `p + q > 0`, not `p = q = √2/4` |
+| Proposition 4, the complete achiral set of 5-I | `goldberg5I_achiral_iff`, `goldberg5I_achiral_apex` (with `goldberg5I_right_achiral`) | `b₁, c₂, d₃ ≠ 0`: achiral exactly when `d₁ = d₂ = 0`, or `|c| = |b|` and `d·(b − c) = 0`, or `|c − b| = |b|` and `d·c = 0`, or `|c − b| = |c|` and `d·b = 0` |
+| The ends of the ranges of 5-XIII-1 and 5-XIV-1 | `goldbergPentahedra_ends` | `k = 0` is 5-XIII-0, `f = 0` is 5-XIV-0, 5-XIV-0 on `p = q` is 5-XIII-0 with `h = 3a`; `k = h` chiral for `a ≥ 0`, `h > 0`; closed ranges `0 ≤ k ≤ h`, `f ≥ 0` with the exceptions named |
 
-Not stated in Lean (paper, Section 5): chirality of every member of 5-VIII-1, 5-XI, 5-XII, 5-XIII-1 and 5-XIV-1, and
-the complete set of achiral members of 5-I, 5-XIII-0 and 5-XIV-0 (these families have two or more parameters; the
-interval sign test of `Chiral` is for one parameter. An exact solve of the distance equations, outside Lean, finds
-no achiral member of the first five in their ranges and only the members above in 5-XIII-0 and 5-XIV-0; 5-I was not
-solved); tilings by directly congruent copies for every member of 5-I,
+Not stated in Lean (paper, Section 5): tilings by directly congruent copies for every member of 5-I,
 5-VIII-1, 5-VIII-0 and 5-XI to 5-XIV-0 (the paper's Proposition 4 states them at the representative parameters only,
-and those are proved); the exact Dehn invariants of Proposition 4; Goldberg's counts `n` and `p`; the corrections of the table (Theorem 2), which rest on exact computation outside
-Lean. Whether the list of space-filling pentahedra is complete is open. Each family is taken up to similarity; the ranges are Goldberg's open ranges, and nothing is stated at their ends
+and those are proved); the cells of the table and Goldberg's counts `n` and `p` away from the representatives of
+Table 4 (Theorem 2 is proved at the representatives; `goldberg5I_lateral` for every member); that the right prisms
+`a = 0`, `h = 2k` of 5-XIII-1, `a = 0` of 5-XII and `p = q = 0` of 5-XIV-1 are achiral (they lie outside the paper's
+ranges `a, p, q > 0`). Whether the list of space-filling pentahedra is complete is open. Each family is taken up to
+similarity; the ranges of Theorem 1 are Goldberg's open ranges. At the ends, version 4 states the pieces `k = 0`,
+`k = h` of 5-XIII-1 and `f = 0` of 5-XIV-1 (`goldbergPentahedra_ends`), and the Dehn statement holds on the closed
+ranges listed in the table above; nothing else is stated at the ends
 (`formalization.yaml`, `fidelity`, lists the convex hull at each closed end: lower-dimensional, another entry, a
 tetrahedron, or a pentahedron not identified with another entry).
 
@@ -165,6 +191,47 @@ The proofs are in the library `GoldbergRevisited`:
   column are handled in the frame of `hexL` with its Gram form. Data from `scripts/gen_chiral.py`, which runs the same
   search in rational arithmetic. Achiral members by explicit reflections (for 5-XIII-0 and 5-XIV-0 the reflection in
   the plane through three corners, with entries in `√2`).
+* `TableBasic`, `TableRows`, `TableTheorems`, `Region`, `RegionCerts` (Theorem 2, version 3): the nineteen rows of
+  Table II at Goldberg's constructions (corners in a rational frame, printed lengths and angles as expressions),
+  generated by `scripts/gen_table.py` and `scripts/gen_region.py` from `scripts/pentahedra.py`; `table_cells` decides
+  each of the 334 printed cells; `RCert.filledBy` turns a checked region certificate into `FilledBy P n R` (`n` copies
+  of the piece with disjoint interiors make up the region exactly), which gives Goldberg's counts.
+* `DehnCanon/` (a second library of this repository, namespace `DehnCanon.Library`): the Dehn invariant of a set
+  `dehnSet`, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`, with its dissection theorem, its invariance under isometries and its scaling law;
+  the modules are those of DICTO's entry on Hilbert's third problem (dehn-canon-lean,
+  PALOMAR-2026-11-20-000003), unchanged. `Challenge.lean` and `Solution.lean` repeat its definitions in the
+  namespace `DehnCanon`, and `Solution.lean` uses the library theorems through them (the two copies unfold to the
+  same terms).
+* `DehnPeriodic`, `DehnPrism`, `DehnPenta` (Proposition 4, Dehn invariants, version 4): `dehnSet_eq_zero_of_periodic`
+  and `dehnSet_eq_zero_of_isTiling`: a convex polytope with a lattice-periodic tiling of space by congruent copies
+  (finitely many classes modulo the lattice) has Dehn invariant zero. Proof: the tiles and a fundamental
+  parallelepiped are two dissections of the same region up to lattice translations, so `m · D(P)` is the invariant of
+  the parallelepiped, which is zero (`Frame.dehnSet_cell`: the parallelepiped doubled is eight translates of itself,
+  so `2 D = 8 D`). No dihedral angle is computed. `dehnSet_eq_zero_of_parts`: `n ≥ 1` congruent copies of `P` making a
+  polytope of Dehn invariant zero force `D(P) = 0`; `Cert.dehnSet_piece`, `Cert.dehnSet_conj` for the pieces of
+  tiling certificates and their images under the linear maps of `Transfer`; `tp_isPoly`, `dehnSet_tp_prism`,
+  `dehnSet_tp_split`, `dehnSet_tp_stack3`, `dehnSet_split2` for truncated triangular prisms. Each of the nineteen
+  theorems `goldberg5…_dehnSet` follows the proof that the piece fills space.
+* `ChiralMulti`, `ChiralMultiCerts`, `ChiralMultiCerts2`, `ChiralPentaMulti`, `ChiralPentaEnds` (Proposition 4,
+  chirality of every member, version 4; namespace `GoldbergRevisited.Multi`): the corners are polynomials in up to
+  three parameters and the sign test is on a box whose sides are `lo < t < hi`, `lo < t` or `t = c`: substitute
+  `t = (lo + hi s)/(1 + s)` (or `t = lo + s`) in each variable; if all coefficients of the result are nonnegative
+  and one is positive, the polynomial is positive on the box (`posB_sound`, `nzB_sound`; the coefficient test of
+  Bernstein and Pólya, exact rationals, decided by `decide +kernel`). The search over corner maps (`chk6M`, `chk5M`)
+  closes a branch when a squared-distance difference has no zero on the box; at a full distance-keeping map it may
+  use a combination `Σ q · (d(π i, π j) − d(i, j))` with polynomial multipliers `q` (a Positivstellensatz-type
+  certificate; the multipliers were found by a linear programme and are checked exactly in Lean), and otherwise the
+  orientation must be kept. Boxes are covered by a tree of cuts (`Tr`, `chkT`, `chkT5`); the theorems are
+  `chiral6M`, `chiral5M`. `√3` never enters the polynomials: the frame of the column is carried by its rational Gram
+  form (`gH`; `gL` for heights in units of `√2/4`). Data from `scripts/gen_chiral_multi.py`.
+* `ChiralPrism` (the complete achiral set of 5-I, version 4): an isometry of the prism onto itself permutes the
+  corners and keeps the two relations between them (the lateral edges are equal vectors), so only 12 of the 720
+  corner maps can occur (`prism_maps`, decided in the kernel); the 6 that reverse the orientation keep the distances
+  only on four sets given by polynomial equations in the Gram matrix of `b, c, d` (`goldberg5I_chiral`), and on each
+  set an explicit reflection maps the prism onto itself (`goldberg5I_achiral_right`, `_apex0`, `_apexB`, `_apexC`);
+  together `goldberg5I_achiral_iff`. The four sets were first determined outside Lean (`scripts/achiral_5I.py`).
+* `DehnPentaControls`, `ChiralMultiControls`, `ChiralPrismControls`: controls of version 4 proved inside the library
+  (see Controls below).
 * `FamilyControls`, `PentaControls`: negative controls proved inside the library (perturbed certificates evaluate to
   `false`; `split_dup_not_tiling`, `clip_needs_crossings`, `tp_slice_needs_order`, `quarterTurn_conj_not_isometry`,
   `flatSquare_not_fillsSpace`).
@@ -193,18 +260,24 @@ statements and no published correction of the table in the sources checked.
 
 ## Files
 
-- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 70 compared theorems; read
+- `Challenge.lean`: the statement surface (definitions and statements, every proof `sorry`), 85 compared theorems; read
   this first.
 - `Solution.lean`: the same definitions and statements with proofs.
 - `GoldbergRevisited/`: the proof library (see the proof account).
-- `comparator.json`: the 70 compared theorems and the permitted axioms.
+- `DehnCanon/`: the Dehn invariant library (from DICTO's dehn-canon-lean), used by the Dehn theorems.
+- `comparator.json`: the 85 compared theorems and the permitted axioms.
 - `checks/`: `DirectControl.lean` and `ChiralControl.lean` (six changed claims each, for the direct copies and for
-  chirality, each rejected) and `DirectAxioms.lean` (the axioms of the 42 theorems of Proposition 4).
+  chirality, each rejected) and `DirectAxioms.lean` (the axioms of the 42 theorems of Proposition 4);
+  `TableControl.lean` (eight wrong claims about the table and the counts, each rejected) and `TableAxioms.lean`;
+  `DehnChiralControl.lean` (sixteen wrong claims about the Dehn invariants and the chirality of every member, each
+  rejected) and `DehnChiralAxioms.lean` (the axioms of the six theorems of version 4).
 - `formalization.yaml`: metadata (v0.4).
 - `CLAIMS.md`: each claim of the paper and the theorems that prove it.
 - `scripts/`: `check-lean-sources.py`, `verify-comparator.sh` (Palomar template), `compare_statements.py` (the one
   definitions block), `gen_certs.py` and `gen_direct_certs.py` (certificate generators; read the study data), `gen_chiral.py` (the search
-  data of `ChiralPenta`).
+  data of `ChiralPenta`), `pentahedra.py`, `gen_table.py` and `gen_region.py` (the rows and the region certificates
+  of Theorem 2), `gen_chiral_multi.py` (the box certificates of `ChiralMultiCerts`, `ChiralMultiCerts2`) and
+  `achiral_5I.py` (the exact determination of the achiral set of 5-I outside Lean).
 
 ## Build and check
 
@@ -235,7 +308,18 @@ inside the library (`d5iPointCert_not_proper`, `prismCert_not_proper`, `d5iMirro
 a right prism of 5-I, the 5-IX search on `0 < a < 2` (which contains the achiral `a = 1`), the interval sign test for
 `t - 1` on `0 < t < 2`, extremality with the zero functional, and 5-IX claimed chiral at `a = 1`; the library proves
 the first five evaluate to `false` (`chk_5VII_fails`, `chk_5IRight_fails`, `chk_5IX_wide_fails`, `nzI_root_fails`,
-`extI_zero_fails`).
+`extI_zero_fails`). For the Dehn invariants and the chirality of every member (`checks/DehnChiralControl.lean`,
+sixteen errors expected and found): the Dehn theorems of 5-IX at `a = 3` and of 5-VIII-1 with `W < 3hc`; the
+chirality theorems at the excluded members (the right prisms of 5-XII and 5-XIII-1, 5-VIII-1 with `W < 3hc`, the
+achiral members of 5-XIII-0 and 5-XIV-0, also as the ends `k = 0` and `f = 0`); the sign test on a box with a zero,
+the search of 5-XIV-1 without its combination and of 5-XII on a box containing the right prisms, each claimed true;
+a right prism and an isosceles oblique prism of 5-I claimed chiral, the representative of 5-I claimed achiral, and
+the twelve corner maps claimed without injectivity. Inside the library: the regular tetrahedron, whose Dehn
+invariant is not zero, has no lattice-periodic tiling (`tetra_no_periodic_tiling`, so the general theorem has
+content); `control_nzB_zero`, `control_5XII_right`, `control_5XIII0_wide`, `control_5XIV1_plain`, `control_gap`
+and the other `false` evaluations of `ChiralMultiControls`; a member of each of the four achiral sets of 5-I is
+achiral and the representative is chiral (`control_5I_right`, `control_5I_apex0`, `control_5I_apexB`,
+`control_5I_apexC`, `control_5I_rep`), so no hypothesis of the chirality theorem of 5-I can be dropped.
 
 Submission, when the author decides: <https://submit.palomar-registry.org/>.
 

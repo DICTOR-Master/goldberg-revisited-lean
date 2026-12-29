@@ -40,8 +40,21 @@ project:
     parameter and a sign test on intervals, shows no such map at the
     representatives and for every member of 5-VI-1, 5-X, 5-VIII-0 and of
     5-IX except a = 1; achiral members of 5-IX, 5-I, 5-XIII-0 and 5-XIV-0
-    are given by explicit reflections. This formalises Theorem 1,
-    Proposition 4 and Corollary 3 of DICTO's paper #129.
+    are given by explicit reflections. Theorem 2: every printed cell of
+    Goldberg's Table II is compared with his construction (334 cells, 25
+    in disagreement), and his counts n and p are proved by region
+    certificates. Dehn invariants: a convex polytope with a
+    lattice-periodic tiling of space by congruent copies has Dehn
+    invariant zero (the tiles and a fundamental parallelepiped are two
+    dissections of one region up to lattice translations), so every
+    member of all nineteen entries has Dehn invariant zero. Chirality of
+    every member of the families with two or three parameters: sign
+    certificates on boxes (the coefficient test of Bernstein and Polya,
+    with Positivstellensatz-type combinations at distance-keeping corner
+    maps), decided in the kernel; the complete achiral set of 5-I from
+    the twelve corner maps of a prism that come from affine maps. This
+    formalises Theorem 1, Theorem 2, Proposition 4 and Corollary 3 of
+    DICTO's paper #129.
   authors:
     - "DICTO"
   license: "Apache-2.0"
@@ -53,7 +66,7 @@ classification:
   msc2020: ["52C22", "52B10"]
 
 sources:
-  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part I: The Pentahedra (paper #129, Version 1, 6 December 2026; Theorem 1, Proposition 4, Corollary 3)"
+  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part I: The Pentahedra (paper #129, Version 1, 6 December 2026; Theorem 1, Theorem 2, Proposition 4, Corollary 3)"
     authors:
       - "DICTO"
     id: "doi:10.5281/zenodo.24885696"
@@ -67,11 +80,15 @@ sources:
       thirteen chiral pieces at the representatives, and every member of
       four of their families except 5-IX at a = 1) and
       Corollary 3 (the TRD trapezoid pyramid is Goldberg's 5-II-0 with
-      rhombus angle 120 degrees) are formalised. Not formalised: chirality
-      of every member of the chiral families with two or more parameters,
-      the Dehn invariants of Proposition 4, Goldberg's counts n and p, and
-      the corrections of
-      Goldberg's table (Theorem 2), which rest on exact computation.
+      rhombus angle 120 degrees) are formalised. Also formalised: Theorem 2
+      (Goldberg's Table II against his constructions, and his counts n and
+      p, at the representatives of Table 4); the Dehn invariants of
+      Proposition 4, zero for every member of every entry; chirality of
+      every member of the chiral families with two or three parameters,
+      and the complete achiral sets of 5-I, 5-XIII-0 and 5-XIV-0. Not
+      formalised: directly congruent copies for every member of nine
+      entries (stated by the paper at the representatives), and the table
+      away from the representatives.
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "The space-filling pentahedra"
@@ -92,7 +109,8 @@ sources:
       family and proved; Corollary 3 of #129 (the TRD trapezoid pyramid is
       congruent to his 5-II-0 with rhombus angle 120 degrees) rests on his
       5-II-0 but is not in his paper. His counts n and p, the angle sums and
-      the printed edge values are not formalised.
+      the printed cells of his table are checked against his constructions
+      at the representatives of Table 4 (Theorem 2 of #129).
     author_endorsement: "n/a"
   - title: "The space-filling pentahedra II"
     authors:
@@ -108,8 +126,9 @@ sources:
       pieces per 120-degree screw period). These constructions supply the
       pieces and the proofs of the Lean entry for 5-XI to 5-XIV-0; Theorem 1
       of #129 is his claim for these entries, stated for every member of
-      each family and proved. His counts n and p and the printed edge values
-      are not formalised.
+      each family and proved. His counts n and p and the printed cells of
+      his table are checked against his constructions at the
+      representatives of Table 4 (Theorem 2 of #129).
     author_endorsement: "n/a"
   - title: "Three infinite families of tetrahedral space-fillers"
     authors:
@@ -128,7 +147,15 @@ sources:
     relationship: "background"
     note: "Tetrahedron No. 1, whose halves and quarters are 5-V, 5-VI and 5-VII (cited through Goldberg)."
 
-related_formalizations: []
+related_formalizations:
+  - id: "PALOMAR-2026-11-20-000003"
+    relationship: "other"
+    note: >-
+      DICTO's entry on Hilbert's third problem (dehn-canon-lean). Its
+      definition of the Dehn invariant of a set (dehnSet) is repeated in
+      Challenge.lean, and its library modules (dissection theorem,
+      invariance under isometries, scaling) are carried in DehnCanon/ and
+      used for the Dehn invariants of Proposition 4.
 
 status:
   scope: >-
@@ -170,18 +197,29 @@ status:
     of 5-IX except a = 1 (goldberg5VI1_chiral, goldberg5X_chiral,
     goldberg5VIII0_chiral, goldberg5IX_chiral); achiral members of chiral
     families (goldberg5IX_one_achiral, goldberg5I_right_achiral,
-    goldberg5XIII0_achiral_member, goldberg5XIV0_achiral_member). Not
-    formalised: chirality of every member of 5-VIII-1, 5-XI, 5-XII,
-    5-XIII-1 and 5-XIV-1, and the complete set of achiral members of 5-I,
-    5-XIII-0 and 5-XIV-0 (two or more parameters; an exact solve outside
-    Lean finds no achiral member of the first five in their ranges and
-    none of 5-XIII-0 or 5-XIV-0 other than the one proved; 5-I was not
-    solved); tilings by
+    goldberg5XIII0_achiral_member, goldberg5XIV0_achiral_member);
+    Theorem 2, Goldberg's Table II against his constructions at the
+    representatives of Table 4 (goldbergTable_pieces, goldbergTable_edges,
+    goldbergTable_cells, goldbergTable_counts, goldbergTable_sums,
+    goldberg5VIII0_angleSum, goldberg5VI0_radicals; goldberg5I_lateral for
+    every member) and his counts n and p (goldbergRegions_filled); the
+    Dehn invariant of every member of each of the nineteen entries is zero
+    (goldbergPentahedra_dehnSet), from the general theorem that a convex
+    polytope with a lattice-periodic tiling by congruent copies has Dehn
+    invariant zero (periodicTiling_dehnSet); every member of 5-VIII-1,
+    5-XI, 5-XII, 5-XIII-1 and 5-XIV-1 is chiral, and every member of
+    5-XIII-0 and 5-XIV-0 other than the achiral one
+    (goldbergPentahedra_chiral); the complete achiral set of 5-I
+    (goldberg5I_achiral_iff, goldberg5I_achiral_apex); the ends k = 0,
+    k = h of 5-XIII-1 and f = 0 of 5-XIV-1 (goldbergPentahedra_ends). Not
+    formalised: tilings by
     directly congruent copies for every member of 5-I, 5-VIII-1, 5-VIII-0
     and 5-XI to 5-XIV-0 (the paper states them at the representatives);
-    Goldberg's counts n and p; Dehn invariants; the corrections of his
-    table; whether the list of space-filling pentahedra is complete
-    (open).
+    the cells of the table and Goldberg's counts n and p away from the
+    representatives of Table 4; that the right prisms a = 0, h = 2k of
+    5-XIII-1, a = 0 of 5-XII and p = q = 0 of 5-XIV-1 are achiral (outside
+    the paper's ranges); whether the list of space-filling pentahedra is
+    complete (open).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -197,7 +235,7 @@ automation:
         workstation; tiling certificates generated by a Python script and
         checked in Lean by decide +kernel; plain Mathlib tactics otherwise.
       cost:
-        wall_time: "about two days (5-6 December 2026); one further session on 23 December 2026 (Proposition 4)"
+        wall_time: "about two days (5-6 December 2026); further sessions on 23 December 2026 (Proposition 4, Theorem 2) and 29 December 2026 (Dehn invariants, chirality of every member)"
         spend_usd: "subscription-based"
         hardware: "local Linux workstation"
       prompting_notes: >-
@@ -219,8 +257,11 @@ automation:
 fidelity:
   divergences: >-
     (1) Each piece is given by explicit corners in Goldberg's free
-    parameters, one representative of each similarity class; every theorem
-    is stated on his open ranges, and nothing is stated at their ends. At a
+    parameters, one representative of each similarity class; the theorems
+    of Theorem 1 are stated on his open ranges. At the ends only the
+    following is stated: the Dehn invariant is zero on the closed ranges
+    of goldbergPentahedra_dehnSet, and goldbergPentahedra_ends gives the
+    ends k = 0, k = h of 5-XIII-1 and f = 0 of 5-XIV-1. At a
     single closed end (the other parameters inside their ranges) the convex
     hull of the corners is, by exact computation: of lower dimension, so with
     empty interior and not a convex body, for 5-I at b1 = 0, c2 = 0 or
@@ -246,8 +287,18 @@ fidelity:
     Theorem 1). Its chirality clause is stated at the representatives for
     the thirteen chiral pieces and for every member of four of their
     families (5-IX except a = 1, where it is achiral); 5-I, 5-XIII-0 and
-    5-XIV-0 have achiral members, proved. Its Dehn invariants are not
-    formalised. (4) For 5-VI-1 the parameter is k with Goldberg's
+    5-XIV-0 have achiral members, proved. Version 4 states the chirality
+    of every member of the other families and the complete achiral sets
+    of 5-I, 5-XIII-0 and 5-XIV-0. Its Dehn invariants, stated by the paper
+    at the representatives, are proved for every member; the invariant is
+    the Dehn invariant of a set of DICTO's entry on Hilbert's third
+    problem (the sum over angle classes of the length of the set of edge
+    points with that class, tensor the class), which for a convex
+    polytope with interior points is the classical sum over the edges
+    (proved in that entry, not repeated here). The statements of version
+    4 are grouped in conjunctions by family, to keep Challenge.lean
+    within Palomar's 1,000 lines. Theorem 2 is stated at the
+    representatives of Table 4. (4) For 5-VI-1 the parameter is k with Goldberg's
     a = k/2; for 5-VIII the parameter c is cot theta.
 
 review:
@@ -273,7 +324,16 @@ review:
     rejected): the search claimed for the achiral 5-VII and for a right
     prism of 5-I, the 5-IX search on 0 < a < 2, the interval sign test for
     t - 1 on 0 < t < 2, extremality with the zero functional, and 5-IX
-    claimed chiral at a = 1. The paper has not had human peer review.
+    claimed chiral at a = 1. For Theorem 2 (checks/TableControl.lean,
+    eight claims, each rejected). For the Dehn invariants and the
+    chirality of every member (checks/DehnChiralControl.lean, sixteen
+    claims, each rejected): the Dehn theorems outside their ranges, the
+    chirality theorems at the excluded members, the sign test on a box
+    with a zero, searches without their certificates or on boxes
+    containing an achiral member, and wrong claims about the achiral set
+    of 5-I; inside the library, the regular tetrahedron (Dehn invariant
+    not zero) has no lattice-periodic tiling. The paper has not had human
+    peer review.
 
 alignment:
   namespace: "GoldbergRevisited"
@@ -343,6 +403,31 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "With goldberg5I_right_achiral, goldberg5XIII0_achiral_member, goldberg5XIV0_achiral_member: the chirality clause holds at the representatives, not for every member of these families."
+    - source: "#129 Theorem 2, Goldberg's Table II against his constructions"
+      lean: "GoldbergRevisited.goldbergTable_cells"
+      module: "Challenge"
+      status: "proved"
+      note: "With goldbergTable_pieces, goldbergTable_edges, goldbergTable_counts, goldbergTable_sums, goldberg5VIII0_angleSum, goldberg5VI0_radicals, goldberg5I_lateral; representatives of Table 4."
+    - source: "#129 Theorem 2, Goldberg's counts n and p"
+      lean: "GoldbergRevisited.goldbergRegions_filled"
+      module: "Challenge"
+      status: "proved"
+      note: "Each listed region is made up exactly of that number of copies; representatives of Table 4."
+    - source: "#129 Proposition 4, Dehn invariants"
+      lean: "GoldbergRevisited.goldbergPentahedra_dehnSet"
+      module: "Challenge"
+      status: "proved"
+      note: "One conjunct for each of the nineteen entries, every member (the paper states the representatives). With periodicTiling_dehnSet, the general theorem."
+    - source: "#129 Proposition 4, the chiral pieces, every member of the families with two or three parameters"
+      lean: "GoldbergRevisited.goldbergPentahedra_chiral"
+      module: "Challenge"
+      status: "proved"
+      note: "5-VIII-1, 5-XI, 5-XII, 5-XIII-1, 5-XIV-1, and 5-XIII-0, 5-XIV-0 except their achiral member. With goldbergPentahedra_ends (the ends k = 0, k = h, f = 0)."
+    - source: "#129 Proposition 4, the achiral members of 5-I"
+      lean: "GoldbergRevisited.goldberg5I_achiral_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "The complete achiral set, both directions. With goldberg5I_achiral_apex."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Mathematical
