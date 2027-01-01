@@ -1,5 +1,7 @@
 # Goldberg's Space-Filling Pentahedra in Lean
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-06-000062.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000062)
+
 A Lean 4 / Mathlib formalisation of **Theorem 1, Theorem 2, Proposition 4 and Corollary 3 of DICTO's paper #129**, *Goldberg's Space-Fillers
 Revisited: Knowns and Unknowns. Part I: The Pentahedra* (Version 2, 28 December 2026,
 DICTO DOI: [10.5281/zenodo.25718614](https://doi.org/10.5281/zenodo.25718614); all versions
